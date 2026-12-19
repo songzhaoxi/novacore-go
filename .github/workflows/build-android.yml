@@ -1,0 +1,110 @@
+# NovaCore Go 星核 — free GitHub-hosted cloud build (AGPL-3.0 fork of DSH Go).
+name: Build NovaCore Go APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version name, without a leading v
+        required: false
+        default: 2.1.2-novacore.1
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-android.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: novacore-go-apk
+  cancel-in-progress: true
+
+env:
+  TZ: Asia/Shanghai
+  FLUTTER_VERSION: 3.47.7
+  GRADLE_VERSION: 9.3.1
+  DSH_MAVEN_MIRRORS: 0
+  PUB_HOSTED_URL: https://pub.flutter-io.cn
+  GRADLE_OPTS: -Xmx2560m -XX:MaxMetaspaceSize=768m -Dorg.gradle.daemon=false -Dorg.gradle.vfs.watch=false -Dorg.gradle.workers.max=2
+
+jobs:
+  apk:
+    name: Build arm64 APK (no companion, debug-sign fallback)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Temurin JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: ${{ env.GRADLE_VERSION }}
+      - name: Android SDK packages and licenses
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null || true
+          ext=$(find "$FLUTTER_ROOT/packages/flutter_tools/gradle/src/main" -name 'FlutterExtension.*' -print -quit)
+          ndk=$(grep -oE 'ndkVersion[^"]*"[0-9.]+"' "$ext" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
+          sdk=$(grep -oE 'compileSdkVersion[^0-9]*[0-9]+' "$ext" | grep -oE '[0-9]+$' | head -1)
+          echo "compileSdk=${sdk:-36} ndk=$ndk"
+          sdkmanager "platform-tools" "platforms;android-${sdk:-36}" "build-tools;${sdk:-36}.0.0" "ndk;${ndk}" "cmake;3.22.1"
+          flutter config --no-analytics --android-sdk "$ANDROID_HOME" --jdk-dir "$JAVA_HOME" >/dev/null
+          flutter precache --android
+      - name: Restore runtime download cache
+        id: runtime-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: runtime/.cache
+          key: runtime-downloads-v1-${{ hashFiles('runtime/build-runtime.sh', 'runtime/locks/**') }}
+          restore-keys: runtime-downloads-v1-
+      - name: Build the arm64 runtime (engine rootfs)
+        run: bash runtime/build-runtime.sh arm64-v8a
+      - name: Save runtime download cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: runtime/.cache
+          key: ${{ steps.runtime-cache.outputs.cache-primary-key }}
+      - name: Flutter pub get and local.properties
+        working-directory: app
+        run: |
+          flutter pub get --enforce-lockfile
+          printf 'sdk.dir=%s\nflutter.sdk=%s\n' "$ANDROID_HOME" "$FLUTTER_ROOT" > android/local.properties
+      - name: Build APK (no companion pack, no star prompt)
+        env:
+          VERSION_NAME: ${{ inputs.version || '2.1.2-novacore.1' }}
+        run: tooling/build-apk.sh --no-companion --no-star --build-name "$VERSION_NAME"
+      - name: Rename and checksum
+        id: assets
+        env:
+          VERSION_NAME: ${{ inputs.version || '2.1.2-novacore.1' }}
+        run: |
+          set -euo pipefail
+          out=app/build/app/outputs/flutter-apk
+          ls -lh "$out"
+          apk="novacore-go-$VERSION_NAME-arm64.apk"
+          mv "$out/app-arm64-release.apk" "$out/$apk"
+          (cd "$out" && sha256sum "$apk" > SHA256SUMS && cat SHA256SUMS)
+          echo "out=$out" >> "$GITHUB_OUTPUT"
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: novacore-go-apk
+          path: |
+            ${{ steps.assets.outputs.out }}/novacore-go-*.apk
+            ${{ steps.assets.outputs.out }}/SHA256SUMS
+          retention-days: 30
