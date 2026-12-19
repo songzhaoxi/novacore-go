@@ -79,7 +79,7 @@ headers: {
 "access-control-allow-origin": "*",
 "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
 "access-control-allow-methods": "GET,POST,OPTIONS",
-"x-novacore-free-build": "2026-12-20.4",
+"x-novacore-free-build": "2026-12-20.5",
 },
 });
 }
@@ -110,7 +110,7 @@ headers: {
 "content-type": "text/event-stream; charset=utf-8",
 "cache-control": "no-cache",
 connection: "keep-alive",
-"x-novacore-free-build": "2026-12-20.4",
+"x-novacore-free-build": "2026-12-20.5",
 "access-control-allow-origin": "*",
 "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
 "access-control-allow-methods": "GET,POST,OPTIONS",
@@ -288,7 +288,7 @@ const id = `${c.name}/${c.model}`;
 if (!only && now - (failedAt.get(id) ?? 0) < 600_000) continue;
 try {
 const ctl = new AbortController();
-const timer = setTimeout(() => ctl.abort(), 20_000);
+const timer = setTimeout(() => ctl.abort(), c.name === "modelscope" ? 60_000 : 20_000);
 const want = Number(body.max_tokens ?? 2048) || 2048;
 const res = await fetch(c.url, {
 method: "POST",
@@ -297,12 +297,19 @@ body: JSON.stringify({
 model: c.model, messages, stream: false,
 // Groq 免费层每分钟 token 上限低，输出上限压到 1024 防限流
 max_tokens: Math.min(want, c.name === "groq" ? 1024 : 2048),
-temperature: body.temperature,
+...(typeof body.temperature === "number" ? { temperature: body.temperature } : {}),
+// 魔搭 Qwen/GLM/DeepSeek 混合思考模型默认开思考，小 max_tokens 会只出思考不出正文甚至上游 400；
+// 官方 OpenAI 兼容接口支持 enable_thinking 关闭思考，只对魔搭发送、其余渠道不加此字段。
+...(c.name === "modelscope" ? { enable_thinking: false } : {}),
 }),
 signal: ctl.signal,
 });
 clearTimeout(timer);
-if (!res.ok) throw new Error(`${id} ${res.status}`);
+if (!res.ok) {
+// 保留上游错误原因（截断脱敏）便于定位 400/403，不回显密钥
+const errText = (await res.text().catch(() => "")).replace(/Bearer\s+\S+/gi, "Bearer ***").slice(0, 220);
+throw new Error(`${id} ${res.status} ${errText}`.trim());
+}
 const data = await res.json();
 const msg = data?.choices?.[0]?.message;
 // 推理型（如硅基流动 DeepSeek-R1 蒸馏）正文可能在 reasoning_content
