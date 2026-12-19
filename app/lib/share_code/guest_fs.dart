@@ -62,7 +62,7 @@ class GuestFs {
 
   Directory dir(String guestPath) => Directory('${root.path}/${guestPath.replaceFirst(RegExp(r'^/+'), '')}');
 
-  /// The person's own AGENTS.md text: DSH home's unless the app manages it,
+  /// The person's own AGENTS.md text: NovaCore home's unless the app manages it,
   /// else the shared agents root's. Null when there is none.
   Future<String?> readUserAgentsMd() async {
     for (final path in ['$dshHome/AGENTS.md', importedAgentsMd]) {

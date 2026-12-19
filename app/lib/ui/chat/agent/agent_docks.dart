@@ -43,7 +43,7 @@ String _taskName(AgentTask task) {
   return description.isNotEmpty ? description : task.command ?? task.kind;
 }
 
-/// The strips above an external agent's composer, top to bottom, as DSH's
+/// The strips above an external agent's composer, top to bottom, as NovaCore's
 /// deck ([DockStack]: folded into the front card's row or spread, swiped):
 ///
 /// ```
@@ -161,7 +161,7 @@ class _Fade extends StatelessWidget {
   );
 }
 
-/// 「⚑ 目标 把登录迁到新接口… 受阻 ˄」, Codex's goal in DSH's goal bar look; the
+/// 「⚑ 目标 把登录迁到新接口… 受阻 ˄」, Codex's goal in NovaCore's goal bar look; the
 /// state word, or the token budget as a thin bar while it runs. Blocked, the
 /// line says why. A tap unfolds the whole objective, the reason and the budget.
 /// The goal editor, filled with the one in force; saving sets it.

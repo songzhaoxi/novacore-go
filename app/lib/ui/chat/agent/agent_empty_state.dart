@@ -190,7 +190,7 @@ class AgentEmptyState extends ConsumerWidget {
   }
 }
 
-/// The agent's mark where DSH's whale tail stands: bare, lifted by a soft
+/// The agent's mark where NovaCore's whale tail stands: bare, lifted by a soft
 /// shadow of its own shape. An agent without one keeps its lettered tile.
 class _HeroMark extends StatelessWidget {
   const _HeroMark({required this.id, required this.label, required this.size});

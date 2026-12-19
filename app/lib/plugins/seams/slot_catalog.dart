@@ -25,10 +25,10 @@ enum SeatPriority {
   p2,
 
   /// Message-level slots: one platform view per message would sink scrolling
-  /// and memory, so only an "open in DSH Web" entry.
+  /// and memory, so only an "open in NovaCore Web" entry.
   message,
 
-  /// A slot §3 does not plan for: an "open in DSH Web" entry at most.
+  /// A slot §3 does not plan for: an "open in NovaCore Web" entry at most.
   other,
 
   /// Replacement points of the app's own UI: no seat at all.
@@ -78,7 +78,7 @@ class SeatPolicy {
   /// Islands only when the person (or ui.json) asked for one.
   final bool optIn;
 
-  /// An "open in DSH Web" entry is a meaningful fallback.
+  /// An "open in NovaCore Web" entry is a meaningful fallback.
   final bool webLink;
   final SlotInference inference;
 

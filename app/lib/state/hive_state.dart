@@ -979,7 +979,7 @@ String hiveSeatName(RoomSeat seat) => seat.name.isEmpty ? hiveAgentName(seat.age
 
 /// What people call an agent.
 String hiveAgentName(String id, String label) => switch (id) {
-  'dsh' || 'acp:dsh' => 'DSH',
+  'dsh' || 'acp:dsh' => 'NovaCore',
   'claude' => 'Claude',
   'codex' => 'Codex',
   _ => label,

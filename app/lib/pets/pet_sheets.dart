@@ -6,6 +6,7 @@
 import 'dart:async';
 import 'dart:collection';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
@@ -54,10 +55,15 @@ class PetSheets {
     final job =
         _loading[key] ??
         _start(key, () async {
+          // NovaCore 星核小星: original pet drawn in code, no bundled art.
+          if (pack.id == 'novacore-star') return novacoreStarSheet(anim);
           // A brought pet's sheets are files; the built-in ones are assets.
-          if (pack.dir case final dir?) return File('$dir/${anim.sheet}').readAsBytes();
+          if (pack.dir case final dir?) {
+            final bytes = await File('$dir/${anim.sheet}').readAsBytes();
+            return decodeSheetBytes(bytes);
+          }
           final data = await bundle.load('${PetPack.folder(pack.id)}/${anim.sheet}');
-          return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+          return decodeSheetBytes(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
         });
     try {
       await job.done;
@@ -91,25 +97,22 @@ class PetSheets {
     _evict();
   }
 
-  _Decode _start(String key, Future<Uint8List> Function() read) {
+  _Decode _start(String key, Future<ui.Image> Function() read) {
     final job = _Decode();
     _loading[key] = job;
     job.done = _decode(key, job, read);
     return job;
   }
 
-  Future<void> _decode(String key, _Decode job, Future<Uint8List> Function() read) async {
+  Future<void> _decode(String key, _Decode job, Future<ui.Image> Function() read) async {
     try {
-      final codec = await ui.instantiateImageCodec(await read());
-      final frame = await codec.getNextFrame();
-      codec.dispose();
-      // Forgotten while it decoded: the old file's picture never lands.
+      final image = await read();
       if (job.stale) {
-        frame.image.dispose();
+        image.dispose();
         return;
       }
       _images.remove(key)?.dispose();
-      _images[key] = frame.image;
+      _images[key] = image;
       _evict();
     } finally {
       // Only its own slot: after a forget, a newer decode may hold the key.
@@ -174,4 +177,118 @@ class PetSheets {
 class _Decode {
   bool stale = false;
   late final Future<void> done;
+}
+
+
+Future<ui.Image> decodeSheetBytes(Uint8List bytes) async {
+  final codec = await ui.instantiateImageCodec(bytes);
+  final frame = await codec.getNextFrame();
+  codec.dispose();
+  return frame.image;
+}
+
+/// 星核小星 (NovaCore original pet): a round cyan core with a gold orbit ring,
+/// a sparkle antenna, eyes and little feet, drawn per frame in code.
+/// Animation name changes the face/accessory; frame index bounces/blinks.
+Future<ui.Image> novacoreStarSheet(PetAnimation anim) async {
+  final cols = anim.cols;
+  final rows = (anim.frames.length / cols).ceil().clamp(1, 99);
+  final w = cols * anim.frameWidth, h = rows * anim.frameHeight;
+  final rec = ui.PictureRecorder();
+  final canvas = ui.Canvas(rec);
+  for (var i = 0; i < anim.frames.length; i++) {
+    final cell = anim.frames[i].i;
+    final ox = (cell % cols) * anim.frameWidth.toDouble();
+    final oy = (cell ~/ cols) * anim.frameHeight.toDouble();
+    _drawStarPet(canvas, anim.name, i, ox, oy, anim.frameWidth.toDouble(), anim.frameHeight.toDouble());
+  }
+  final pic = rec.endRecording();
+  final img = await pic.toImage(w, h);
+  pic.dispose();
+  return img;
+}
+
+void _drawStarPet(ui.Canvas c, String name, int frame, double ox, double oy, double fw, double fh) {
+  final t = frame / 8.0;
+  final bounce = name == 'happy' || name == 'roam-hop' || name == 'waking'
+      ? -math.sin(t * math.pi * 2).abs() * fh * 0.10
+      : math.sin(t * math.pi * 2) * fh * 0.02;
+  final cx = ox + fw / 2, cy = oy + fh * 0.54 + bounce;
+  final r = fh * 0.30;
+  final gold = ui.Paint()..color = const ui.Color(0xFFF5C542);
+  final cyan = ui.Paint()..color = const ui.Color(0xFF40C8FF);
+  final deep = ui.Paint()..color = const ui.Color(0xFF123A6B);
+  final white = ui.Paint()..color = const ui.Color(0xFFFFFFFF);
+  final dark = ui.Paint()..color = const ui.Color(0xFF0A1226);
+  // feet
+  c.drawOval(ui.Rect.fromCenter(center: ui.Offset(cx - r * 0.45, cy + r * 1.12), width: r * 0.7, height: r * 0.32), gold);
+  c.drawOval(ui.Rect.fromCenter(center: ui.Offset(cx + r * 0.45, cy + r * 1.12), width: r * 0.7, height: r * 0.32), gold);
+  // orbit ring behind body
+  final ring = ui.Paint()
+    ..color = const ui.Color(0xFFF5C542)
+    ..style = ui.PaintingStyle.stroke
+    ..strokeWidth = r * 0.16;
+  c.save();
+  c.translate(cx, cy);
+  c.rotate(-0.32 + math.sin(t * math.pi * 2) * 0.05);
+  c.drawOval(ui.Rect.fromCenter(center: ui.Offset.zero, width: r * 2.9, height: r * 1.15), ring);
+  c.restore();
+  // body core
+  c.drawCircle(ui.Offset(cx, cy), r, cyan);
+  c.drawCircle(ui.Offset(cx - r * 0.32, cy - r * 0.36), r * 0.34, white..color = const ui.Color(0xFFDCF5FF));
+  // belly core light
+  c.drawCircle(ui.Offset(cx, cy + r * 0.34), r * 0.30, gold);
+  // sparkle antenna
+  final sx = cx + r * 0.55, sy = cy - r * 1.28 + math.sin(t * math.pi * 4) * r * 0.06;
+  final star = ui.Path()
+    ..moveTo(sx, sy - r * 0.42)..lineTo(sx + r * 0.13, sy - r * 0.13)..lineTo(sx + r * 0.42, sy)
+    ..lineTo(sx + r * 0.13, sy + r * 0.13)..lineTo(sx, sy + r * 0.42)..lineTo(sx - r * 0.13, sy + r * 0.13)
+    ..lineTo(sx - r * 0.42, sy)..lineTo(sx - r * 0.13, sy - r * 0.13)..close();
+  c.drawPath(star, gold);
+  c.drawLine(ui.Offset(cx + r * 0.3, cy - r * 0.82), ui.Offset(sx, sy + r * 0.3), ring..strokeWidth = r * 0.09);
+  // eyes
+  final sleeping = name == 'sleeping';
+  final blink = frame % 8 == 7;
+  final look = name == 'idle-look' ? math.sin(t * math.pi * 2) * r * 0.12 : 0.0;
+  for (final s in [-1.0, 1.0]) {
+    final ex = cx + s * r * 0.36 + look, ey = cy - r * 0.12;
+    if (sleeping || blink) {
+      c.drawLine(ui.Offset(ex - r * 0.14, ey), ui.Offset(ex + r * 0.14, ey), dark..strokeWidth = r * 0.09);
+    } else {
+      c.drawCircle(ui.Offset(ex, ey), r * 0.15, dark);
+      c.drawCircle(ui.Offset(ex + r * 0.05, ey - r * 0.05), r * 0.05, white..color = const ui.Color(0xFFFFFFFF));
+    }
+  }
+  // mouth
+  final mouth = ui.Paint()
+    ..color = const ui.Color(0xFF0A1226)
+    ..style = ui.PaintingStyle.stroke
+    ..strokeWidth = r * 0.08
+    ..strokeCap = ui.StrokeCap.round;
+  if (name == 'error') {
+    c.drawLine(ui.Offset(cx - r * 0.16, cy + r * 0.28), ui.Offset(cx + r * 0.16, cy + r * 0.18), mouth);
+  } else if (!sleeping) {
+    c.drawArc(ui.Rect.fromCenter(center: ui.Offset(cx, cy + r * 0.10), width: r * 0.55, height: r * 0.45), 0.25, 2.6, false, mouth);
+  }
+  // cheeks
+  final cheek = ui.Paint()..color = const ui.Color(0x66FF9DB0);
+  c.drawCircle(ui.Offset(cx - r * 0.62, cy + r * 0.16), r * 0.16, cheek);
+  c.drawCircle(ui.Offset(cx + r * 0.62, cy + r * 0.16), r * 0.16, cheek);
+  // accessories by animation
+  if (name == 'music' || name == 'conducting') {
+    c.drawCircle(ui.Offset(cx + r * 1.15, cy - r * 0.7 + math.sin(t * 6) * r * 0.1), r * 0.16, gold);
+    c.drawLine(ui.Offset(cx + r * 1.29, cy - r * 0.7), ui.Offset(cx + r * 1.29, cy - r * 1.25), ring..strokeWidth = r * 0.08);
+  } else if (name == 'thinking' || name == 'building' || name == 'typing' || name == 'compacting') {
+    for (var i = 0; i < 3; i++) {
+      final on = (frame + i) % 3 == 0;
+      c.drawCircle(ui.Offset(cx - r * 0.4 + i * r * 0.4, cy - r * 1.45), r * (on ? 0.14 : 0.09), on ? gold : deep);
+    }
+  } else if (name == 'notification' || name == 'carrying') {
+    c.drawCircle(ui.Offset(cx + r * 1.05, cy - r * 0.95), r * 0.30, ui.Paint()..color = const ui.Color(0xFFFF5A5A));
+    c.drawCircle(ui.Offset(cx + r * 1.05, cy - r * 0.95), r * 0.12, white..color = const ui.Color(0xFFFFFFFF));
+  } else if (sleeping) {
+    final zp = ui.Paint()..color = const ui.Color(0xFF8ECFFF);
+    c.drawCircle(ui.Offset(cx + r * 0.95, cy - r * 1.05 - t * r * 0.2), r * 0.13, zp);
+    c.drawCircle(ui.Offset(cx + r * 1.2, cy - r * 1.35 - t * r * 0.2), r * 0.18, zp);
+  }
 }

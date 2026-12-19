@@ -319,7 +319,7 @@ class PetTimings {
     );
   }
 
-  /// Clawd on Desk's defaults (Deepy's theme.json), ms.
+  /// Clawd on Desk's defaults (NovaCore Star's theme.json), ms.
   static const defaultMinDisplay = {
     'attention': 5200,
     'error': 4800,

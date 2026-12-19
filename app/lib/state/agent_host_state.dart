@@ -128,7 +128,7 @@ class AgentHostController extends Notifier<AgentHostView> {
     }
   }
 
-  /// Where this computer's agents are; null when it is off here, and DSH's
+  /// Where this computer's agents are; null when it is off here, and NovaCore's
   /// bridge is asked instead. Starts the host when it does not run.
   Future<DshConnection?> connect() async {
     final link = _link;

@@ -773,7 +773,7 @@ const _webOnlyCategoryIds = {'ui', 'skin', 'skins', 'theme', 'themes', 'client',
 final _webOnlyCategoryTitle = RegExp(r'\b(?:ui|themes?|skins?|panels?|clients?|appearance)\b', caseSensitive: false);
 final _webOnlyName = RegExp(r'(?:client-ui|web-ui|webui|(?:^|[-/])(?:themes?|skins?)(?:-|$))');
 
-/// Heuristic for "only changes the DSH web UI or is a separate client".
+/// Heuristic for "only changes the NovaCore web UI or is a separate client".
 ///
 /// Format 1 has no surface field, so this reads what indexes do carry:
 /// * the category id: dshfind `ui` (Panels & Views), `skin` (Skins & Themes),

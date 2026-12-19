@@ -18,7 +18,7 @@ import '../runtime/runtime_state.dart';
 import '../share_code/guest_fs.dart';
 import 'engine_control.dart';
 
-/// The main profile's settings layer, where DSH's settings forms write.
+/// The main profile's settings layer, where NovaCore's settings forms write.
 const mainProfilePatch = '${GuestFs.dshHome}/profiles/web/cordis.patch.yml';
 
 /// Takes a stored Auto default out of the on-device engine's main profile and

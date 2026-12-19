@@ -263,7 +263,7 @@ class CommandNotice {
   final bool done;
   final bool success;
 
-  /// The handler's result text (English from DSH's built-in commands).
+  /// The handler's result text (English from NovaCore's built-in commands).
   final String? text;
 
   String get key => 'cmd$id';

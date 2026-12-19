@@ -88,7 +88,7 @@ try {
   $child.WaitForExit()
   exit $child.ExitCode
 } catch {
-  [Console]::Error.WriteLine("DSH Go could not start Git Bash: $_")
+  [Console]::Error.WriteLine("NovaCore Go could not start Git Bash: $_")
   exit 1
 }
 ''';

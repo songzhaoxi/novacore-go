@@ -404,7 +404,7 @@ class ComputerLink implements HostLink {
     if (!stillActive()) return;
     if (!dsh.usable) dsh = await agents.startDshOnComputer();
     if (!stillActive()) return;
-    if (!dsh.usable) throw StateError('the DSH did not start');
+    if (!dsh.usable) throw StateError('the NovaCore did not start');
     final base = await _road.dshAddress(dsh.port!);
     if (!stillActive()) return;
     await _useDsh(base, dsh);

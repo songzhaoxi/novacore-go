@@ -212,7 +212,7 @@ class HostLinkStatus {
   final int attempt;
   final DateTime? nextRetryAt;
 
-  /// Optional one-line progress note ("复用已在运行的 DSH" …).
+  /// Optional one-line progress note ("复用已在运行的 星核" …).
   final String? detail;
 
   /// DSH Remote, connected: how the tunnel travels.
