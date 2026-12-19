@@ -19,10 +19,10 @@ class L10nKo extends L10n {
   String get a11yRestoreNeedsGrant => '권한 필요';
 
   @override
-  String get a11yRestoreNotice => '켜두면 시스템 설정에서 접근성을 꺼도 자동으로 다시 켜져요. 휴대폰 제어를 끄려면 DSH Go 안에서 꺼주세요.';
+  String get a11yRestoreNotice => '켜두면 시스템 설정에서 접근성을 꺼도 자동으로 다시 켜져요. 휴대폰 제어를 끄려면 NovaCore Go 안에서 꺼주세요.';
 
   @override
-  String get a11yRestoreForceStop => '강제 종료된 경우에는 DSH Go를 다시 열어야 복구돼요.';
+  String get a11yRestoreForceStop => '강제 종료된 경우에는 NovaCore Go를 다시 열어야 복구돼요.';
 
   @override
   String get a11yRestoreGrant => '권한 허용 후 켜기';
@@ -58,7 +58,7 @@ class L10nKo extends L10n {
   String get a11yRestoreCopied => '권한 명령을 복사했어요';
 
   @override
-  String get accessPickTitle => 'DSH Go가 어떤 일을 도와드릴까요?';
+  String get accessPickTitle => 'NovaCore Go가 어떤 일을 도와드릴까요?';
 
   @override
   String get accessPickMessage => '원하는 항목을 고른 뒤 하나씩 켤 수 있어요';
@@ -203,7 +203,7 @@ class L10nKo extends L10n {
   String get accessPopupTitle => '백그라운드 팝업 허용';
 
   @override
-  String get accessPopupWhy => '휴대폰 제어가 끝난 뒤 DSH Go로 돌아올 수 있어요';
+  String get accessPopupWhy => '휴대폰 제어가 끝난 뒤 NovaCore Go로 돌아올 수 있어요';
 
   @override
   String accessVivoPopupPath(String app) {
@@ -228,7 +228,7 @@ class L10nKo extends L10n {
   String get accessRestrictedTitle => '먼저 제한된 설정을 허용해 주세요';
 
   @override
-  String get accessRestrictedTap => '접근성에서 \'DSH 휴대폰 제어\'를 누르고 \'제한된 설정\' 팝업이 뜨면 확인을 누르세요';
+  String get accessRestrictedTap => '접근성에서 \'NovaCore 휴대폰 제어\'를 누르고 \'제한된 설정\' 팝업이 뜨면 확인을 누르세요';
 
   @override
   String get accessRestrictedMenu => '앱 정보 오른쪽 위 메뉴(⋮)를 눌러 \'제한된 설정 허용\'을 선택하세요';
@@ -237,7 +237,7 @@ class L10nKo extends L10n {
   String get accessRestrictedAdvanced => '앱 정보의 \'고급 설정\'에서 \'제한된 설정 허용\'을 켜세요';
 
   @override
-  String get accessRestrictedBack => '접근성으로 돌아가 \'DSH 휴대폰 제어\'를 켜세요';
+  String get accessRestrictedBack => '접근성으로 돌아가 \'NovaCore 휴대폰 제어\'를 켜세요';
 
   @override
   String get accessRestrictedHelp => '안내 보기';
@@ -1685,10 +1685,10 @@ class L10nKo extends L10n {
   String get activityTipArchiveRestore => '보관한 채팅도 검색에서 다시 찾을 수 있어요';
 
   @override
-  String get activityTipWebMode => '언제든 전체 DSH Web 모드로 전환할 수 있어요';
+  String get activityTipWebMode => '언제든 전체 NovaCore Web 모드로 전환할 수 있어요';
 
   @override
-  String get activityTipRemoteHosts => 'DSH Remote나 SSH로 내 컴퓨터에 연결할 수 있어요';
+  String get activityTipRemoteHosts => 'NovaCore Remote나 SSH로 내 컴퓨터에 연결할 수 있어요';
 
   @override
   String get activityTipAllFeatures => '채팅 목록 하단 둥근 버튼으로 모든 기능에 바로 가요';
@@ -1839,10 +1839,10 @@ class L10nKo extends L10n {
   String get agentBackendGroup => '에이전트 엔진';
 
   @override
-  String get agentBackendDsh => 'DSH';
+  String get agentBackendDsh => 'NovaCore';
 
   @override
-  String get agentBackendDshSubtitle => 'DSH Go 기본 내장';
+  String get agentBackendDshSubtitle => 'NovaCore Go 기본 내장';
 
   @override
   String get agentBackendDetecting => '이 호스트에서 에이전트를 찾는 중…';
@@ -2123,7 +2123,7 @@ class L10nKo extends L10n {
   String get modelChannelsAll => '전체 채널 관리';
 
   @override
-  String get modelChannelsDshHint => 'DSH 자체 채널 및 구독';
+  String get modelChannelsDshHint => 'NovaCore 자체 채널 및 구독';
 
   @override
   String modelChannelsRunsOn(String name) {
@@ -2299,11 +2299,11 @@ class L10nKo extends L10n {
   String get agentScanOffPathTag => 'PATH 외부';
 
   @override
-  String get agentScanOffPathHint => '터미널 PATH 밖의 일반 도구 폴더에서 찾았습니다. DSH Go에서는 바로 실행할 수 있습니다.';
+  String get agentScanOffPathHint => '터미널 PATH 밖의 일반 도구 폴더에서 찾았습니다. NovaCore Go에서는 바로 실행할 수 있습니다.';
 
   @override
   String agentScanNeedsComponentHint(String name) {
-    return '$name CLI가 감지되었습니다. 실행 구성 요소를 설치하면 DSH Go에서 바로 사용할 수 있습니다.';
+    return '$name CLI가 감지되었습니다. 실행 구성 요소를 설치하면 NovaCore Go에서 바로 사용할 수 있습니다.';
   }
 
   @override
@@ -3264,7 +3264,7 @@ class L10nKo extends L10n {
   String get agentHostAutoUpdate => '자동 업데이트';
 
   @override
-  String get agentHostAutoUpdateHint => 'DSH Go를 따라가며 에이전트가 유휴 상태일 때 새 버전으로 전환해요';
+  String get agentHostAutoUpdateHint => 'NovaCore Go를 따라가며 에이전트가 유휴 상태일 때 새 버전으로 전환해요';
 
   @override
   String get agentHostRemove => '컴퓨터에서 제거';
@@ -3328,7 +3328,7 @@ class L10nKo extends L10n {
   String get agentInventoryUpdateHost => '호스트 업데이트 필요';
 
   @override
-  String get agentInventoryUpdateHostHint => '호스트의 DSH Go를 업데이트하면 볼 수 있어요';
+  String get agentInventoryUpdateHostHint => '호스트의 NovaCore Go를 업데이트하면 볼 수 있어요';
 
   @override
   String get agentInventoryFailed => '불러오지 못했어요';
@@ -3544,7 +3544,7 @@ class L10nKo extends L10n {
   String get agentSettingsUpdate => '업데이트';
 
   @override
-  String get agentSettingsUpdateHint => '현재 버전이 너무 오래됐어요. DSH Go가 지원하는 버전으로 업데이트하세요';
+  String get agentSettingsUpdateHint => '현재 버전이 너무 오래됐어요. NovaCore Go가 지원하는 버전으로 업데이트하세요';
 
   @override
   String get agentSettingsUpdating => '업데이트하는 중…';
@@ -3664,7 +3664,7 @@ class L10nKo extends L10n {
   String get agentApiKeysLoadFailed => '저장된 키를 불러오지 못했어요';
 
   @override
-  String get agentApiKeysUnsupported => '이 호스트는 아직 API 키를 지원하지 않아요. 호스트의 DSH Go를 업데이트한 뒤 다시 시도해 주세요.';
+  String get agentApiKeysUnsupported => '이 호스트는 아직 API 키를 지원하지 않아요. 호스트의 NovaCore Go를 업데이트한 뒤 다시 시도해 주세요.';
 
   @override
   String get agentsTitle => '에이전트';
@@ -4086,7 +4086,7 @@ class L10nKo extends L10n {
 
   @override
   String get androidShellAuthorizeHint =>
-      '먼저 Shizuku를 설치하고 실행한 뒤 여기를 눌러 dsh-Go를 승인하세요. 이 페이지를 열거나 새로고침해도 자동으로 팝업이 뜨지 않아요.';
+      '먼저 Shizuku를 설치하고 실행한 뒤 여기를 눌러 NovaCore Go를 승인하세요. 이 페이지를 열거나 새로고침해도 자동으로 팝업이 뜨지 않아요.';
 
   @override
   String get androidShellStatus => '실행 상태';
@@ -5185,7 +5185,7 @@ class L10nKo extends L10n {
   String get botsForumSubtitle => '질문하고, 공유하고, 함께 이야기해요';
 
   @override
-  String get botsProjectHome => 'DSH Go 프로젝트 홈';
+  String get botsProjectHome => 'NovaCore Go 프로젝트 홈';
 
   @override
   String get botsOpenSource => '오픈소스 프로젝트';
@@ -5375,7 +5375,7 @@ class L10nKo extends L10n {
   String get botsPetSettings => '펫 설정';
 
   @override
-  String get botsPetDeepy => 'Deepy 작은 고래';
+  String get botsPetNovaCore Star => 'NovaCore Star 작은 고래';
 
   @override
   String get botsPetWhaleGirl => '고래 소녀';
@@ -5390,7 +5390,7 @@ class L10nKo extends L10n {
   String get botsPets => '펫';
 
   @override
-  String get botsPetSource => 'DSH-TUI 제공';
+  String get botsPetSource => 'NovaCore 제공';
 
   @override
   String get botsPetImport => '가져오기';
@@ -5794,10 +5794,10 @@ class L10nKo extends L10n {
   String get botsMobileUnsupportedTitle => 'DS Bot은 아직 모바일을 지원하지 않아요';
 
   @override
-  String get botsMobileApiRequired => '우선 DSH Web에서 사용해 주세요';
+  String get botsMobileApiRequired => '우선 NovaCore Web에서 사용해 주세요';
 
   @override
-  String get botsMobileApiMissing => '모바일에서는 아직 지원하지 않아요. 우선 DSH Web에서 사용해 주세요';
+  String get botsMobileApiMissing => '모바일에서는 아직 지원하지 않아요. 우선 NovaCore Web에서 사용해 주세요';
 
   @override
   String get botsCreationConnectionChanged => '연결이 변경되었어요. 현재 호스트에서 만들려면 생성 페이지를 다시 열어 주세요.';
@@ -6088,7 +6088,7 @@ class L10nKo extends L10n {
   String get catalogDiagnosticsSummary => '진단 패키지 내보내기';
 
   @override
-  String get catalogWebSummary => 'DSH 공식 인터페이스';
+  String get catalogWebSummary => 'NovaCore 공식 인터페이스';
 
   @override
   String get catalogPluginPanel => '플러그인 패널';
@@ -6100,7 +6100,7 @@ class L10nKo extends L10n {
   String get catalogAllFeatures => '모든 기능';
 
   @override
-  String get catalogAllFeaturesSubtitle => 'DSH Web의 기능을 여기에서도 모두 쓸 수 있어요';
+  String get catalogAllFeaturesSubtitle => 'NovaCore Web의 기능을 여기에서도 모두 쓸 수 있어요';
 
   @override
   String get catalogOpenChatFirst => '먼저 채팅을 열어 주세요';
@@ -6759,7 +6759,7 @@ class L10nKo extends L10n {
   String get chatOpenInDefaultApp => '기본 앱으로 열기';
 
   @override
-  String get chatDownloadsFolderHint => '다운로드/DSH-Go 폴더';
+  String get chatDownloadsFolderHint => '다운로드/NovaCore Go 폴더';
 
   @override
   String chatSavedToDownloadsPath(String path) {
@@ -7461,7 +7461,7 @@ class L10nKo extends L10n {
   String get chatTimelineEditFailed => '적용하지 못했어요. 다시 시도해 주세요';
 
   @override
-  String get chatTimelineReceiptWaiting => 'DSH 처리 대기 중';
+  String get chatTimelineReceiptWaiting => 'NovaCore 처리 대기 중';
 
   @override
   String get chatTimelineReceiptSending => '전송 중';
@@ -7576,7 +7576,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get chatTimelineAwaitingReply => 'DSH 답변 대기 중';
+  String get chatTimelineAwaitingReply => 'NovaCore 답변 대기 중';
 
   @override
   String get chatTimelineOpenDetails => '세부 정보';
@@ -7821,7 +7821,7 @@ class L10nKo extends L10n {
   String get commonOpenWith => '다른 앱으로 열기';
 
   @override
-  String get commonOpenInWeb => 'DSH Web에서 열기';
+  String get commonOpenInWeb => 'NovaCore Web에서 열기';
 
   @override
   String get commonUntitledChat => '제목 없는 채팅';
@@ -7991,7 +7991,7 @@ class L10nKo extends L10n {
   String get companionAssistantChoose => '기본 디지털 어시스턴트 선택';
 
   @override
-  String get companionAssistantChooseHint => '시스템 설정에서 \'DSH Go 컴패니언\'을 기본 어시스턴트로 지정하면 제스처나 버튼으로 언제든 부를 수 있어요.';
+  String get companionAssistantChooseHint => '시스템 설정에서 \'NovaCore Go 컴패니언\'을 기본 어시스턴트로 지정하면 제스처나 버튼으로 언제든 부를 수 있어요.';
 
   @override
   String get companionAssistantSelected => '이미 기본 어시스턴트로 설정되어 있어요. 여기를 눌러 언제든 다른 앱으로 바꿀 수 있어요.';
@@ -8193,7 +8193,7 @@ class L10nKo extends L10n {
   String get companionGreetEasterEgg => '방금 정보 페이지에서 문을 열 번 두드리는 소리가 들렸는데… 숨겨진 승선권을 찾으셨나요?';
 
   @override
-  String get companionGreetStargazer => '우와, DSH Go에 별을 밝혀 주신 걸 봤어요! 앞에서 빛을 비춰 주시니 깊은 바다가 전혀 어둡지 않아요.';
+  String get companionGreetStargazer => '우와, NovaCore Go에 별을 밝혀 주신 걸 봤어요! 앞에서 빛을 비춰 주시니 깊은 바다가 전혀 어둡지 않아요.';
 
   @override
   String companionGreetWorkshopLikes(int total) {
@@ -8386,7 +8386,7 @@ class L10nKo extends L10n {
   String get companionMemoryUnsupported => '이 호스트는 아직 그녀의 기억을 저장할 수 없어요';
 
   @override
-  String get companionMemoryUnsupportedHint => 'DSH Remote 중계에서는 지원되지 않거나, 이 호스트의 dsh-go 브리지가 오래되었어요.';
+  String get companionMemoryUnsupportedHint => 'NovaCore Remote 중계에서는 지원되지 않거나, 이 호스트의 dsh-go 브리지가 오래되었어요.';
 
   @override
   String get companionMemoryLoadFailed => '불러오지 못했어요';
@@ -8452,7 +8452,7 @@ class L10nKo extends L10n {
   String get companionModeFull => '전체';
 
   @override
-  String get companionModeFullHint => '도구와 휴대폰 제어를 포함한 호스트의 DSH 엔진';
+  String get companionModeFullHint => '도구와 휴대폰 제어를 포함한 호스트의 NovaCore 엔진';
 
   @override
   String get companionModelTitle => '그녀의 모델';
@@ -10386,7 +10386,7 @@ class L10nKo extends L10n {
   String get companionNoticesHint => '선택한 앱에 알림이 오면 살펴보고 이야기할 만한 내용일 때만 말을 걸어요';
 
   @override
-  String get companionNoticesNeedsAccess => '마지막 단계: DSH Go의 알림 읽기 권한을 허용해 주세요';
+  String get companionNoticesNeedsAccess => '마지막 단계: NovaCore Go의 알림 읽기 권한을 허용해 주세요';
 
   @override
   String get companionNoticesAllow => '권한 허용';
@@ -10790,10 +10790,10 @@ class L10nKo extends L10n {
   String get computerNoChatsYet => 'DSH를 시작하면 채팅이 여기에 표시돼요';
 
   @override
-  String get computerStartDsh => 'DSH 시작';
+  String get computerStartDsh => 'NovaCore 시작';
 
   @override
-  String get computerInstallDsh => 'DSH 설치';
+  String get computerInstallDsh => 'NovaCore 설치';
 
   @override
   String computerDshFailed(String error) {
@@ -10804,13 +10804,13 @@ class L10nKo extends L10n {
   String get computerSectionTitle => '컴퓨터';
 
   @override
-  String get computerSectionFooter => '데스크톱용 DSH Go가 설치된 컴퓨터는 표시되는 페어링 QR 코드를 스캔하면 돼요. 계정이나 SSH는 필요하지 않아요.';
+  String get computerSectionFooter => '데스크톱용 NovaCore Go가 설치된 컴퓨터는 표시되는 페어링 QR 코드를 스캔하면 돼요. 계정이나 SSH는 필요하지 않아요.';
 
   @override
   String get computerPairEntry => 'QR 스캔으로 컴퓨터 페어링';
 
   @override
-  String get computerPairSubtitle => '컴퓨터의 DSH Go에 표시된 QR 코드를 스캔하거나 페어링 링크를 붙여넣으세요';
+  String get computerPairSubtitle => '컴퓨터의 NovaCore Go에 표시된 QR 코드를 스캔하거나 페어링 링크를 붙여넣으세요';
 
   @override
   String get computerPairAddress => '주소';
@@ -10937,7 +10937,7 @@ class L10nKo extends L10n {
   String get desktopPairTitle => '휴대폰 연결';
 
   @override
-  String get desktopPairHint => '모바일 DSH Go로 QR 코드를 스캔하세요';
+  String get desktopPairHint => '모바일 NovaCore Go로 QR 코드를 스캔하세요';
 
   @override
   String desktopPairExpires(String time) {
@@ -11030,7 +11030,7 @@ class L10nKo extends L10n {
   String get desktopNeedsPart => '실행 구성 요소가 하나 필요해요';
 
   @override
-  String get desktopWelcome => 'DSH Go에 오신 것을 환영해요';
+  String get desktopWelcome => 'NovaCore Go에 오신 것을 환영해요';
 
   @override
   String get desktopWelcomeText => '먼저 이 컴퓨터에 있는 구성을 확인한 뒤 휴대폰을 연결해 보세요';
@@ -11134,7 +11134,7 @@ class L10nKo extends L10n {
 
   @override
   String get desktopFirewallMissingBody =>
-      '같은 Wi-Fi의 휴대폰이 이 컴퓨터를 찾으려면 Windows에서 DSH Go 호스트의 개인 네트워크 액세스를 허용해야 해요. 한 번만 확인해 주세요.';
+      '같은 Wi-Fi의 휴대폰이 이 컴퓨터를 찾으려면 Windows에서 NovaCore Go 호스트의 개인 네트워크 액세스를 허용해야 해요. 한 번만 확인해 주세요.';
 
   @override
   String get desktopFirewallMissingAction => '방화벽에서 허용';
@@ -11245,7 +11245,7 @@ class L10nKo extends L10n {
   String get desktopPhoneStepsTitle => '3단계로 페어링';
 
   @override
-  String get desktopPhoneStep1 => '휴대폰에서 DSH Go를 열고 \'기기\' 탭으로 이동하세요';
+  String get desktopPhoneStep1 => '휴대폰에서 NovaCore Go를 열고 \'기기\' 탭으로 이동하세요';
 
   @override
   String get desktopPhoneStep2 => '스캔을 눌러 왼쪽 QR 코드를 비추세요';
@@ -11297,7 +11297,7 @@ class L10nKo extends L10n {
   String get desktopWindowTraySoftwareRender => '소프트웨어 렌더링으로 다시 시작';
 
   @override
-  String get desktopWindowTrayTip => 'DSH Go';
+  String get desktopWindowTrayTip => 'NovaCore Go';
 
   @override
   String get desktopWindowTrayCheckUpdate => '업데이트 확인';
@@ -11584,7 +11584,7 @@ class L10nKo extends L10n {
   String get engineAccountFinishInBrowser => '브라우저에서 로그인을 완료해 주세요';
 
   @override
-  String get engineAccountReturnToDsh => '로그인을 마치면 DSH Go로 돌아오세요';
+  String get engineAccountReturnToDsh => '로그인을 마치면 NovaCore Go로 돌아오세요';
 
   @override
   String get engineAccountFinishingSignIn => '로그인 마무리 중';
@@ -11707,7 +11707,7 @@ class L10nKo extends L10n {
   String get engineGeneralMissing => '이 호스트에는 일반 설정이 없어요';
 
   @override
-  String get engineSettingsVersionRequired => 'DSH 0.2.1 이상이 필요해요';
+  String get engineSettingsVersionRequired => 'NovaCore 0.2.1 이상이 필요해요';
 
   @override
   String get engineGeneralWebDisplay => '웹 표시';
@@ -11716,7 +11716,7 @@ class L10nKo extends L10n {
   String get engineGeneralWebSending => '웹 전송';
 
   @override
-  String get engineGeneralWebOnlyHint => '이 호스트의 DSH Web에만 적용되며 네이티브 채팅에는 영향을 주지 않아요';
+  String get engineGeneralWebOnlyHint => '이 호스트의 NovaCore Web에만 적용되며 네이티브 채팅에는 영향을 주지 않아요';
 
   @override
   String get engineGeneralData => '데이터';
@@ -12278,7 +12278,7 @@ class L10nKo extends L10n {
 
   @override
   String get engineProvidersUnavailableBody =>
-      '호스트가 사용자 지정 제공업체 설정을 제공하지 않아요. 주로 가져온 모델 설정 오류 등으로 모델 플러그인이 시작되지 않았거나 호스트의 DSH 버전이 0.2.1 미만일 수 있어요. 플러그인 페이지에서 로드에 실패한 플러그인이 있는지 확인하거나 엔진을 재시작한 뒤 다시 시도해 주세요.';
+      '호스트가 사용자 지정 제공업체 설정을 제공하지 않아요. 주로 가져온 모델 설정 오류 등으로 모델 플러그인이 시작되지 않았거나 호스트의 NovaCore 버전이 0.2.1 미만일 수 있어요. 플러그인 페이지에서 로드에 실패한 플러그인이 있는지 확인하거나 엔진을 재시작한 뒤 다시 시도해 주세요.';
 
   @override
   String get engineProvidersNotConfiguredHere => '이 호스트에 구성되지 않음';
@@ -12647,7 +12647,7 @@ class L10nKo extends L10n {
   String get engineModelNeedLevel => '최소 한 개 단계를 선택해 주세요';
 
   @override
-  String get engineFieldEditOnWeb => 'DSH Web에서 이 항목 편집';
+  String get engineFieldEditOnWeb => 'NovaCore Web에서 이 항목 편집';
 
   @override
   String get engineSettingsHostChanged => '호스트가 바뀌었어요. 설정을 다시 연 뒤 편집해 주세요.';
@@ -12697,7 +12697,7 @@ class L10nKo extends L10n {
   String get featuresCordisUnavailable => '이 연결에서는 Cordis를 볼 수 없어요';
 
   @override
-  String get featuresCordisRemoteUnavailable => 'DSH Remote 릴레이 연결에서는 사용할 수 없어요';
+  String get featuresCordisRemoteUnavailable => 'NovaCore Remote 릴레이 연결에서는 사용할 수 없어요';
 
   @override
   String get featuresCordisReadFailed => '플러그인을 불러오지 못했어요';
@@ -12915,7 +12915,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get featuresJobOutputSubject => 'DSH 작업 출력';
+  String get featuresJobOutputSubject => 'NovaCore 작업 출력';
 
   @override
   String get featuresJobOutputReadFailed => '출력을 읽지 못했어요';
@@ -13772,7 +13772,7 @@ class L10nKo extends L10n {
   String get featuresExportUnavailable => '이 연결에서는 내보낼 수 없어요';
 
   @override
-  String get featuresExportRemoteHint => 'DSH Remote 릴레이 연결에서는 로그를 가져올 수 없어요. 컴퓨터의 DSH Web에서 내보내 주세요.';
+  String get featuresExportRemoteHint => 'NovaCore Remote 릴레이 연결에서는 로그를 가져올 수 없어요. 컴퓨터의 NovaCore Web에서 내보내 주세요.';
 
   @override
   String get featuresExportShareHint => '문제 제보에 첨부하거나 나에게 보낼 수 있어요';
@@ -13781,7 +13781,7 @@ class L10nKo extends L10n {
   String get featuresExportSaveDownloads => '\'다운로드\'에 저장';
 
   @override
-  String get featuresExportDownloadsHint => '다운로드/DSH-Go 폴더에 저장해요';
+  String get featuresExportDownloadsHint => '다운로드/NovaCore Go 폴더에 저장해요';
 
   @override
   String get featuresExportContents => '이 채팅과 서브 에이전트의 모든 기록과 첨부 파일 포함';
@@ -14054,7 +14054,7 @@ class L10nKo extends L10n {
 
   @override
   String get fileSharingEnableRootBody =>
-      '켜면 Ubuntu와 DSH 엔진을 완전히 중지하고, 외부에서 시스템 파일을 수정할 때 충돌하지 않도록 엔진 시작을 잠가요.\n\n전체 rootfs(시스템 라이브러리, 스크립트, 설정 폴더 포함)가 승인한 SAF 파일 관리자에 읽기/쓰기로 열려요. 복구나 파일 교체를 마치면 바로 유지보수 모드를 꺼서 엔진을 다시 시작할 수 있게 해 주세요.';
+      '켜면 Ubuntu와 NovaCore 엔진을 완전히 중지하고, 외부에서 시스템 파일을 수정할 때 충돌하지 않도록 엔진 시작을 잠가요.\n\n전체 rootfs(시스템 라이브러리, 스크립트, 설정 폴더 포함)가 승인한 SAF 파일 관리자에 읽기/쓰기로 열려요. 복구나 파일 교체를 마치면 바로 유지보수 모드를 꺼서 엔진을 다시 시작할 수 있게 해 주세요.';
 
   @override
   String get fileSharingEnableRootConfirm => '엔진 중지 및 모드 켜기';
@@ -14078,11 +14078,11 @@ class L10nKo extends L10n {
   String get fileSharingBannerExitOnly => '유지보수 모드만 끄기';
 
   @override
-  String get fileSharingMountGuideTitle => 'DSH Go 디렉터리 마운트 방법';
+  String get fileSharingMountGuideTitle => 'NovaCore Go 디렉터리 마운트 방법';
 
   @override
   String get fileSharingMountGuideBody =>
-      '현재 기기에서 기본 파일 선택기(DocumentsUI)를 제공하지 않아요(일부 커스텀 Android 기기에서 흔함). SAF를 지원하는 외부 파일 관리자에서 직접 마운트해 주세요.\n\n1. MT Manager 또는 Material Files 열기\n2. 사이드바에서 \'로컬 저장소 추가\' / \'저장소 액세스 프레임워크\' 선택\n3. 목록에서 \'DSH Go\' 워크스페이스 또는 rootfs 항목을 선택해 권한 허용\n\n참고: USB(MTP)로 컴퓨터에 연결해도 이 폴더는 표시되지 않으며, 위 스위치를 끄면 저장된 북마크 권한이 즉시 해제돼요.';
+      '현재 기기에서 기본 파일 선택기(DocumentsUI)를 제공하지 않아요(일부 커스텀 Android 기기에서 흔함). SAF를 지원하는 외부 파일 관리자에서 직접 마운트해 주세요.\n\n1. MT Manager 또는 Material Files 열기\n2. 사이드바에서 \'로컬 저장소 추가\' / \'저장소 액세스 프레임워크\' 선택\n3. 목록에서 \'NovaCore Go\' 워크스페이스 또는 rootfs 항목을 선택해 권한 허용\n\n참고: USB(MTP)로 컴퓨터에 연결해도 이 폴더는 표시되지 않으며, 위 스위치를 끄면 저장된 북마크 권한이 즉시 해제돼요.';
 
   @override
   String get fileSharingMountGuideEnableFirst =>
@@ -14187,7 +14187,7 @@ class L10nKo extends L10n {
   String get harmonyPageUnavailable => '이 버전에서는 이 페이지를 사용할 수 없어요';
 
   @override
-  String get harmonyNotificationSettingsFailed => '시스템 설정을 열지 못했어요. \'설정 → 알림 및 상태 표시줄 → DSH Go\'에서 켜주세요.';
+  String get harmonyNotificationSettingsFailed => '시스템 설정을 열지 못했어요. \'설정 → 알림 및 상태 표시줄 → NovaCore Go\'에서 켜주세요.';
 
   @override
   String get harmonySearchUnavailable => '이 버전에서는 이 기능을 사용할 수 없어요';
@@ -14206,7 +14206,7 @@ class L10nKo extends L10n {
 
   @override
   String get harmonyCredentialsClearBody =>
-      '다시 시도해도 복구할 수 없어 초기화해야 해요.\n\n이 기기에 저장된 API 키, DSH Remote 로그인, SSH 비밀번호/개인 키, 포럼 로그인 정보가 삭제돼요(다시 입력하거나 로그인해야 해요). 이미 공유한 링크는 유지되지만 이 기기에서는 더 이상 삭제할 수 없어요. 채팅과 호스트 목록은 유지되며, 이 작업은 되돌릴 수 없어요.';
+      '다시 시도해도 복구할 수 없어 초기화해야 해요.\n\n이 기기에 저장된 API 키, NovaCore Remote 로그인, SSH 비밀번호/개인 키, 포럼 로그인 정보가 삭제돼요(다시 입력하거나 로그인해야 해요). 이미 공유한 링크는 유지되지만 이 기기에서는 더 이상 삭제할 수 없어요. 채팅과 호스트 목록은 유지되며, 이 작업은 되돌릴 수 없어요.';
 
   @override
   String get harmonyCredentialsClearAction => '키 지우기';
@@ -14321,7 +14321,7 @@ class L10nKo extends L10n {
   String get harmonyLiveBlockedTitle => '시스템에서 진행 상황 알림이 허용되지 않았어요';
 
   @override
-  String get harmonyLiveBlockedText => '시스템 설정에서 DSH Go 알림을 켜주세요';
+  String get harmonyLiveBlockedText => '시스템 설정에서 NovaCore Go 알림을 켜주세요';
 
   @override
   String get harmonyAlertsOffTitle => '리마인더 알림 꺼짐';
@@ -14437,7 +14437,7 @@ class L10nKo extends L10n {
 
   @override
   String harmonySafeRepairPrompt(String what) {
-    return '내 DSH 정상 모드에 문제가 생겼어요($what). 지금은 안전 모드이며 앱 기본 구성을 사용 중이고, 원래 설정은 그대로 있어요. 원인을 찾아주고, 수정하기 전에 무엇을 바꿀지 먼저 알려주세요.';
+    return '내 NovaCore 정상 모드에 문제가 생겼어요($what). 지금은 안전 모드이며 앱 기본 구성을 사용 중이고, 원래 설정은 그대로 있어요. 원인을 찾아주고, 수정하기 전에 무엇을 바꿀지 먼저 알려주세요.';
   }
 
   @override
@@ -15360,7 +15360,7 @@ class L10nKo extends L10n {
   String get hubSettingsStorageAllow => '접근 허용';
 
   @override
-  String get hubSettingsStorageDenied => '저장공간 권한을 받지 못했어요. 시스템 설정에서 DSH Go에 \'모든 파일 접근 권한\'을 허용한 뒤 다시 시도해 주세요';
+  String get hubSettingsStorageDenied => '저장공간 권한을 받지 못했어요. 시스템 설정에서 NovaCore Go에 \'모든 파일 접근 권한\'을 허용한 뒤 다시 시도해 주세요';
 
   @override
   String get hubSettingsRestartRequired => '엔진을 재시작하면 적용돼요';
@@ -15414,7 +15414,7 @@ class L10nKo extends L10n {
   String get hubSettingsWebPhoneLayout => '웹 모바일 레이아웃';
 
   @override
-  String get hubSettingsWebPhoneLayoutHint => 'DSH Web을 휴대폰 화면에 맞게 재배치해요';
+  String get hubSettingsWebPhoneLayoutHint => 'NovaCore Web을 휴대폰 화면에 맞게 재배치해요';
 
   @override
   String get hubSettingsEngineExtensions => '엔진 및 확장';
@@ -15486,7 +15486,7 @@ class L10nKo extends L10n {
   String get hubPluginInstalledVersion => '설치된 버전';
 
   @override
-  String get hubPluginRequiresDsh => '필요한 DSH 버전';
+  String get hubPluginRequiresDsh => '필요한 NovaCore 버전';
 
   @override
   String get hubPluginPackageName => '패키지 이름';
@@ -15522,7 +15522,7 @@ class L10nKo extends L10n {
   String get hubPluginRetryInstall => '설치 다시 시도';
 
   @override
-  String get hubPluginOfficial => 'DSH 공식';
+  String get hubPluginOfficial => 'NovaCore 공식';
 
   @override
   String get hubPluginNotLoaded => '정상적으로 불러오지 못했어요';
@@ -15691,7 +15691,7 @@ class L10nKo extends L10n {
   String get hubInterfaceHome => '홈';
 
   @override
-  String get hubInterfaceWebHint => 'DSH 공식 웹 버전';
+  String get hubInterfaceWebHint => 'NovaCore 공식 웹 버전';
 
   @override
   String get hubInterfaceOpenWeb => '웹 버전 열기';
@@ -15721,10 +15721,10 @@ class L10nKo extends L10n {
   String get hubTableTintNoneHint => '격자선만 남겨 가장 가볍게 표시해요';
 
   @override
-  String get hubAbout => 'DSH Go 정보';
+  String get hubAbout => 'NovaCore Go 정보';
 
   @override
-  String get hubAboutAuthor => 'DSH Go 원작자';
+  String get hubAboutAuthor => 'NovaCore Go 원작자';
 
   @override
   String get hubAboutWebsite => '개인 웹사이트';
@@ -15820,7 +15820,7 @@ class L10nKo extends L10n {
 
   @override
   String get easterEggTicketBody =>
-      '여기까지 찾아와 주셔서 고마워요. DSH Go는 휴대폰 안에서 스스로 헤엄치는 작은 날치예요. 여러분의 기발한 상상들이 현실이 되는 길에 늘 함께할게요.';
+      '여기까지 찾아와 주셔서 고마워요. NovaCore Go는 휴대폰 안에서 스스로 헤엄치는 작은 날치예요. 여러분의 기발한 상상들이 현실이 되는 길에 늘 함께할게요.';
 
   @override
   String get easterEggTicketFirstEcho => '처음 만난 날';
@@ -15896,7 +15896,7 @@ class L10nKo extends L10n {
 
   @override
   String stargazerBadgeDesc(String login) {
-    return 'GitHub에서 DSH Go에 별을 밝혔어요 · @$login 각인 완료';
+    return 'GitHub에서 NovaCore Go에 별을 밝혔어요 · @$login 각인 완료';
   }
 
   @override
@@ -16145,7 +16145,7 @@ class L10nKo extends L10n {
   String get iosSaveToFiles => '\'파일\'에 저장';
 
   @override
-  String get iosFilesFolderHint => '파일 앱의 DSH Go 폴더';
+  String get iosFilesFolderHint => '파일 앱의 NovaCore Go 폴더';
 
   @override
   String get iosSavingToFiles => '\'파일\'에 저장하는 중…';
@@ -16157,7 +16157,7 @@ class L10nKo extends L10n {
   String get iosEnableBanners => '배너가 표시되지 않으면 시스템 설정에서 \'배너\'를 켜주세요';
 
   @override
-  String get iosNotificationSettingsFailed => '시스템 설정을 열지 못했어요. \'설정 → DSH Go → 알림\'에서 켜주세요.';
+  String get iosNotificationSettingsFailed => '시스템 설정을 열지 못했어요. \'설정 → NovaCore Go → 알림\'에서 켜주세요.';
 
   @override
   String get iosRemoteAlertsRequirement =>
@@ -16171,7 +16171,7 @@ class L10nKo extends L10n {
 
   @override
   String get iosPluginsPermissionLocalThirdParty =>
-      '플러그인은 DSH와 동일한 권한을 가져요. 워크스페이스 샌드박스 제한 없이 파일 읽기/쓰기, 명령 실행, API 키 읽기가 가능해요.\n\n서드파티 제공 플러그인으로 DSH 공식 검토를 거치지 않았어요.';
+      '플러그인은 DSH와 동일한 권한을 가져요. 워크스페이스 샌드박스 제한 없이 파일 읽기/쓰기, 명령 실행, API 키 읽기가 가능해요.\n\n서드파티 제공 플러그인으로 NovaCore 공식 검토를 거치지 않았어요.';
 
   @override
   String get iosPluginsPermissionLocalTrusted =>
@@ -16439,7 +16439,7 @@ class L10nKo extends L10n {
 
   @override
   String get iosSpeechCallEndNoRecognizerSignedIn =>
-      '현재 연결에서는 로그인한 계정으로 통화 녹음을 인식할 수 없어요(예: DSH Remote 중계 사용 시).\n\nDeepSeek API 키를 입력하거나 다른 클라우드 음성 인식을 설정해 주세요(iOS에서는 로컬 음성 모델을 지원하지 않아요).';
+      '현재 연결에서는 로그인한 계정으로 통화 녹음을 인식할 수 없어요(예: NovaCore Remote 중계 사용 시).\n\nDeepSeek API 키를 입력하거나 다른 클라우드 음성 인식을 설정해 주세요(iOS에서는 로컬 음성 모델을 지원하지 않아요).';
 
   @override
   String get iosPhoneLinkErrorPairingRejected => '기기에서 이 페어링 자격 증명을 수락하지 않았어요. 새로 생성해 다시 가져와 주세요.';
@@ -16642,7 +16642,7 @@ class L10nKo extends L10n {
 
   @override
   String get iconShortcutNote =>
-      'Android 정책상 앱 아이콘 자체를 임의 이미지로 바꿀 수 없어 DSH Go를 여는 별도 바로가기를 추가해요. 일부 런처에서는 모서리에 작은 배지가 붙을 수 있어요';
+      'Android 정책상 앱 아이콘 자체를 임의 이미지로 바꿀 수 없어 NovaCore Go를 여는 별도 바로가기를 추가해요. 일부 런처에서는 모서리에 작은 배지가 붙을 수 있어요';
 
   @override
   String get iconShortcutAdded => '홈 화면에 추가했어요';
@@ -16651,7 +16651,7 @@ class L10nKo extends L10n {
   String get iconShortcutConfirm => '표시되는 팝업 창에서 확인해 주세요';
 
   @override
-  String get iconShortcutNoDialog => '팝업이 안 뜨나요? 시스템 설정에서 DSH Go의 홈 화면 바로가기 생성 권한을 허용해 주세요';
+  String get iconShortcutNoDialog => '팝업이 안 뜨나요? 시스템 설정에서 NovaCore Go의 홈 화면 바로가기 생성 권한을 허용해 주세요';
 
   @override
   String get iconShortcutSettings => '설정 열기';
@@ -16885,7 +16885,7 @@ class L10nKo extends L10n {
   String get livePublicWaiting => 'DSH가 확인을 기다리고 있어요';
 
   @override
-  String get livePublicDone => 'DSH 작업이 끝났어요';
+  String get livePublicDone => 'NovaCore 작업이 끝났어요';
 
   @override
   String get livePublicFailed => 'DSH에 오류가 발생했어요';
@@ -16910,19 +16910,19 @@ class L10nKo extends L10n {
   String get liveBlockedTitle => '실시간 알림 권한이 꺼져 있어요';
 
   @override
-  String get liveBlockedText => '시스템 설정에서 DSH Go의 \'실시간 알림\'(일부 기기에서는 \'실시간 경고\') 권한을 켜 주세요.';
+  String get liveBlockedText => '시스템 설정에서 NovaCore Go의 \'실시간 알림\'(일부 기기에서는 \'실시간 경고\') 권한을 켜 주세요.';
 
   @override
-  String get liveBlockedTextXiaomi => '시스템 설정에서 DSH Go의 \'실시간 알림\' 또는 \'포커스 알림\'(Super Island)을 켜 주세요.';
+  String get liveBlockedTextXiaomi => '시스템 설정에서 NovaCore Go의 \'실시간 알림\' 또는 \'포커스 알림\'(Super Island)을 켜 주세요.';
 
   @override
-  String get liveBlockedTextOppo => '시스템 설정에서 DSH Go의 \'Fluid Cloud\'(실시간 알림)를 켜 주세요.';
+  String get liveBlockedTextOppo => '시스템 설정에서 NovaCore Go의 \'Fluid Cloud\'(실시간 알림)를 켜 주세요.';
 
   @override
-  String get liveBlockedTextHonor => '시스템 설정에서 DSH Go의 \'Magic Capsule\'(실시간 알림)을 켜 주세요.';
+  String get liveBlockedTextHonor => '시스템 설정에서 NovaCore Go의 \'Magic Capsule\'(실시간 알림)을 켜 주세요.';
 
   @override
-  String get liveBlockedTextSamsung => '시스템 설정에서 DSH Go의 \'실시간 알림\'(Now Bar)을 켜 주세요.';
+  String get liveBlockedTextSamsung => '시스템 설정에서 NovaCore Go의 \'실시간 알림\'(Now Bar)을 켜 주세요.';
 
   @override
   String get liveChannelBlockedTitle => '실시간 알림 채널이 꺼져 있거나 무음이에요';
@@ -16934,7 +16934,7 @@ class L10nKo extends L10n {
   String get liveFocusBlockedTitle => 'HyperOS 포커스 알림이 꺼져 있어요';
 
   @override
-  String get liveFocusBlockedText => '시스템 알림 설정에서 DSH Go의 \'포커스 알림\' 또는 \'Super Island\' 권한을 켜 주세요.';
+  String get liveFocusBlockedText => '시스템 알림 설정에서 NovaCore Go의 \'포커스 알림\' 또는 \'Super Island\' 권한을 켜 주세요.';
 
   @override
   String get liveDiagBackendAndroid16 => 'Android 16 Live Updates';
@@ -16980,7 +16980,7 @@ class L10nKo extends L10n {
   String get liveIosUnsupported => 'iOS 16.2 이상이 필요해요';
 
   @override
-  String get liveIosBlockedText => '\'설정\' → \'DSH Go\'에서 \'실시간 현황\'을 켜 주세요';
+  String get liveIosBlockedText => '\'설정\' → \'NovaCore Go\'에서 \'실시간 현황\'을 켜 주세요';
 
   @override
   String get localeTitle => '언어';
@@ -17130,7 +17130,7 @@ class L10nKo extends L10n {
   String get marketInstallRefused => '이 엔진에서는 마켓 플러그인을 설치할 수 없어요';
 
   @override
-  String get localEnvChooseUseTitle => 'DSH Go를 어떻게 사용하고 싶나요?';
+  String get localEnvChooseUseTitle => 'NovaCore Go를 어떻게 사용하고 싶나요?';
 
   @override
   String get localEnvTavernTitle => '캐릭터와 채팅하기';
@@ -17143,7 +17143,7 @@ class L10nKo extends L10n {
 
   @override
   String get marketDisclaimerBody =>
-      '서드파티 플러그인은 각 개발자가 제출하고 유지 관리해요. 마켓에 등록되거나 자동 검사를 통과했다고 해서 DSH Go 공식 추천을 의미하지는 않으며, 플러그인의 보안, 개인정보 보호 또는 호환성을 보장하지 않아요. 플러그인 내부의 외부 링크, 홍보 및 유료 서비스는 DSH Go 공식 서비스가 아니에요.\n\n플러그인은 실행 권한 범위 내에서 인터넷에 연결하거나 원격 콘텐츠를 불러오고, 데이터를 읽거나 수정 및 전송할 수 있어요. 설치하거나 업데이트하기 전에 개발자, 출처, 필요한 권한 및 개인정보 안내를 꼭 확인하세요. 신뢰할 수 없는 플러그인에 비밀번호, API 키 등 민감한 정보를 제공하지 말고, 출처가 불분명한 링크를 통해 로그인하거나 결제하지 마세요.\n\n서드파티 개발자는 관련 법령에 따라 자신의 플러그인 및 서비스에 대한 책임을 져요. 이 안내는 사용자가 법적으로 가지는 권리를 제한하지 않으며, DSH Go가 법령상 부담하는 책임을 면제하지도 않아요. 이상이 발견되면 플러그인을 비활성화하고 프로젝트 피드백 채널을 통해 플러그인 이름, 버전 및 문제 내용을 알려 주세요. 이때 키나 민감 정보가 가려지지 않은 로그는 첨부하지 마세요.';
+      '서드파티 플러그인은 각 개발자가 제출하고 유지 관리해요. 마켓에 등록되거나 자동 검사를 통과했다고 해서 NovaCore Go 공식 추천을 의미하지는 않으며, 플러그인의 보안, 개인정보 보호 또는 호환성을 보장하지 않아요. 플러그인 내부의 외부 링크, 홍보 및 유료 서비스는 NovaCore Go 공식 서비스가 아니에요.\n\n플러그인은 실행 권한 범위 내에서 인터넷에 연결하거나 원격 콘텐츠를 불러오고, 데이터를 읽거나 수정 및 전송할 수 있어요. 설치하거나 업데이트하기 전에 개발자, 출처, 필요한 권한 및 개인정보 안내를 꼭 확인하세요. 신뢰할 수 없는 플러그인에 비밀번호, API 키 등 민감한 정보를 제공하지 말고, 출처가 불분명한 링크를 통해 로그인하거나 결제하지 마세요.\n\n서드파티 개발자는 관련 법령에 따라 자신의 플러그인 및 서비스에 대한 책임을 져요. 이 안내는 사용자가 법적으로 가지는 권리를 제한하지 않으며, NovaCore Go가 법령상 부담하는 책임을 면제하지도 않아요. 이상이 발견되면 플러그인을 비활성화하고 프로젝트 피드백 채널을 통해 플러그인 이름, 버전 및 문제 내용을 알려 주세요. 이때 키나 민감 정보가 가려지지 않은 로그는 첨부하지 마세요.';
 
   @override
   String get marketDisclaimerLeave => '나중에 보기';
@@ -17155,7 +17155,7 @@ class L10nKo extends L10n {
   String get marketSectionOfficial => '공식';
 
   @override
-  String get marketSectionAdapted => 'DSH Go 최적화';
+  String get marketSectionAdapted => 'NovaCore Go 최적화';
 
   @override
   String get marketSectionAll => '전체';
@@ -17173,7 +17173,7 @@ class L10nKo extends L10n {
   String get marketTierOfficial => '공식';
 
   @override
-  String get marketTierAdapted => 'DSH Go 최적화';
+  String get marketTierAdapted => 'NovaCore Go 최적화';
 
   @override
   String get marketRiskMedium => '중간 위험';
@@ -17218,10 +17218,10 @@ class L10nKo extends L10n {
   String get marketFlagObfuscatedBody => '압축되거나 난독화된 대용량 파일이 있어 동작을 파악하기 어려워요';
 
   @override
-  String get marketFlagNotAdapted => 'DSH Go 미최적화';
+  String get marketFlagNotAdapted => 'NovaCore Go 미최적화';
 
   @override
-  String get marketFlagNotAdaptedBody => 'DSH Go 네이티브 프로토콜을 선언하지 않아 앱 내 네이티브 화면이 없어요';
+  String get marketFlagNotAdaptedBody => 'NovaCore Go 네이티브 프로토콜을 선언하지 않아 앱 내 네이티브 화면이 없어요';
 
   @override
   String get marketFlagOtherBody => '자동 검사에서 보고된 기타 항목이에요';
@@ -17257,11 +17257,11 @@ class L10nKo extends L10n {
   String get marketPinnedVersion => '고정 버전';
 
   @override
-  String get marketRequiresApp => 'DSH Go 필요';
+  String get marketRequiresApp => 'NovaCore Go 필요';
 
   @override
   String marketNeedsApp(String version) {
-    return 'DSH Go $version 이상 버전이 필요해요';
+    return 'NovaCore Go $version 이상 버전이 필요해요';
   }
 
   @override
@@ -17315,7 +17315,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get marketViewOfficial => 'DSH Go 마켓';
+  String get marketViewOfficial => 'NovaCore Go 마켓';
 
   @override
   String get marketViewCommunity => '커뮤니티 목록';
@@ -17330,7 +17330,7 @@ class L10nKo extends L10n {
   String get marketNoFilteredPlugins => '조건에 맞는 플러그인이 없어요';
 
   @override
-  String get marketSourcePro => 'DSH Market Pro';
+  String get marketSourcePro => 'NovaCore Market Pro';
 
   @override
   String get marketSourceDshfind => 'dshfind';
@@ -17340,10 +17340,10 @@ class L10nKo extends L10n {
 
   @override
   String get marketSourceNotePro =>
-      'Bruce Van이 MIT 라이선스로 운영하는 서드파티 커뮤니티 목록이에요. DSH Go 공식 서비스가 아니며, 등록이 보안 검사를 의미하지는 않아요.';
+      'Bruce Van이 MIT 라이선스로 운영하는 서드파티 커뮤니티 목록이에요. NovaCore Go 공식 서비스가 아니며, 등록이 보안 검사를 의미하지는 않아요.';
 
   @override
-  String get marketSourceNoteDshfind => 'dshfind에서 제공하는 서드파티 커뮤니티 목록이에요. DSH Go 공식 서비스가 아니며, 등록이 보안 검사를 의미하지는 않아요.';
+  String get marketSourceNoteDshfind => 'dshfind에서 제공하는 서드파티 커뮤니티 목록이에요. NovaCore Go 공식 서비스가 아니며, 등록이 보안 검사를 의미하지는 않아요.';
 
   @override
   String get marketOfficialEmpty => '공식 마켓에 등록된 플러그인이 아직 없어요';
@@ -17352,7 +17352,7 @@ class L10nKo extends L10n {
   String get marketTagsTitle => '태그';
 
   @override
-  String get marketFeaturesTitle => 'DSH Go 지원 기능';
+  String get marketFeaturesTitle => 'NovaCore Go 지원 기능';
 
   @override
   String get marketFeatureNativeSlots => '네이티브 슬롯';
@@ -18596,7 +18596,7 @@ class L10nKo extends L10n {
   String get phoneDiagnosticsSave => '\'다운로드\'에 저장';
 
   @override
-  String get phoneDiagnosticsSaveHint => '다운로드/DSH-Go에 저장';
+  String get phoneDiagnosticsSaveHint => '다운로드/NovaCore Go에 저장';
 
   @override
   String get phoneDiagnosticsNote => '버전, 기기 정보, 로그 및 최근 충돌 기록이 포함되며 API 키와 토큰은 제외돼요';
@@ -18756,7 +18756,7 @@ class L10nKo extends L10n {
   String get phoneLogEmpty => '아직 로그가 없어요';
 
   @override
-  String get phoneLogShareTitle => 'DSH 엔진 로그';
+  String get phoneLogShareTitle => 'NovaCore 엔진 로그';
 
   @override
   String get phoneLogCopyAll => '모두 복사';
@@ -18953,7 +18953,7 @@ class L10nKo extends L10n {
   String get phoneDndEnabled => '방해 금지 모드가 켜졌어요';
 
   @override
-  String get phoneDndShizukuPermissionFailed => '권한이 없어요. Shizuku \'앱 관리\'에서 DSH Go를 허용해 주세요.';
+  String get phoneDndShizukuPermissionFailed => '권한이 없어요. Shizuku \'앱 관리\'에서 NovaCore Go를 허용해 주세요.';
 
   @override
   String get phoneDndPairedConnect => '페어링됐어요. \'연결\'을 탭하세요.';
@@ -19059,7 +19059,7 @@ class L10nKo extends L10n {
       'root가 연결됐어요. 연결이 끊기면 여기서 다시 선택해야 해요. \'추가 설정\'에서 \'root 채널 유지\'를 켜면 끊어질 때 자동으로 다시 요청해요.';
 
   @override
-  String get phoneDndRootConnectedKept => 'root가 연결됐어요. 연결이 끊기면 DSH Go가 자동으로 다시 요청해요.';
+  String get phoneDndRootConnectedKept => 'root가 연결됐어요. 연결이 끊기면 NovaCore Go가 자동으로 다시 요청해요.';
 
   @override
   String get phoneDndRootRetry => 'root 권한 다시 요청';
@@ -19074,10 +19074,10 @@ class L10nKo extends L10n {
   String get phoneDndStartShizuku => 'Shizuku를 열고 Wi-Fi에 연결된 상태에서 \'무선 디버깅으로 시작\'을 진행하세요. 돌아오면 자동으로 새로고침돼요.';
 
   @override
-  String get phoneDndGrantShizukuHint => 'Shizuku가 실행 중이에요. 이제 DSH Go에 권한을 허용해 주세요.';
+  String get phoneDndGrantShizukuHint => 'Shizuku가 실행 중이에요. 이제 NovaCore Go에 권한을 허용해 주세요.';
 
   @override
-  String get phoneDndGrantShizuku => 'DSH Go 권한 허용';
+  String get phoneDndGrantShizuku => 'NovaCore Go 권한 허용';
 
   @override
   String get phoneDndShizukuAllSet => 'Shizuku가 실행 중이고 권한도 허용됐어요. 이제 백그라운드 화면을 연결하세요.';
@@ -19089,7 +19089,7 @@ class L10nKo extends L10n {
   String get phoneDndShizukuRunning => 'Shizuku 실행 중';
 
   @override
-  String get phoneDndShizukuGranted => 'DSH Go 권한 허용됨';
+  String get phoneDndShizukuGranted => 'NovaCore Go 권한 허용됨';
 
   @override
   String get phoneDndShizukuCompatibility => '이 Android 버전은 공식 Shizuku 버전과 호환성 문제가 있어요.';
@@ -19117,7 +19117,7 @@ class L10nKo extends L10n {
   String get phoneDndGetPairingCodeStep => '\'무선 디버깅\'에서 \'페어링 코드로 기기 페어링\'을 탭하고 6자리 페어링 코드를 확인하세요.';
 
   @override
-  String get phoneDndEnterPairingCodeStep => '알림창을 내려 DSH 알림에 페어링 코드를 입력한 뒤, 페어링이 완료되면 \'연결\'을 탭하세요.';
+  String get phoneDndEnterPairingCodeStep => '알림창을 내려 NovaCore 알림에 페어링 코드를 입력한 뒤, 페어링이 완료되면 \'연결\'을 탭하세요.';
 
   @override
   String get phoneDndStartPairing => '페어링 시작';
@@ -19198,7 +19198,7 @@ class L10nKo extends L10n {
   String get phoneOpenAccessibilityFailed => '시스템 설정을 열 수 없어요. \'설정 → 접근성\'에서 DSH를 찾아 주세요.';
 
   @override
-  String get phoneOpenAppInfoFailed => '앱 정보를 열 수 없어요. \'설정 → 앱\'에서 DSH Go를 찾아 주세요.';
+  String get phoneOpenAppInfoFailed => '앱 정보를 열 수 없어요. \'설정 → 앱\'에서 NovaCore Go를 찾아 주세요.';
 
   @override
   String get phoneStopFailed => '중지하지 못했어요. 플로팅 바나 알림의 \'중지\'를 탭해 주세요.';
@@ -19437,7 +19437,7 @@ class L10nKo extends L10n {
 
   @override
   String get phoneRestrictedTryAccessibility =>
-      '먼저 \'접근성\'에서 DSH 스위치를 한 번 탭하고, \'제한된 설정\' 팝업이 뜨면 \'확인\'을 누르세요. 이 단계를 거쳐야 아래 옵션이 나타나요.';
+      '먼저 \'접근성\'에서 NovaCore 스위치를 한 번 탭하고, \'제한된 설정\' 팝업이 뜨면 \'확인\'을 누르세요. 이 단계를 거쳐야 아래 옵션이 나타나요.';
 
   @override
   String get phoneRestrictedOpenInfoStep => '여기로 돌아와 \'앱 정보 열기\'를 탭하세요.';
@@ -19450,13 +19450,13 @@ class L10nKo extends L10n {
 
   @override
   String get phoneRestrictedTryOverlay =>
-      '먼저 \'플로팅 창\'에서 DSH Go 스위치를 한 번 탭하고, \'제한된 설정\' 팝업이 뜨면 \'확인\'을 누르세요. 이 단계를 거쳐야 아래 옵션이 나타나요.';
+      '먼저 \'플로팅 창\'에서 NovaCore Go 스위치를 한 번 탭하고, \'제한된 설정\' 팝업이 뜨면 \'확인\'을 누르세요. 이 단계를 거쳐야 아래 옵션이 나타나요.';
 
   @override
-  String get phoneRestrictedBackOverlay => '\'플로팅 창\' 설정으로 돌아가 DSH Go를 켜세요.';
+  String get phoneRestrictedBackOverlay => '\'플로팅 창\' 설정으로 돌아가 NovaCore Go를 켜세요.';
 
   @override
-  String get phoneRestrictedHuaweiOverlay => '화웨이 HarmonyOS 4 이하 버전은 보통 이 단계가 필요 없어요. 바로 \'플로팅 창\'에서 DSH Go를 켜면 돼요.';
+  String get phoneRestrictedHuaweiOverlay => '화웨이 HarmonyOS 4 이하 버전은 보통 이 단계가 필요 없어요. 바로 \'플로팅 창\'에서 NovaCore Go를 켜면 돼요.';
 
   @override
   String get phoneRestrictedHuaweiAccessibility => '화웨이 HarmonyOS 4 이하 버전은 보통 이 단계가 필요 없어요. 바로 \'접근성\'에서 DSH를 켜면 돼요.';
@@ -19469,7 +19469,7 @@ class L10nKo extends L10n {
 
   @override
   String get phoneRestrictedOppoNote =>
-      'ColorOS에서 이 옵션이 보이지 않으면 기본 \'파일 관리\' 앱으로 DSH 설치 파일(APK)을 덮어씌워 다시 설치한 뒤(삭제할 필요 없이 데이터 유지) 접근성을 켜 주세요.';
+      'ColorOS에서 이 옵션이 보이지 않으면 기본 \'파일 관리\' 앱으로 NovaCore 설치 파일(APK)을 덮어씌워 다시 설치한 뒤(삭제할 필요 없이 데이터 유지) 접근성을 켜 주세요.';
 
   @override
   String get phoneRestrictedHuaweiNote => '접근성에서 \'제한된 설정\' 안내가 나타나면 \'순정 / 기타\' 단계를 따라 진행하세요.';
@@ -19981,7 +19981,7 @@ class L10nKo extends L10n {
   String get phoneControlEnabledPending => '켜짐 · 엔진이 시작되면 적용돼요';
 
   @override
-  String get phoneReturnAfterDone => '완료 후 DSH Go로 돌아가기';
+  String get phoneReturnAfterDone => '완료 후 NovaCore Go로 돌아가기';
 
   @override
   String get phoneReturnAfterDoneHint => '플로팅 바를 접고 대화로 돌아가 결과를 봐요';
@@ -20245,7 +20245,7 @@ class L10nKo extends L10n {
   String get phoneSelfCheckSaving => '저장 중…';
 
   @override
-  String get phoneSelfCheckSaved => '보고서를 다운로드/DSH-Go에 저장했어요';
+  String get phoneSelfCheckSaved => '보고서를 다운로드/NovaCore Go에 저장했어요';
 
   @override
   String get phoneSelfCheckSaveFailed => '보고서를 저장하지 못했어요.';
@@ -20563,7 +20563,7 @@ class L10nKo extends L10n {
 
   @override
   String get phoneBackgroundGuideBody =>
-      '확인이 필요할 때 DSH Go 카드가 팝업으로 표시돼요. 카드를 띄울 수 없으면 알림을 보내거나 앱으로 돌아와요.\n\n시스템 설정에서 휴대폰 제어 알림과 팝업 알림을 허용해 주세요.';
+      '확인이 필요할 때 NovaCore Go 카드가 팝업으로 표시돼요. 카드를 띄울 수 없으면 알림을 보내거나 앱으로 돌아와요.\n\n시스템 설정에서 휴대폰 제어 알림과 팝업 알림을 허용해 주세요.';
 
   @override
   String get phoneBackgroundOemHint =>
@@ -20571,7 +20571,7 @@ class L10nKo extends L10n {
 
   @override
   String get phoneBackgroundReturnHint =>
-      '작업이 끝난 뒤 자동으로 돌아오지 않으면 \'작업 완료 · 결과 보기\' 알림을 탭하세요. 시스템이 알림이나 백그라운드 팝업을 차단한 경우 직접 DSH Go로 전환해 주세요.';
+      '작업이 끝난 뒤 자동으로 돌아오지 않으면 \'작업 완료 · 결과 보기\' 알림을 탭하세요. 시스템이 알림이나 백그라운드 팝업을 차단한 경우 직접 NovaCore Go로 전환해 주세요.';
 
   @override
   String get phoneBackgroundGotIt => '알겠어요';
@@ -20583,7 +20583,7 @@ class L10nKo extends L10n {
   String get phoneBackgroundNotificationBlocked => '휴대폰 제어 알림의 팝업 알림을 허용해 주세요';
 
   @override
-  String get phonePrivilegedUpgrade => '현재 버전에서는 해당 권한 채널을 지원하지 않아요. DSH Go를 업데이트해 주세요.';
+  String get phonePrivilegedUpgrade => '현재 버전에서는 해당 권한 채널을 지원하지 않아요. NovaCore Go를 업데이트해 주세요.';
 
   @override
   String get phonePrivilegedSui => 'Sui';
@@ -20616,11 +20616,11 @@ class L10nKo extends L10n {
   String get phonePrivilegedSuggested => '추천';
 
   @override
-  String get phonePrivilegedRootRiskTitle => 'DSH Go에 root 권한을 부여할까요?';
+  String get phonePrivilegedRootRiskTitle => 'NovaCore Go에 root 권한을 부여할까요?';
 
   @override
   String get phonePrivilegedRootRiskBody =>
-      'Magisk, KernelSU 또는 APatch에서 권한 요청 창이 표시돼요. 허용하면 DSH Go가 root 권한으로 백그라운드 서비스를 실행해요.\n\n\'root 채널 유지\'가 켜져 있을 때만 연결이 끊기거나 재부팅된 뒤 자동으로 권한을 다시 요청해요.';
+      'Magisk, KernelSU 또는 APatch에서 권한 요청 창이 표시돼요. 허용하면 NovaCore Go가 root 권한으로 백그라운드 서비스를 실행해요.\n\n\'root 채널 유지\'가 켜져 있을 때만 연결이 끊기거나 재부팅된 뒤 자동으로 권한을 다시 요청해요.';
 
   @override
   String phoneKeepTitle(String mode) {
@@ -20636,15 +20636,15 @@ class L10nKo extends L10n {
 
   @override
   String get phoneKeepRootDescription =>
-      '연결이 끊기거나 앱을 다시 열거나 휴대폰을 재부팅한 뒤, DSH Go가 스스로 root 관리자에 권한을 다시 요청해요. 허용 여부는 여전히 관리자가 결정해요.';
+      '연결이 끊기거나 앱을 다시 열거나 휴대폰을 재부팅한 뒤, NovaCore Go가 스스로 root 관리자에 권한을 다시 요청해요. 허용 여부는 여전히 관리자가 결정해요.';
 
   @override
   String get phoneKeepSharedDescription =>
-      '연결이 끊기거나 앱을 다시 열거나 휴대폰을 재부팅한 뒤, DSH Go가 기존 권한으로 자동 재연결해요. 따로 권한을 요청하지는 않아요.';
+      '연결이 끊기거나 앱을 다시 열거나 휴대폰을 재부팅한 뒤, NovaCore Go가 기존 권한으로 자동 재연결해요. 따로 권한을 요청하지는 않아요.';
 
   @override
   String get phoneKeepAdbDescription =>
-      '연결이 끊기거나 앱을 다시 열거나 휴대폰을 재부팅한 뒤, DSH Go가 기존 페어링 정보로 Wi-Fi에서 자동 재연결해요. \'접근성 자동 복구\' 권한이 있으면 무선 디버깅 켜기도 한 번 시도해요.';
+      '연결이 끊기거나 앱을 다시 열거나 휴대폰을 재부팅한 뒤, NovaCore Go가 기존 페어링 정보로 Wi-Fi에서 자동 재연결해요. \'접근성 자동 복구\' 권한이 있으면 무선 디버깅 켜기도 한 번 시도해요.';
 
   @override
   String get phoneKeepRestoring => '다시 연결하는 중';
@@ -21165,7 +21165,7 @@ class L10nKo extends L10n {
 
   @override
   String get phoneModeAutoNote =>
-      '시스템 설정과 권한 화면, 비밀번호와 인증 코드, DSH Go 자체 조작은 계속 직접 진행해요. 은행·결제 앱은 기본적으로 접근하지 않으며 설정에서 조정할 수 있어요.';
+      '시스템 설정과 권한 화면, 비밀번호와 인증 코드, NovaCore Go 자체 조작은 계속 직접 진행해요. 은행·결제 앱은 기본적으로 접근하지 않으며 설정에서 조정할 수 있어요.';
 
   @override
   String get phoneModeAutoUnlockNote => 'AI가 시스템 설정이나 비밀번호 등을 다루게 하려면 설정 › 휴대폰 제어 › 제한 해제에서 켤 수 있어요.';
@@ -21183,7 +21183,7 @@ class L10nKo extends L10n {
   String get phoneYoursSecrets => '비밀번호 및 인증 코드';
 
   @override
-  String get phoneYoursOwnApp => 'DSH Go 자체 화면';
+  String get phoneYoursOwnApp => 'NovaCore Go 자체 화면';
 
   @override
   String get phoneYoursDenyList => '앱 규칙에서 \'접근 금지\'로 지정된 앱 (기본적으로 은행·결제 앱 포함)';
@@ -21207,10 +21207,10 @@ class L10nKo extends L10n {
   String get phoneUnlockSecretsHint => '비밀번호, 인증 코드, 결제 비밀번호 입력';
 
   @override
-  String get phoneUnlockOwnApp => 'DSH Go 자체';
+  String get phoneUnlockOwnApp => 'NovaCore Go 자체';
 
   @override
-  String get phoneUnlockOwnAppHint => 'DSH Go 화면 읽기 및 열기';
+  String get phoneUnlockOwnAppHint => 'NovaCore Go 화면 읽기 및 열기';
 
   @override
   String get phoneUnlockBusy => '작업이 진행 중이에요. 끝난 뒤에 켤 수 있어요.';
@@ -21243,7 +21243,7 @@ class L10nKo extends L10n {
   String get phoneUnlockConfirmSecretsTitle => 'AI가 비밀번호와 인증 코드를 입력하도록 허용할까요?';
 
   @override
-  String get phoneUnlockConfirmOwnAppTitle => 'AI가 DSH Go 자체 화면을 읽도록 허용할까요?';
+  String get phoneUnlockConfirmOwnAppTitle => 'AI가 NovaCore Go 자체 화면을 읽도록 허용할까요?';
 
   @override
   String get phoneUnlockCanTitle => '켜면 AI가 할 수 있는 일';
@@ -21285,10 +21285,10 @@ class L10nKo extends L10n {
   String get phoneUnlockSecretsRisk2 => '의도하지 않은 결제나 송금이 완료될 수 있어요';
 
   @override
-  String get phoneUnlockOwnAppCan1 => 'DSH Go 페이지 열기 (탭과 입력은 여전히 차단돼요)';
+  String get phoneUnlockOwnAppCan1 => 'NovaCore Go 페이지 열기 (탭과 입력은 여전히 차단돼요)';
 
   @override
-  String get phoneUnlockOwnAppCan2 => 'DSH Go 화면의 대화 내용과 설정 읽기';
+  String get phoneUnlockOwnAppCan2 => 'NovaCore Go 화면의 대화 내용과 설정 읽기';
 
   @override
   String get phoneUnlockOwnAppRisk1 => '이 화면의 텍스트에 AI를 오도하는 지시가 숨어 있을 수 있어요';
@@ -21303,7 +21303,7 @@ class L10nKo extends L10n {
   String get phoneUnlockDisclaimer2 => 'AI는 웹페이지, 메시지 또는 파일의 내용에 의해 오도될 수 있어요.';
 
   @override
-  String get phoneUnlockDisclaimer3 => '이로 인해 발생하는 계정, 자금, 데이터 또는 기기 손실은 본인 책임이며, DSH Go와 개발자는 책임을 지지 않아요.';
+  String get phoneUnlockDisclaimer3 => '이로 인해 발생하는 계정, 자금, 데이터 또는 기기 손실은 본인 책임이며, NovaCore Go와 개발자는 책임을 지지 않아요.';
 
   @override
   String get phoneUnlockDisclaimer4 => '필요할 때만 일시적으로 켜고 사용 후 끄는 것을 권장해요.';
@@ -21777,7 +21777,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get pluginsImportLocalInvalid => 'npm pack으로 생성한 .tgz DSH 플러그인 패키지를 선택해 주세요.';
+  String get pluginsImportLocalInvalid => 'npm pack으로 생성한 .tgz NovaCore 플러그인 패키지를 선택해 주세요.';
 
   @override
   String get pluginsImportLocalTooLarge => '플러그인 패키지가 너무 커요. 압축 파일 최대 32 MB, 압축 해제 후 최대 128 MB까지 지원해요.';
@@ -21822,7 +21822,7 @@ class L10nKo extends L10n {
   String get pluginsFileWriteFailed => '파일을 저장하지 못했어요';
 
   @override
-  String get pluginsProfileTitle => 'DSH Go 설정';
+  String get pluginsProfileTitle => 'NovaCore Go 설정';
 
   @override
   String get pluginsGistTokenInvalid => 'GitHub 토큰이 유효하지 않거나 Gist 권한이 없어요';
@@ -21857,7 +21857,7 @@ class L10nKo extends L10n {
   String get pluginsReadingPlugins => '플러그인 불러오는 중…';
 
   @override
-  String get pluginsDshOfficial => 'DSH 공식';
+  String get pluginsDshOfficial => 'NovaCore 공식';
 
   @override
   String get pluginsOfficialToggleOnly => '공식 구성 요소는 켜고 끄기만 가능하며 제거할 수 없어요. 이 호스트의 모든 채팅에 적용돼요';
@@ -21969,7 +21969,7 @@ class L10nKo extends L10n {
 
   @override
   String pluginsBuildScriptWarning(String host) {
-    return '스크립트는 $host에서 DSH 권한으로 실행되며 파일을 읽고 쓰거나 네트워크에 접근할 수 있어요.\n\n이 플러그인을 신뢰하는 경우에만 허용해 주세요.';
+    return '스크립트는 $host에서 NovaCore 권한으로 실행되며 파일을 읽고 쓰거나 네트워크에 접근할 수 있어요.\n\n이 플러그인을 신뢰하는 경우에만 허용해 주세요.';
   }
 
   @override
@@ -22122,14 +22122,14 @@ class L10nKo extends L10n {
   String get pluginsMissingFiles => '플러그인 파일이 누락됐어요. 다시 설치하면 해결돼요.';
 
   @override
-  String get pluginsNotDshPlugin => 'DSH 플러그인이 아니어서 불러올 수 없어요';
+  String get pluginsNotDshPlugin => 'NovaCore 플러그인이 아니어서 불러올 수 없어요';
 
   @override
-  String get pluginsIncompatible => '현재 DSH 버전과 호환되지 않아 불러오지 않았어요';
+  String get pluginsIncompatible => '현재 NovaCore 버전과 호환되지 않아 불러오지 않았어요';
 
   @override
   String pluginsRequiresDshVersion(String requiredVersion, String currentVersion) {
-    return 'DSH $requiredVersion 버전이 필요해요 (현재 $currentVersion). 불러오지 않았어요';
+    return 'NovaCore $requiredVersion 버전이 필요해요 (현재 $currentVersion). 불러오지 않았어요';
   }
 
   @override
@@ -22406,7 +22406,7 @@ class L10nKo extends L10n {
   String get pluginsNotifications => '알림';
 
   @override
-  String get pluginsNotificationSettingsFailed => '시스템 설정을 열지 못했어요. 설정 › 앱 › DSH Go › 알림에서 직접 켜 주세요.';
+  String get pluginsNotificationSettingsFailed => '시스템 설정을 열지 못했어요. 설정 › 앱 › NovaCore Go › 알림에서 직접 켜 주세요.';
 
   @override
   String get pluginsSystemNotificationsOff => '시스템 알림이 꺼져 있어요';
@@ -22448,7 +22448,7 @@ class L10nKo extends L10n {
   String get pluginsTestNotificationBody => '알림, 소리, 배너가 정상적으로 작동하고 있어요';
 
   @override
-  String get pluginsTestNotificationPublic => 'DSH 알림 테스트';
+  String get pluginsTestNotificationPublic => 'NovaCore 알림 테스트';
 
   @override
   String get pluginsTestNotificationSent => '테스트 알림을 보냈어요';
@@ -22690,7 +22690,7 @@ class L10nKo extends L10n {
   String get pluginsShareOpenFailed => '이 공유 코드를 열지 못했어요';
 
   @override
-  String get pluginsPluginShareTitle => 'DSH Go 플러그인';
+  String get pluginsPluginShareTitle => 'NovaCore Go 플러그인';
 
   @override
   String get pluginsShareSheetOpenFailed => '공유 창을 열지 못했어요';
@@ -22769,24 +22769,24 @@ class L10nKo extends L10n {
 
   @override
   String pluginsRelayCommandInstruction(String host) {
-    return 'DSH Remote 릴레이 연결에서는 플러그인 켜고 끄기만 지원해요. $host 터미널에서 다음 명령어를 실행해 주세요:';
+    return 'NovaCore Remote 릴레이 연결에서는 플러그인 켜고 끄기만 지원해요. $host 터미널에서 다음 명령어를 실행해 주세요:';
   }
 
   @override
   String get pluginsPermissionLocalThirdParty =>
-      '플러그인은 워크스페이스 샌드박스 제한 없이 DSH 권한으로 실행되며 파일 읽기/쓰기, 명령어 실행, API 키 및 허용된 휴대폰 저장공간 접근이 가능해요.\n서드파티 제공 플러그인으로 DSH 공식 검토를 거치지 않았어요.';
+      '플러그인은 워크스페이스 샌드박스 제한 없이 NovaCore 권한으로 실행되며 파일 읽기/쓰기, 명령어 실행, API 키 및 허용된 휴대폰 저장공간 접근이 가능해요.\n서드파티 제공 플러그인으로 NovaCore 공식 검토를 거치지 않았어요.';
 
   @override
   String get pluginsPermissionLocalTrusted =>
-      '플러그인은 워크스페이스 샌드박스 제한 없이 DSH 권한으로 실행되며 파일 읽기/쓰기, 명령어 실행, API 키 및 허용된 휴대폰 저장공간 접근이 가능해요.\n신뢰하는 플러그인만 설치해 주세요.';
+      '플러그인은 워크스페이스 샌드박스 제한 없이 NovaCore 권한으로 실행되며 파일 읽기/쓰기, 명령어 실행, API 키 및 허용된 휴대폰 저장공간 접근이 가능해요.\n신뢰하는 플러그인만 설치해 주세요.';
 
   @override
   String get pluginsPermissionRemoteThirdParty =>
-      '플러그인은 워크스페이스 샌드박스 제한 없이 DSH 권한으로 실행되며 파일 읽기/쓰기, 명령어 실행 및 API 키 접근이 가능해요.\n서드파티 제공 플러그인으로 DSH 공식 검토를 거치지 않았어요.';
+      '플러그인은 워크스페이스 샌드박스 제한 없이 NovaCore 권한으로 실행되며 파일 읽기/쓰기, 명령어 실행 및 API 키 접근이 가능해요.\n서드파티 제공 플러그인으로 NovaCore 공식 검토를 거치지 않았어요.';
 
   @override
   String get pluginsPermissionRemoteTrusted =>
-      '플러그인은 워크스페이스 샌드박스 제한 없이 DSH 권한으로 실행되며 파일 읽기/쓰기, 명령어 실행 및 API 키 접근이 가능해요.\n신뢰하는 플러그인만 설치해 주세요.';
+      '플러그인은 워크스페이스 샌드박스 제한 없이 NovaCore 권한으로 실행되며 파일 읽기/쓰기, 명령어 실행 및 API 키 접근이 가능해요.\n신뢰하는 플러그인만 설치해 주세요.';
 
   @override
   String pluginsSelectedQrCount(int count) {
@@ -23066,7 +23066,7 @@ class L10nKo extends L10n {
 
   @override
   String plugslotsIssueNeedsApp(String version) {
-    return 'DSH Go $version 이상 버전이 필요해요';
+    return 'NovaCore Go $version 이상 버전이 필요해요';
   }
 
   @override
@@ -23224,7 +23224,7 @@ class L10nKo extends L10n {
   String get plugslotsPickerFailed => '플러그인에 파일을 전달하지 못했어요. 다시 시도해 주세요';
 
   @override
-  String get plugslotsWebPlacesTitle => 'DSH Web 인터페이스';
+  String get plugslotsWebPlacesTitle => 'NovaCore Web 인터페이스';
 
   @override
   String get plugslotsPlaceBesideComposer => '입력창 옆';
@@ -23626,17 +23626,17 @@ class L10nKo extends L10n {
   String get remoteAgentsOnlyConnected => 'SSH 연결됨(Agent 전용)';
 
   @override
-  String get remoteDshPort => '원격 DSH 포트';
+  String get remoteDshPort => '원격 NovaCore 포트';
 
   @override
-  String get remoteDshToken => 'DSH 로그인 토큰';
+  String get remoteDshToken => 'NovaCore 로그인 토큰';
 
   @override
   String get remoteDshTokenHelp => '기존 인스턴스의 실행 URL에 포함된 토큰을 입력하세요. 이 휴대폰의 보안 저장소에만 저장돼요.';
 
   @override
   String get remoteAttachWorkingDirectoryHelp =>
-      '기존 인스턴스에서는 디렉터리를 자동으로 탐색하지 않아요. 원격 절대 경로를 입력하거나, 비워 두면 DSH 기본 디렉터리를 사용해요.';
+      '기존 인스턴스에서는 디렉터리를 자동으로 탐색하지 않아요. 원격 절대 경로를 입력하거나, 비워 두면 NovaCore 기본 디렉터리를 사용해요.';
 
   @override
   String get remoteSshCompression => 'SSH 압축';
@@ -23645,7 +23645,7 @@ class L10nKo extends L10n {
   String get remoteSshCompressionHelp => '기본으로 켜져 있어요. 인증 후 압축을 협상하며, 서버가 지원하지 않으면 자동으로 비압축으로 전환해요.';
 
   @override
-  String get remoteRestartManaged => '관리형 DSH 재시작';
+  String get remoteRestartManaged => '관리형 NovaCore 재시작';
 
   @override
   String get remoteRestartManagedWarning =>
@@ -23653,10 +23653,10 @@ class L10nKo extends L10n {
 
   @override
   String get remoteErrSharedInstance =>
-      '원격 관리형 DSH가 아직 실행 중이지만 시작 명령이 다르거나 시작 로그가 없어요.\n\n공유 인스턴스를 보호하기 위해 자동으로 재시작하지 않았어요. 설정을 확인하거나 \'연결만\'으로 전환하거나, \'호스트 편집\'에서 \'관리형 DSH 재시작\'을 직접 선택하세요.';
+      '원격 관리형 DSH가 아직 실행 중이지만 시작 명령이 다르거나 시작 로그가 없어요.\n\n공유 인스턴스를 보호하기 위해 자동으로 재시작하지 않았어요. 설정을 확인하거나 \'연결만\'으로 전환하거나, \'호스트 편집\'에서 \'관리형 NovaCore 재시작\'을 직접 선택하세요.';
 
   @override
-  String get remoteErrAttachSettings => '유효한 원격 DSH 포트와 로그인 토큰을 입력하세요';
+  String get remoteErrAttachSettings => '유효한 원격 NovaCore 포트와 로그인 토큰을 입력하세요';
 
   @override
   String get remoteDshAttached => '기존 DSH에 연결됨';
@@ -23677,7 +23677,7 @@ class L10nKo extends L10n {
   String get remoteStepVerifyHostKey => '호스트 지문 확인';
 
   @override
-  String get remoteStepStartDsh => 'DSH 시작';
+  String get remoteStepStartDsh => 'NovaCore 시작';
 
   @override
   String get remoteStepTunnel => '터널 생성';
@@ -23713,11 +23713,11 @@ class L10nKo extends L10n {
 
   @override
   String remoteErrHostRemoved(String name) {
-    return '\'$name\' 호스트가 더 이상 DSH Remote 계정에 없어요';
+    return '\'$name\' 호스트가 더 이상 NovaCore Remote 계정에 없어요';
   }
 
   @override
-  String get remoteErrRelaySignInExpired => 'DSH Remote 로그인이 만료되었어요';
+  String get remoteErrRelaySignInExpired => 'NovaCore Remote 로그인이 만료되었어요';
 
   @override
   String get remoteErrIdentityKeyChanged => '호스트 신원 키가 이전과 달라요';
@@ -23732,13 +23732,13 @@ class L10nKo extends L10n {
   String get remoteErrHostRejected => '호스트가 연결을 거부했어요';
 
   @override
-  String get remoteErrHostNotOwned => '이 호스트는 DSH Remote 계정에 속해 있지 않아요';
+  String get remoteErrHostNotOwned => '이 호스트는 NovaCore Remote 계정에 속해 있지 않아요';
 
   @override
-  String get remoteErrUpdateNeeded => '버전이 일치하지 않아요. DSH Go와 호스트의 원격 플러그인을 업데이트하세요';
+  String get remoteErrUpdateNeeded => '버전이 일치하지 않아요. NovaCore Go와 호스트의 원격 플러그인을 업데이트하세요';
 
   @override
-  String get remoteErrVersionIncompatible => '호스트의 DSH 또는 원격 플러그인을 업데이트해야 해요';
+  String get remoteErrVersionIncompatible => '호스트의 NovaCore 또는 원격 플러그인을 업데이트해야 해요';
 
   @override
   String get remoteErrSignInTimeout => '로그인 시간이 초과되었어요';
@@ -23775,11 +23775,11 @@ class L10nKo extends L10n {
 
   @override
   String remoteBootstrapReusePort(int port) {
-    return '이미 실행 중인 DSH 재사용 (포트 $port)';
+    return '이미 실행 중인 NovaCore 재사용 (포트 $port)';
   }
 
   @override
-  String get remoteBootstrapStarting => '원격 DSH 시작 중…';
+  String get remoteBootstrapStarting => '원격 NovaCore 시작 중…';
 
   @override
   String remoteErrCommandNotFound(String command) {
@@ -23793,7 +23793,7 @@ class L10nKo extends L10n {
   String get remoteStartCommandExample => '시작 명령 예시: ~/.nvm/versions/node/v22.0.0/bin/dsh web';
 
   @override
-  String get remoteErrDshStartTimeout => '원격 DSH 시작 시간이 초과되었어요';
+  String get remoteErrDshStartTimeout => '원격 NovaCore 시작 시간이 초과되었어요';
 
   @override
   String get remoteErrDshExited => '원격 DSH가 시작 직후 종료되었어요';
@@ -23819,10 +23819,10 @@ class L10nKo extends L10n {
   String get remoteHostTrustCancelled => '호스트 신뢰가 취소되었어요';
 
   @override
-  String get remoteCheckingDsh => '원격 DSH 확인 중…';
+  String get remoteCheckingDsh => '원격 NovaCore 확인 중…';
 
   @override
-  String get remoteErrDshPort => '원격 DSH 포트에 연결할 수 없어요';
+  String get remoteErrDshPort => '원격 NovaCore 포트에 연결할 수 없어요';
 
   @override
   String get remoteDshReused => '원격에서 이미 실행 중인 DSH를 재사용했어요';
@@ -23841,10 +23841,10 @@ class L10nKo extends L10n {
   String get remoteErrDshTunnel => '터널을 통해 DSH에 연결하지 못했어요';
 
   @override
-  String get remoteErrDshSignInExpired => '원격 DSH 로그인이 만료되었어요';
+  String get remoteErrDshSignInExpired => '원격 NovaCore 로그인이 만료되었어요';
 
   @override
-  String get remoteErrDshStopped => '원격 DSH 실행이 중지되었어요';
+  String get remoteErrDshStopped => '원격 NovaCore 실행이 중지되었어요';
 
   @override
   String get remoteErrSshDisconnected => 'SSH 연결이 끊어졌어요';
@@ -24407,7 +24407,7 @@ class L10nKo extends L10n {
   String get remoteSwitchHost => '호스트 전환';
 
   @override
-  String get remoteThisPhoneDsh => '이 휴대폰의 DSH';
+  String get remoteThisPhoneDsh => '이 휴대폰의 NovaCore';
 
   @override
   String get remoteRemoteLabel => '원격';
@@ -24418,7 +24418,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get remoteRelaySwitchWarning => 'DSH Remote는 한 번에 한 호스트만 연결해요. 전환하면 이전 호스트 연결이 끊어져요.';
+  String get remoteRelaySwitchWarning => 'NovaCore Remote는 한 번에 한 호스트만 연결해요. 전환하면 이전 호스트 연결이 끊어져요.';
 
   @override
   String get remoteConnectComputer => '컴퓨터 또는 서버 연결';
@@ -24427,7 +24427,7 @@ class L10nKo extends L10n {
   String get remoteManageHosts => '원격 호스트 관리';
 
   @override
-  String get remoteConnectionMethods => 'SSH 또는 DSH Remote로 연결';
+  String get remoteConnectionMethods => 'SSH 또는 NovaCore Remote로 연결';
 
   @override
   String get remoteRelayLoginRequired => '서버 주소, 이메일, 비밀번호를 입력하세요';
@@ -24554,13 +24554,13 @@ class L10nKo extends L10n {
   String get remoteRelaySetupHelp => '호스트의 DSH에 원격 플러그인을 설치하고 로그인하세요';
 
   @override
-  String get remoteRelaySignOutTitle => 'DSH Remote에서 로그아웃할까요?';
+  String get remoteRelaySignOutTitle => 'NovaCore Remote에서 로그아웃할까요?';
 
   @override
   String get remoteRelaySignOutBody => '계정에서 이 휴대폰이 제거돼요. 호스트의 DSH와 대화에는 영향이 없으며 언제든 다시 로그인할 수 있어요.';
 
   @override
-  String get remoteRelaySignInTitle => 'DSH Remote 로그인';
+  String get remoteRelaySignInTitle => 'NovaCore Remote 로그인';
 
   @override
   String get remoteRelaySignInHelp => '네트워크 설정이 필요 없으며 종단간 암호화로 연결돼요';
@@ -25479,7 +25479,7 @@ class L10nKo extends L10n {
 
   @override
   String get remotePairNeedsDeepSeekBody =>
-      '먼저 DSH Go에서 DeepSeek 계정에 로그인해 주세요.\n\n페어링에는 이 휴대폰을 구분하기 위한 계정 ID만 사용되며, 비밀번호, 쿠키 또는 토큰은 전송되지 않아요.';
+      '먼저 NovaCore Go에서 DeepSeek 계정에 로그인해 주세요.\n\n페어링에는 이 휴대폰을 구분하기 위한 계정 ID만 사용되며, 비밀번호, 쿠키 또는 토큰은 전송되지 않아요.';
 
   @override
   String get remotePairScanHint => '컴퓨터 Remote 플러그인의 페어링 QR 코드를 비춰 주세요';
@@ -25583,7 +25583,7 @@ class L10nKo extends L10n {
   String get remotePairScanAgain => '다시 스캔';
 
   @override
-  String get remotePairErrInvalidCode => 'DSH Go 페어링 QR 코드가 아니에요';
+  String get remotePairErrInvalidCode => 'NovaCore Go 페어링 QR 코드가 아니에요';
 
   @override
   String get remotePairErrOtherServer => '다른 Remote 서버의 QR 코드예요';
@@ -25652,13 +25652,13 @@ class L10nKo extends L10n {
   String get stateRemoteUploadTooLarge => '파일이 원격 업로드 프로토콜의 크기 제한을 초과해요';
 
   @override
-  String get remoteWebTitle => 'DSH Web';
+  String get remoteWebTitle => 'NovaCore Web';
 
   @override
-  String get remoteWebOpening => 'DSH Web 여는 중…';
+  String get remoteWebOpening => 'NovaCore Web 여는 중…';
 
   @override
-  String get remoteWebFailed => 'DSH Web을 열지 못했어요';
+  String get remoteWebFailed => 'NovaCore Web을 열지 못했어요';
 
   @override
   String get remoteWebRefresh => '홈 페이지 새로고침';
@@ -25670,7 +25670,7 @@ class L10nKo extends L10n {
   String get remoteWebPairingRequired => '연결 권한이 만료되었어요. 호스트에 다시 연결하거나 다시 페어링하세요.';
 
   @override
-  String get remoteWebHostNotReady => '호스트 웹 페이지가 아직 준비되지 않았어요. DSH Web을 시작하고 Remote 플러그인을 0.6.6 이상으로 업데이트하세요.';
+  String get remoteWebHostNotReady => '호스트 웹 페이지가 아직 준비되지 않았어요. NovaCore Web을 시작하고 Remote 플러그인을 0.6.6 이상으로 업데이트하세요.';
 
   @override
   String get remoteWebReconnect => '연결이 끊어졌어요. 호스트에 다시 연결한 뒤 열어 주세요.';
@@ -25736,7 +25736,7 @@ class L10nKo extends L10n {
   String get riskPetOverlayTitle => '다른 앱 위에 표시할까요?';
 
   @override
-  String get riskPetOverlayBody => '시스템 설정에서 DSH Go에 \'다른 앱 위에 표시\' 권한을 허용하면 다른 앱 위에도 펫이 나타나요.';
+  String get riskPetOverlayBody => '시스템 설정에서 NovaCore Go에 \'다른 앱 위에 표시\' 권한을 허용하면 다른 앱 위에도 펫이 나타나요.';
 
   @override
   String get riskPetOverlayAction => '설정 열기';
@@ -25752,19 +25752,19 @@ class L10nKo extends L10n {
 
   @override
   String askAiAboutApp(String question) {
-    return 'DSH Go 앱 관련 질문: $question';
+    return 'NovaCore Go 앱 관련 질문: $question';
   }
 
   @override
   String askAiWithGuide(String question) {
-    return 'DSH Go 앱 관련 질문: $question\n첨부된 사용 설명서를 바탕으로 답변해 주세요.';
+    return 'NovaCore Go 앱 관련 질문: $question\n첨부된 사용 설명서를 바탕으로 답변해 주세요.';
   }
 
   @override
-  String get askAiNoGuide => '이 호스트에는 DSH Go 사용 설명서가 없어 답변이 정확하지 않을 수 있어요';
+  String get askAiNoGuide => '이 호스트에는 NovaCore Go 사용 설명서가 없어 답변이 정확하지 않을 수 있어요';
 
   @override
-  String get askAiQuestionOverview => 'DSH Go로 무엇을 할 수 있고, 어디서부터 시작하면 좋나요?';
+  String get askAiQuestionOverview => 'NovaCore Go로 무엇을 할 수 있고, 어디서부터 시작하면 좋나요?';
 
   @override
   String get askAiQuestionPhoneControl => '휴대폰 제어는 어떻게 동작하고, 어떤 위험이 있나요?';
@@ -25887,7 +25887,7 @@ class L10nKo extends L10n {
   String get searchKwDnd => '방해 금지,Shizuku,Sui,root,ADB,백그라운드 제어,dnd';
 
   @override
-  String get searchKwEngine => '엔진,런타임,시작,중지,재시작,DSH,engine';
+  String get searchKwEngine => '엔진,런타임,시작,중지,재시작,NovaCore,engine';
 
   @override
   String get searchKwBackground => '백그라운드 유지,백그라운드,배터리 최적화,자동 시작,강제 종료,절전,background';
@@ -25932,7 +25932,7 @@ class L10nKo extends L10n {
   String get searchKwAccount => '계정,잔액,충전,로그인,로그아웃,API 키,사용량,DeepSeek,account';
 
   @override
-  String get searchKwRemote => '원격,SSH,컴퓨터,서버,DSH Remote,컴퓨터 연결,remote';
+  String get searchKwRemote => '원격,SSH,컴퓨터,서버,NovaCore Remote,컴퓨터 연결,remote';
 
   @override
   String get searchKwPermission => '권한,묻지 않기,확인,승인,자동 허용,읽기 전용,전체 권한,명령 자동 실행,permissions';
@@ -25971,7 +25971,7 @@ class L10nKo extends L10n {
   String get searchKwShareConfig => '공유,설정 내보내기,공유 코드,설정,share code';
 
   @override
-  String get searchKwOpenWeb => '웹 버전,웹,브라우저,공식 웹,DSH Web';
+  String get searchKwOpenWeb => '웹 버전,웹,브라우저,공식 웹,NovaCore Web';
 
   @override
   String get searchKwSafeMode => '안전 모드,일반 모드 복구,문제 해결,플러그인 충돌,safe mode';
@@ -26184,7 +26184,7 @@ class L10nKo extends L10n {
   String get searchKwPrivacy => '개인 정보,데이터,로그,공유,통계,privacy';
 
   @override
-  String get searchKwAbout => '정보,버전,업데이트,라이선스,DSH Go,about';
+  String get searchKwAbout => '정보,버전,업데이트,라이선스,NovaCore Go,about';
 
   @override
   String get searchKwPhoneConfirmEntry => '확인 방식,휴대폰 제어,확인 건너뛰기,confirmation';
@@ -26659,7 +26659,7 @@ class L10nKo extends L10n {
 
   @override
   String get shellOfficialChannelsMessage =>
-      '최근 DSH Go를 사칭한 비공식 사이트와 변조된 설치 파일이 발견되었으며 악성코드 위험이 있어요. 반드시 아래 유일한 공식 경로에서만 다운로드하고 서드파티 출처는 이용하지 마세요.';
+      '최근 NovaCore Go를 사칭한 비공식 사이트와 변조된 설치 파일이 발견되었으며 악성코드 위험이 있어요. 반드시 아래 유일한 공식 경로에서만 다운로드하고 서드파티 출처는 이용하지 마세요.';
 
   @override
   String get shellOfficialDownloadSection => '유일한 공식 다운로드 경로';
@@ -26686,7 +26686,7 @@ class L10nKo extends L10n {
 
   @override
   String get shellUsageTermsBody =>
-      'DSH Go는 DeepSeek Harness 기반의 비공식 오픈소스 앱(AGPL-3.0)이에요. 선택한 모델, 원격 호스트, 플러그인에는 각각의 약관이 적용돼요.';
+      'NovaCore Go는 DeepSeek Harness 기반의 비공식 오픈소스 앱(AGPL-3.0)이에요. 선택한 모델, 원격 호스트, 플러그인에는 각각의 약관이 적용돼요.';
 
   @override
   String get shellUsageDisclaimerTitle => '위험 안내 및 면책 조항';
@@ -27050,7 +27050,7 @@ class L10nKo extends L10n {
   String get shellHideActivityStrip => '활동 표시줄';
 
   @override
-  String get shellHideWhaleTail => '고래 꼬리';
+  String get shellHideWhaleTail => 'NovaCore 궤도';
 
   @override
   String get shellHideTodoPill => '할 일 바';
@@ -27074,7 +27074,7 @@ class L10nKo extends L10n {
   String get shellSeatIsland => '내장 웹';
 
   @override
-  String get shellSeatWeb => 'DSH Web에서 열기';
+  String get shellSeatWeb => 'NovaCore Web에서 열기';
 
   @override
   String get shellPlugins => '플러그인';
@@ -27357,7 +27357,7 @@ class L10nKo extends L10n {
 
   @override
   String shellSkillInstallPrompt(String skill) {
-    return '이 호스트에 DSH Go 인터페이스 스킬 $skill을(를) 설치해 주세요:';
+    return '이 호스트에 NovaCore Go 인터페이스 스킬 $skill을(를) 설치해 주세요:';
   }
 
   @override
@@ -27612,7 +27612,7 @@ class L10nKo extends L10n {
   String get slimStepTitle => '화면을 좀 더 간편하게 쓸까요?';
 
   @override
-  String get slimStepMessage => 'DSH Go에는 기능이 많아요. 당장 안 쓰는 기능은 숨겨 두고, 언제든 설정 › 인터페이스에서 다시 켤 수 있어요.';
+  String get slimStepMessage => 'NovaCore Go에는 기능이 많아요. 당장 안 쓰는 기능은 숨겨 두고, 언제든 설정 › 인터페이스에서 다시 켤 수 있어요.';
 
   @override
   String get slimStepFull => '전체';
@@ -28047,7 +28047,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get porchPairWaitingBody => '상대방이 DSH Go를 열면 응답하게 되고, 수락되면 이웃 목록에 나타나요';
+  String get porchPairWaitingBody => '상대방이 NovaCore Go를 열면 응답하게 되고, 수락되면 이웃 목록에 나타나요';
 
   @override
   String get porchPairRefused => '이웃 연결에 실패했어요';
@@ -28332,7 +28332,7 @@ class L10nKo extends L10n {
 
   @override
   String get speechCallEndNoRecognizerSignedIn =>
-      '통화 녹음을 인식할 수 없어요. 현재 연결에서는 로그인한 계정으로 DeepSeek 음성을 결제할 수 없어요(DSH 버전이 오래되었거나 DSH Remote 경유 중).\n\nDeepSeek API 키를 입력하거나 \'설정 › 음성\'에서 음성 모델을 다운로드해 주세요.';
+      '통화 녹음을 인식할 수 없어요. 현재 연결에서는 로그인한 계정으로 DeepSeek 음성을 결제할 수 없어요(NovaCore 버전이 오래되었거나 NovaCore Remote 경유 중).\n\nDeepSeek API 키를 입력하거나 \'설정 › 음성\'에서 음성 모델을 다운로드해 주세요.';
 
   @override
   String get speechCallEndNoRecognizer => '통화에는 음성 인식이 필요해요. DeepSeek 계정에 로그인하거나 API 키를 입력하거나 음성 모델을 다운로드해 주세요.';
@@ -28453,35 +28453,35 @@ class L10nKo extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
       locale: localeName,
-      other: '작은 고래가 DSH Go에서 함께한 지 벌써 $hours시간이 되었어요⁠~',
-      one: '작은 고래가 DSH Go에서 함께한 지 벌써 1시간이 되었어요⁠~',
-      zero: '작은 고래가 DSH Go에서 함께한 지 벌써 30분이 되었어요⁠~',
+      other: '작은 고래가 NovaCore Go에서 함께한 지 벌써 $hours시간이 되었어요⁠~',
+      one: '작은 고래가 NovaCore Go에서 함께한 지 벌써 1시간이 되었어요⁠~',
+      zero: '작은 고래가 NovaCore Go에서 함께한 지 벌써 30분이 되었어요⁠~',
     );
     return '$_temp0';
   }
 
   @override
-  String get starPromptBody => 'DSH Go는 무료 오픈소스 프로젝트예요. 모바일 경험이 조금이라도 편해졌다면 GitHub Star로 응원해 주세요. 작은 고래에게 정말 큰 힘이 돼요!';
+  String get starPromptBody => 'NovaCore Go는 무료 오픈소스 프로젝트예요. 모바일 경험이 조금이라도 편해졌다면 GitHub Star로 응원해 주세요. 작은 고래에게 정말 큰 힘이 돼요!';
 
   @override
   String get starPromptPlea => '부탁드려요~ 정말 큰 힘이 된답니다!!';
 
   @override
   String get starPromptBody2 =>
-      '여기가 꽤 마음에 드셨나 봐요! Star를 누르는 데는 몇 초밖에 안 걸리지만, 더 많은 분이 DSH Go를 발견하는 데 도움이 되고 작은 고래도 힘이 나요!';
+      '여기가 꽤 마음에 드셨나 봐요! Star를 누르는 데는 몇 초밖에 안 걸리지만, 더 많은 분이 NovaCore Go를 발견하는 데 도움이 되고 작은 고래도 힘이 나요!';
 
   @override
   String get starPromptPlea2 => '딱 한 분, 바로 당신의 별 하나가 기다리고 있어요~';
 
   @override
   String get starPromptBody3 =>
-      'DSH Go는 광고도 없고 무료예요. 여러분의 Star 덕분에 더 많은 사람에게 닿을 수 있어요. 도움이 되었다면 작은 고래에게 별 하나 선물해 주실래요?';
+      'NovaCore Go는 광고도 없고 무료예요. 여러분의 Star 덕분에 더 많은 사람에게 닿을 수 있어요. 도움이 되었다면 작은 고래에게 별 하나 선물해 주실래요?';
 
   @override
   String get starPromptPlea3 => '작은 고래가 반짝이는 눈으로 기다리고 있어요~';
 
   @override
-  String get starPromptBody4 => '그동안 작은 고래는 늘 여기 있었어요. DSH Go가 매일 여는 앱이 되었다면, Star는 개발자에게 줄 수 있는 최고의 보답이에요.';
+  String get starPromptBody4 => '그동안 작은 고래는 늘 여기 있었어요. NovaCore Go가 매일 여는 앱이 되었다면, Star는 개발자에게 줄 수 있는 최고의 보답이에요.';
 
   @override
   String get starPromptPlea4 => '딱 한 번만 눌러 주세요~';
@@ -28502,10 +28502,10 @@ class L10nKo extends L10n {
   String get starPromptLater => '다음에 할게요';
 
   @override
-  String get starSettingsTitle => 'DSH Go에 Star 보내기';
+  String get starSettingsTitle => 'NovaCore Go에 Star 보내기';
 
   @override
-  String get starMonthTitle => 'DSH Go가 한 달이 되었어요⁠~';
+  String get starMonthTitle => 'NovaCore Go가 한 달이 되었어요⁠~';
 
   @override
   String get starMonthBody =>
@@ -28541,7 +28541,7 @@ class L10nKo extends L10n {
   String get phoneStartupPortNotReady => '시작 토큰은 받았지만 로컬 서비스 포트가 준비되지 않았어요. 로그를 확인해 주세요.';
 
   @override
-  String get stateDiagnosticsSubject => 'DSH Go 진단 패키지';
+  String get stateDiagnosticsSubject => 'NovaCore Go 진단 패키지';
 
   @override
   String get stateStoragePermission => '저장소 권한이 없어 \'다운로드\'에 저장할 수 없어요';
@@ -28823,7 +28823,7 @@ class L10nKo extends L10n {
   String get statePrivateKeyTooLarge => '파일이 너무 커서 개인 키가 아닌 것 같아요';
 
   @override
-  String get stateBotTeamBusy => '다른 DSH 인스턴스가 이 팀을 사용 중이에요';
+  String get stateBotTeamBusy => '다른 NovaCore 인스턴스가 이 팀을 사용 중이에요';
 
   @override
   String get stateBotOperationFailed => '작업을 완료하지 못했어요. 다시 시도해 주세요';
@@ -28966,7 +28966,7 @@ class L10nKo extends L10n {
   String get stateAllFeatures => '전체 기능';
 
   @override
-  String get stateCommandFeaturesDescription => 'DSH Web의 모든 기능 바로가기';
+  String get stateCommandFeaturesDescription => 'NovaCore Web의 모든 기능 바로가기';
 
   @override
   String get stateCompactLabel => '압축';
@@ -29119,7 +29119,7 @@ class L10nKo extends L10n {
   String get stateInventoryConditional => '조건부 활성';
 
   @override
-  String get stateBundleBuiltIn => 'DSH 내장';
+  String get stateBundleBuiltIn => 'NovaCore 내장';
 
   @override
   String get stateBundleHeadless => '헤드리스';
@@ -29191,7 +29191,7 @@ class L10nKo extends L10n {
   String get stateRegistryMirror => 'npmmirror 미러';
 
   @override
-  String get statePluginIncompatible => '이 플러그인은 현재 DSH 버전을 지원하지 않아요.';
+  String get statePluginIncompatible => '이 플러그인은 현재 NovaCore 버전을 지원하지 않아요.';
 
   @override
   String get statePluginInstallCancelled => '설치를 취소했어요';
@@ -29269,7 +29269,7 @@ class L10nKo extends L10n {
   String get statePluginUninstallFirst => '버전을 바꾸려면 먼저 제거해 주세요';
 
   @override
-  String get statePluginInvalid => 'DSH 플러그인이 아니에요';
+  String get statePluginInvalid => 'NovaCore 플러그인이 아니에요';
 
   @override
   String get statePluginNoEntry => '이 패키지에 플러그인 진입점이 없어 설치를 되돌렸어요';
@@ -29680,12 +29680,12 @@ class L10nKo extends L10n {
 
   @override
   String statePluginRuntimeIncompatible(String version) {
-    return '이 플러그인은 현재 DSH 버전($version)을 지원하지 않아요.';
+    return '이 플러그인은 현재 NovaCore 버전($version)을 지원하지 않아요.';
   }
 
   @override
   String statePluginRequiredVersion(String wanted, String current) {
-    return '이 플러그인은 DSH $wanted 버전이 필요해요(현재: $current).';
+    return '이 플러그인은 NovaCore $wanted 버전이 필요해요(현재: $current).';
   }
 
   @override
@@ -29736,7 +29736,7 @@ class L10nKo extends L10n {
 
   @override
   String stateSafeRepairPrompt(String what) {
-    return '내 DSH 일반 모드에 문제가 발생했어요($what). \'안전 모드\' 안내에 따라 원인을 파악하고 되돌릴 수 있는 방법으로 web 구성을 고친 뒤, dsh-app-plugins trial로 시험 실행을 검증하고 무엇을 바꿨는지 알려 주세요.';
+    return '내 NovaCore 일반 모드에 문제가 발생했어요($what). \'안전 모드\' 안내에 따라 원인을 파악하고 되돌릴 수 있는 방법으로 web 구성을 고친 뒤, dsh-app-plugins trial로 시험 실행을 검증하고 무엇을 바꿨는지 알려 주세요.';
   }
 
   @override
@@ -29813,7 +29813,7 @@ class L10nKo extends L10n {
   String get systemActionsWaitingEngine => '켜짐, 로컬 엔진 시작 대기 중';
 
   @override
-  String get systemActionsOffScreen => '켜짐, DSH Go로 돌아오면 사용할 수 있어요';
+  String get systemActionsOffScreen => '켜짐, NovaCore Go로 돌아오면 사용할 수 있어요';
 
   @override
   String get systemActionsConnecting => '연결 중';
@@ -29834,10 +29834,10 @@ class L10nKo extends L10n {
   String get systemActionsRemoteHint => '시스템 작업은 로컬 엔진 채팅에서만 작동해요';
 
   @override
-  String get systemActionsOnScreenTitle => 'DSH Go가 화면에 있을 때만 작동해요';
+  String get systemActionsOnScreenTitle => 'NovaCore Go가 화면에 있을 때만 작동해요';
 
   @override
-  String get systemActionsOnScreenBody => '시스템이 백그라운드에서 이러한 작업을 실행하지 못하도록 제한해요. AI가 다른 앱을 연 뒤에는 DSH Go로 돌아올 때까지 대기해요.';
+  String get systemActionsOnScreenBody => '시스템이 백그라운드에서 이러한 작업을 실행하지 못하도록 제한해요. AI가 다른 앱을 연 뒤에는 NovaCore Go로 돌아올 때까지 대기해요.';
 
   @override
   String get systemActionsCanTitle => '할 수 있는 일';
@@ -29940,7 +29940,7 @@ class L10nKo extends L10n {
   String get systemActionsDisclosureWhenTitle => '언제 실행되나요?';
 
   @override
-  String get systemActionsDisclosureWhenBody => '채팅 중 필요하고 DSH Go가 화면에 열려 있을 때만 실행돼요. \'전체 권한\' 채팅을 제외하면 매번 먼저 확인해요.';
+  String get systemActionsDisclosureWhenBody => '채팅 중 필요하고 NovaCore Go가 화면에 열려 있을 때만 실행돼요. \'전체 권한\' 채팅을 제외하면 매번 먼저 확인해요.';
 
   @override
   String get systemActionsDisclosureWhoTitle => '누구에게 전달되나요?';
@@ -29966,7 +29966,7 @@ class L10nKo extends L10n {
 
   @override
   String get systemActionsHandoffNote =>
-      '작업을 마친 뒤 DSH Go로 돌아와 \'계속\'을 누르세요. \'계속\'은 확인을 뜻할 뿐 AI가 다른 앱 안의 동작을 볼 수는 없어요.';
+      '작업을 마친 뒤 NovaCore Go로 돌아와 \'계속\'을 누르세요. \'계속\'은 확인을 뜻할 뿐 AI가 다른 앱 안의 동작을 볼 수는 없어요.';
 
   @override
   String get systemActionsHandoffFailed => '반영되지 않았어요. 안내가 아직 보이면 다시 눌러 주세요';
@@ -29993,7 +29993,7 @@ class L10nKo extends L10n {
   String get systemActionsResultUnsupported => 'HarmonyOS에서는 이 작업을 지원하지 않아 실행하지 않았어요.';
 
   @override
-  String get systemActionsResultOffScreen => 'DSH Go가 화면에 표시되지 않아 실행하지 않았어요.';
+  String get systemActionsResultOffScreen => 'NovaCore Go가 화면에 표시되지 않아 실행하지 않았어요.';
 
   @override
   String get systemActionsResultUnavailable => '시스템 작업이 꺼져 있거나 연결할 수 없어 실행하지 않았어요. \'설정 → 시스템 작업\'을 확인해 주세요.';
@@ -31104,7 +31104,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get tavernStorybookMadeWith => 'DSH Go 태번으로 작성됨';
+  String get tavernStorybookMadeWith => 'NovaCore Go 태번으로 작성됨';
 
   @override
   String get tavernStorybookContents => '목차';
@@ -33963,7 +33963,7 @@ class L10nKo extends L10n {
   String get updateSettingsOpenFailed => '시스템 설정을 열지 못했어요';
 
   @override
-  String get updateSettingsOpenFailedMessage => '\'설정 → 앱 → DSH Go\'에서 \'출처를 알 수 없는 앱 설치\'를 허용한 뒤 돌아와 설치해 주세요.';
+  String get updateSettingsOpenFailedMessage => '\'설정 → 앱 → NovaCore Go\'에서 \'출처를 알 수 없는 앱 설치\'를 허용한 뒤 돌아와 설치해 주세요.';
 
   @override
   String get updateInstallCancelled => '설치를 취소했어요';
@@ -33985,7 +33985,7 @@ class L10nKo extends L10n {
       '현재 설치된 버전의 서명이 달라요(주로 테스트 빌드). 기존 앱을 제거한 뒤 새 버전을 설치해야 해요.\n\n참고: 앱을 제거하면 모든 채팅, Linux 환경, 설정이 삭제돼요.';
 
   @override
-  String get updateWrongPackage => 'DSH 설치 파일이 아니에요';
+  String get updateWrongPackage => 'NovaCore 설치 파일이 아니에요';
 
   @override
   String get updateWrongPackageMessage => '잘못된 파일이 다운로드되어 삭제했어요. 잠시 후 다시 시도해 주세요.';
@@ -34046,7 +34046,7 @@ class L10nKo extends L10n {
   String get updateNoReleaseNotes => '이 버전의 업데이트 설명이 없어요.';
 
   @override
-  String get updateInstallKeepsData => '설치하는 동안 DSH Go가 종료되지만 채팅과 설정은 그대로 유지돼요';
+  String get updateInstallKeepsData => '설치하는 동안 NovaCore Go가 종료되지만 채팅과 설정은 그대로 유지돼요';
 
   @override
   String get updateNoCompatiblePackage => '이 기기에 맞는 설치 파일이 없어요';
@@ -34081,7 +34081,7 @@ class L10nKo extends L10n {
   String get updateReadyToInstall => '검증을 통과했어요. 이제 설치할 수 있어요.';
 
   @override
-  String get updateAllowInstall => 'DSH Go의 앱 설치 허용';
+  String get updateAllowInstall => 'NovaCore Go의 앱 설치 허용';
 
   @override
   String get updateAllowInstallMessage => '시스템 설정에서 \'출처를 알 수 없는 앱 설치\'를 켜고 돌아오면 설치가 자동으로 이어져요.';
@@ -34109,7 +34109,7 @@ class L10nKo extends L10n {
 
   @override
   String get updateExportApkMessage =>
-      '검증된 설치 파일을 \'다운로드/DSH-Go\'로 복사해 MT Manager 등으로 재서명해 설치할 수 있게 해요.\n\n참고: 자체 서명은 공식 서명과 달라 이후 앱 내 업데이트마다 \'서명 불일치\'가 발생해 매번 직접 재서명해야 해요.\n\n단순 시스템 차단(샤오미 등)이라면 재서명이 필요 없는 \'설치 경로\'의 Shizuku나 로컬 ADB를 먼저 시도해 보세요.';
+      '검증된 설치 파일을 \'다운로드/NovaCore Go\'로 복사해 MT Manager 등으로 재서명해 설치할 수 있게 해요.\n\n참고: 자체 서명은 공식 서명과 달라 이후 앱 내 업데이트마다 \'서명 불일치\'가 발생해 매번 직접 재서명해야 해요.\n\n단순 시스템 차단(샤오미 등)이라면 재서명이 필요 없는 \'설치 경로\'의 Shizuku나 로컬 ADB를 먼저 시도해 보세요.';
 
   @override
   String updateExportApkDone(String path) {
@@ -34163,7 +34163,7 @@ class L10nKo extends L10n {
   String get usageStatsTitle => '익명 사용 통계 보내기';
 
   @override
-  String get usageStatsSection => 'DSH Go 개선';
+  String get usageStatsSection => 'NovaCore Go 개선';
 
   @override
   String get usageStatsFooter =>
@@ -34173,7 +34173,7 @@ class L10nKo extends L10n {
   String get usageNoticeBody => '대화나 개인 정보는 포함되지 않으며 언제든 끌 수 있어요';
 
   @override
-  String get usageUpgradeNotice => 'DSH Go를 더 좋게 만들기 위해 익명 사용 통계 기능이 추가되었어요.\n대화나 개인 정보는 포함되지 않아요.';
+  String get usageUpgradeNotice => 'NovaCore Go를 더 좋게 만들기 위해 익명 사용 통계 기능이 추가되었어요.\n대화나 개인 정보는 포함되지 않아요.';
 
   @override
   String get usageV4Welcome => '일별 기능 및 토큰 사용량만 집계하며 대화는 포함되지 않아요. 언제든 끌 수 있어요.';
@@ -34864,7 +34864,7 @@ class L10nKo extends L10n {
   String get viewTipKeyboard => '키보드를 연결했을 때 Ctrl+Enter로 전송하고, Esc를 두 번 누르면 중지해요';
 
   @override
-  String get viewTipShareIn => '다른 앱에서 텍스트나 이미지를 DSH Go로 공유하면 바로 새 채팅을 시작해요';
+  String get viewTipShareIn => '다른 앱에서 텍스트나 이미지를 NovaCore Go로 공유하면 바로 새 채팅을 시작해요';
 
   @override
   String get viewTipShareSelect => '채팅을 공유할 때 길게 누른 채 드래그하면 여러 메시지를 한 번에 선택할 수 있어요';
@@ -35101,7 +35101,7 @@ class L10nKo extends L10n {
 
   @override
   String viewContinueHeader(String value) {
-    return '> 공유된 DSH Go 채팅 · $value\n';
+    return '> 공유된 NovaCore Go 채팅 · $value\n';
   }
 
   @override
@@ -35155,7 +35155,7 @@ class L10nKo extends L10n {
 
   @override
   String viewShareLinkText(String first, String second) {
-    return '\'$first\' · DSH Go 채팅\n$second';
+    return '\'$first\' · NovaCore Go 채팅\n$second';
   }
 
   @override
@@ -35172,7 +35172,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get viewShareFileHint => 'DSH Go에서 다시 보고 대화를 이어갈 수 있어요';
+  String get viewShareFileHint => 'NovaCore Go에서 다시 보고 대화를 이어갈 수 있어요';
 
   @override
   String get viewShareWebHint => '오프라인에서도 모든 브라우저에서 열 수 있어요';
@@ -35298,10 +35298,10 @@ class L10nKo extends L10n {
   String get viewShareProjectQr => '프로젝트 QR 코드';
 
   @override
-  String get viewShareBrandLine => '휴대폰 속 DSH · 스캔해서 받기';
+  String get viewShareBrandLine => '휴대폰 속 NovaCore · 스캔해서 받기';
 
   @override
-  String get viewShareBrandLineNoQr => '휴대폰 속 DSH';
+  String get viewShareBrandLineNoQr => '휴대폰 속 NovaCore';
 
   @override
   String viewShareSteps(int count) {
@@ -35343,7 +35343,7 @@ class L10nKo extends L10n {
 
   @override
   String viewSharePluginTitle(String value) {
-    return 'DSH 플러그인 \'$value\'';
+    return 'NovaCore 플러그인 \'$value\'';
   }
 
   @override
@@ -35579,7 +35579,7 @@ class L10nKo extends L10n {
 
   @override
   String viewUiDialectWebOnly(String kind) {
-    return '$kind · DSH Web에서 보기';
+    return '$kind · NovaCore Web에서 보기';
   }
 
   @override
@@ -35613,10 +35613,10 @@ class L10nKo extends L10n {
   String get viewUiDialectKindOther => '이 부분';
 
   @override
-  String get viewUiDialectInvalid => '이 콘텐츠는 DSH Web에서 볼 수 있어요';
+  String get viewUiDialectInvalid => '이 콘텐츠는 NovaCore Web에서 볼 수 있어요';
 
   @override
-  String get viewUiDialectNote => 'DSH Web에서 보기';
+  String get viewUiDialectNote => 'NovaCore Web에서 보기';
 
   @override
   String get viewShowSource => '소스 보기';
@@ -36221,7 +36221,7 @@ class L10nKo extends L10n {
   String get viewTimerAlarmChannel => '타이머';
 
   @override
-  String get viewTimerAlarmOff => '알림이 꺼져 있어 DSH Go가 백그라운드에 있을 때 타이머 종료 알림을 받을 수 없어요';
+  String get viewTimerAlarmOff => '알림이 꺼져 있어 NovaCore Go가 백그라운드에 있을 때 타이머 종료 알림을 받을 수 없어요';
 
   @override
   String get viewTimerAlarmSettings => '알림 켜기';
@@ -36824,13 +36824,13 @@ class L10nKo extends L10n {
   String get searchKwWallpaper => '배경,배경화면,채팅 배경,사용자 지정 배경,배경 변경,블러,배경 이미지,움짤,동적 배경,GIF,동영상 배경,MP4,배경 소리,wallpaper';
 
   @override
-  String get webTitle => 'DSH Web';
+  String get webTitle => 'NovaCore Web';
 
   @override
   String get webSshAppOnly => 'SSH 터널 주소는 앱 안에서만 열 수 있어요';
 
   @override
-  String get webRelayUnavailable => 'DSH Remote 릴레이로 연결 중에는 DSH Web을 열 수 없어요. 해당 컴퓨터에서 직접 열어 주세요';
+  String get webRelayUnavailable => 'NovaCore Remote 릴레이로 연결 중에는 NovaCore Web을 열 수 없어요. 해당 컴퓨터에서 직접 열어 주세요';
 
   @override
   String get webSshHost => 'SSH 호스트';
@@ -36854,10 +36854,10 @@ class L10nKo extends L10n {
   String get webEngineProblem => '엔진에 문제가 발생했어요';
 
   @override
-  String get webStartingSoon => '잠시만 기다려 주세요. DSH Web이 곧 준비돼요';
+  String get webStartingSoon => '잠시만 기다려 주세요. NovaCore Web이 곧 준비돼요';
 
   @override
-  String get webStartToOpen => 'DSH Web은 로컬 엔진으로 실행돼요. 엔진을 시작하면 열 수 있어요';
+  String get webStartToOpen => 'NovaCore Web은 로컬 엔진으로 실행돼요. 엔진을 시작하면 열 수 있어요';
 
   @override
   String get webRestart => '다시 시작';
@@ -36881,16 +36881,16 @@ class L10nKo extends L10n {
   String get webSwitchHost => '호스트 전환';
 
   @override
-  String get webAttachmentTooLarge => '첨부 파일이 너무 커서 DSH Web으로 넘기지 못했어요';
+  String get webAttachmentTooLarge => '첨부 파일이 너무 커서 NovaCore Web으로 넘기지 못했어요';
 
   @override
   String get webTextCopied => '텍스트를 복사했어요. 입력창에 붙여넣어 주세요';
 
   @override
-  String get webAttachmentFailed => '첨부 파일을 DSH Web으로 넘기지 못했어요';
+  String get webAttachmentFailed => '첨부 파일을 NovaCore Web으로 넘기지 못했어요';
 
   @override
-  String get webHostUnavailable => '이 호스트에서는 DSH Web을 열 수 없어요';
+  String get webHostUnavailable => '이 호스트에서는 NovaCore Web을 열 수 없어요';
 
   @override
   String get webChatGone => '이 채팅은 더 이상 존재하지 않아요';
@@ -36920,10 +36920,10 @@ class L10nKo extends L10n {
   String get webCheckConnection => '네트워크나 엔진 상태를 확인한 뒤 다시 시도해 주세요';
 
   @override
-  String get webTargetSessionMissing => 'DSH Web에서 이 채팅을 찾지 못해 홈 화면에 머물렀어요';
+  String get webTargetSessionMissing => 'NovaCore Web에서 이 채팅을 찾지 못해 홈 화면에 머물렀어요';
 
   @override
-  String get webTargetNotLoaded => 'DSH Web 로딩이 아직 끝나지 않았어요';
+  String get webTargetNotLoaded => 'NovaCore Web 로딩이 아직 끝나지 않았어요';
 
   @override
   String get webTargetSettingsMissing => '이 설정 페이지를 찾지 못했어요. 먼저 로그인하거나 해당 플러그인을 켜야 할 수 있어요';
@@ -36932,20 +36932,20 @@ class L10nKo extends L10n {
   String get webTargetPluginMissing => '이 플러그인을 찾지 못했어요. 현재 프로필에 없을 수 있어요';
 
   @override
-  String get webTargetSidebarFailed => '사이드바를 열지 못했어요. 먼저 DSH Web에서 이 채팅을 연 뒤 다시 시도해 주세요';
+  String get webTargetSidebarFailed => '사이드바를 열지 못했어요. 먼저 NovaCore Web에서 이 채팅을 연 뒤 다시 시도해 주세요';
 
   @override
   String get webTargetCordisMissing => 'Cordis 패널을 찾지 못했어요. 플러그인이 제거되었을 수 있어요';
 
   @override
-  String get webTargetNewChatFailed => '새 채팅을 만들지 못해 DSH Web 홈 화면에 머물렀어요';
+  String get webTargetNewChatFailed => '새 채팅을 만들지 못해 NovaCore Web 홈 화면에 머물렀어요';
 
   @override
-  String get webTargetPageFailed => '이 페이지를 바로 열지 못해 DSH Web 홈 화면에 머물렀어요';
+  String get webTargetPageFailed => '이 페이지를 바로 열지 못해 NovaCore Web 홈 화면에 머물렀어요';
 
   @override
   String webConnectHostFirst(String name) {
-    return '아직 \'$name\'에 연결되지 않았어요. 연결한 뒤 DSH Web을 열어 주세요';
+    return '아직 \'$name\'에 연결되지 않았어요. 연결한 뒤 NovaCore Web을 열어 주세요';
   }
 
   @override
@@ -36997,7 +36997,7 @@ class L10nKo extends L10n {
   String get workshopCategoryAnime => '애니메이션';
 
   @override
-  String get workshopCategoryDsh => 'DSH';
+  String get workshopCategoryDsh => 'NovaCore';
 
   @override
   String get workshopCategoryFandom => '팬덤';
@@ -37083,7 +37083,7 @@ class L10nKo extends L10n {
 
   @override
   String workshopMinApp(String version) {
-    return 'DSH Go $version 이상 버전이 필요해요.';
+    return 'NovaCore Go $version 이상 버전이 필요해요.';
   }
 
   @override
