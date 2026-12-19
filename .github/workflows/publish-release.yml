@@ -1,0 +1,34 @@
+name: Publish NovaCore Go Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download APK artifact from successful build
+        uses: actions/download-artifact@v4
+        with:
+          name: novacore-go-apk
+          run-id: 50451796516
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dist
+
+      - name: Publish Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          ls -lh dist
+          notes="NovaCore Go 星核安装包，真机验收尚未完成。桌宠等未授权素材公开发布前还要换星核原创。首次打开要展开约900MB运行文件，请保持屏幕亮着、不要划掉软件，耐心等百分比到100%。"
+          if gh release view novacore.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload novacore.1 dist/*.apk dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create novacore.1 dist/*.apk dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --title "NovaCore Go 星核 2.1.2-novacore.1" --notes "$notes"
+          fi
+          gh release view novacore.1 --repo "$GITHUB_REPOSITORY" --json url,assets
