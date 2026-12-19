@@ -94,21 +94,37 @@ async function callPollinations(messages) {
   return { content, model: "pollinations/openai-fast", usage: null };
 }
 
-async function callAnonFree(messages, attempts) {
-  // 匿名免费兜底链：Pollinations GET → OVHcloud 匿名 → LLM7 匿名，限流自动切换，永不付费
-  try { return await callPollinations(messages); } catch (e) { attempts.push(String(e.message || e)); }
-  for (const [name, url, model] of [
-    ["ovh", "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", "gpt-oss-20b"],
-    ["llm7", "https://api.llm7.io/v1/chat/completions", "default"],
-  ]) {
+// 匿名真免费兜底链（2026-12-19 实测通，永不付费/不绑卡）：
+// Kilo Gateway 免费模型匿名 200次/小时/IP（提示可能被上游记录，勿发敏感内容）；
+// Free.ai 自托管模型匿名每日免费池；BlockRun 免费模型无钱包无密钥；
+// OVHcloud 匿名层 2次/分钟/模型；LLM7 匿名额度；Pollinations GET 最后。
+const ANON_FREE = [
+  ["kilo", "https://api.kilo.ai/api/gateway/chat/completions", "kilo-auto/free"],
+  ["kilo", "https://api.kilo.ai/api/gateway/chat/completions", "recursive/flint-v1.1:free"],
+  ["freeai", "https://api.free.ai/v1/chat/completions", "auto-fast"],
+  ["kilo", "https://api.kilo.ai/api/gateway/chat/completions", "nvidia/nemotron-3.5-lightning:free"],
+  ["freeai", "https://api.free.ai/v1/chat/completions", "auto"],
+  ["blockrun", "https://blockrun.ai/api/v1/chat/completions", "nvidia/nemotron-3.5-lightning"],
+  ["ovh", "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", "Qwen3.5-397B-A17B"],
+  ["ovh", "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", "gpt-oss-20b"],
+  ["llm7", "https://api.llm7.io/v1/chat/completions", "gpt-oss:20b"],
+];
+async function callAnonFree(messages, attempts, offset = 0, limit = ANON_FREE.length) {
+  for (const [name, url, model] of ANON_FREE.slice(offset, offset + limit)) {
     try {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 20000);
       const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ model, messages, max_tokens: 1024 }) });
+        body: JSON.stringify({ model, messages, max_tokens: 1024 }), signal: ctl.signal });
+      clearTimeout(timer);
       const d = await r.json().catch(() => ({}));
       const content = d.choices?.[0]?.message?.content;
-      if (!r.ok || !content) throw new Error(name + " " + r.status);
+      if (!r.ok || !content) throw new Error(name + "/" + model + " " + r.status);
       return { content, model: name + "/" + model, usage: d.usage || null };
     } catch (e) { attempts.push(String(e.message || e)); }
+  }
+  if (offset + limit >= ANON_FREE.length) {
+    try { return await callPollinations(messages); } catch (e) { attempts.push(String(e.message || e)); }
   }
   return null;
 }
@@ -116,6 +132,9 @@ async function callAnonFree(messages, attempts) {
 
 // 免费池调用：最新免费优先逐个切换，永不付费；全失败返回 null 并记录 attempts
 async function callFree(env, messages, body, attempts) {
+  // 匿名真免费在前（AIHubMix/OpenRouter 免费额度限流时仍能用），再试密钥免费池，最后其余匿名兜底
+  const primary = await callAnonFree(messages, attempts, 0, 4);
+  if (primary) return primary;
   const cands = await freeCatalog();
   for (const cand of cands.slice(0, 12)) {
     try {
@@ -123,7 +142,7 @@ async function callFree(env, messages, body, attempts) {
       if (got) return got;
     } catch (e) { attempts.push(String(e.message || e)); }
   }
-  return await callAnonFree(messages, attempts);
+  return await callAnonFree(messages, attempts, 4);
 }
 
 // NovaCore Chief 星核总管：真实分派四个渠道（同一免费池不同角色），再汇总

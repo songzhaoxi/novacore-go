@@ -153,7 +153,8 @@ clearTimeout(timer);
 }
 }
 
-// 免费池调用：优先顺序逐个切换，失败冷却 10 分钟，永不付费。
+// 免费池调用：匿名真免费在前（AIHubMix 免费额度限流时仍能用），
+// 再试 AIHubMix 免费模型逐个切换（失败冷却 10 分钟），最后其余匿名兜底，永不付费。
 async function callFree(
 apiKey: string,
 messages: Msg[],
@@ -161,6 +162,10 @@ body: Record<string, unknown>,
 attempts: string[],
 onlyModel?: string,
 ) {
+if (!onlyModel) {
+const primary = await callAnonFree(messages, attempts, 0, 4);
+if (primary) return primary;
+}
 let models = await getModels(apiKey);
 if (onlyModel) models = models.filter((m) => m === onlyModel);
 const now = Date.now();
@@ -175,13 +180,40 @@ failedAt.set(model, Date.now());
 attempts.push(String((e as Error).message?? e));
 }
 }
-if (!onlyModel) return await callAnonFree(messages, attempts);
+if (!onlyModel) return await callAnonFree(messages, attempts, 4);
 return null;
 }
 
-// 匿名免费兜底链：Pollinations GET → OVHcloud 匿名 → LLM7 匿名，限流自动切换，永不付费。
-// 实测 2026-12-19：Pollinations POST /openai 402/503，GET hello 曾正常回复；上游别名故障时如实报错。
-async function callAnonFree(messages: Msg[], attempts: string[]) {
+// 匿名真免费兜底链（2026-12-19 实测通，永不付费/不绑卡）：
+// Kilo Gateway 免费模型匿名 200次/小时/IP（提示可能被上游记录，勿发敏感内容）；
+// Free.ai 自托管模型匿名每日免费池；BlockRun 免费模型无钱包无密钥；
+// OVHcloud 匿名层 2次/分钟/模型；LLM7 匿名额度；Pollinations GET 最后。
+const ANON_FREE: Array<[string, string, string]> = [
+["kilo", "https://api.kilo.ai/api/gateway/chat/completions", "kilo-auto/free"],
+["kilo", "https://api.kilo.ai/api/gateway/chat/completions", "recursive/flint-v1.1:free"],
+["freeai", "https://api.free.ai/v1/chat/completions", "auto-fast"],
+["kilo", "https://api.kilo.ai/api/gateway/chat/completions", "nvidia/nemotron-3.5-lightning:free"],
+["freeai", "https://api.free.ai/v1/chat/completions", "auto"],
+["blockrun", "https://blockrun.ai/api/v1/chat/completions", "nvidia/nemotron-3.5-lightning"],
+["ovh", "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", "Qwen3.5-397B-A17B"],
+["ovh", "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", "gpt-oss-20b"],
+["llm7", "https://api.llm7.io/v1/chat/completions", "gpt-oss:20b"],
+];
+async function callAnonFree(messages: Msg[], attempts: string[], offset = 0, limit = ANON_FREE.length) {
+for (const [name, url, model] of ANON_FREE.slice(offset, offset + limit)) {
+try {
+const ctl = new AbortController();
+const timer = setTimeout(() => ctl.abort(), 20_000);
+const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" },
+body: JSON.stringify({ model, messages, max_tokens: 1024 }), signal: ctl.signal });
+clearTimeout(timer);
+const d = await r.json().catch(() => ({}));
+const content = d?.choices?.[0]?.message?.content;
+if (!r.ok || !content) throw new Error(name + "/" + model + " " + r.status);
+return { content, model: name + "/" + model, usage: d.usage?? null };
+} catch (e) { attempts.push(String((e as Error).message?? e)); }
+}
+if (offset + limit >= ANON_FREE.length) {
 try {
 const sys = messages.find((m) => m.role === "system")?.content?? "";
 const hist = messages.filter((m) => m.role !== "system").slice(-6)
@@ -194,18 +226,6 @@ if (!r.ok) throw new Error("pollinations-get " + r.status);
 const content = text.trim();
 if (!content || content.startsWith("{")) throw new Error("pollinations-get empty");
 return { content, model: "pollinations/openai-fast", usage: null };
-} catch (e) { attempts.push(String((e as Error).message?? e)); }
-for (const [name, url, model] of [
-["ovh", "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", "gpt-oss-20b"],
-["llm7", "https://api.llm7.io/v1/chat/completions", "default"],
-] as const) {
-try {
-const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" },
-body: JSON.stringify({ model, messages, max_tokens: 1024 }) });
-const d = await r.json().catch(() => ({}));
-const content = d?.choices?.[0]?.message?.content;
-if (!r.ok || !content) throw new Error(name + " " + r.status);
-return { content, model: name + "/" + model, usage: d.usage?? null };
 } catch (e) { attempts.push(String((e as Error).message?? e)); }
 }
 return null;
