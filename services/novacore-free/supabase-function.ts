@@ -20,6 +20,9 @@
 
 const AIHUBMIX_BASE = "https://aihubmix.com/v1";
 const NON_CHAT = new Set(["dots-3-note-preview-free"]);
+// Secret 粘贴时可能带首尾空白/换行或引号，Bearer 头带空白会被上游 401 拒绝，统一清洗
+const cleanKey = (v: string | undefined) =>
+(v ?? "").trim().replace(/^["']|["']$/g, "").trim();
 
 // 已实测优先顺序（与 muse-chat 一致），新免费模型自动排在后面补充。
 // 优先顺序（2026-12-19 实测修复）：非 coding 普通免费模型在前（实测可用），
@@ -75,6 +78,7 @@ headers: {
 "access-control-allow-origin": "*",
 "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
 "access-control-allow-methods": "GET,POST,OPTIONS",
+"x-novacore-free-build": "2026-12-20.2",
 },
 });
 }
@@ -105,6 +109,7 @@ headers: {
 "content-type": "text/event-stream; charset=utf-8",
 "cache-control": "no-cache",
 connection: "keep-alive",
+"x-novacore-free-build": "2026-12-20.2",
 "access-control-allow-origin": "*",
 "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
 "access-control-allow-methods": "GET,POST,OPTIONS",
@@ -243,14 +248,14 @@ only?: string,
 type Cand = { name: string; key: string; url: string; model: string };
 const cands: Cand[] = [];
 const providers = KEY_PROVIDERS.filter((p) =>
-(!names || names.includes(p.name)) && Deno.env.get(p.env));
+(!names || names.includes(p.name)) && cleanKey(Deno.env.get(p.env)));
 const depth = Math.max(0, ...providers.map((p) => p.models.length));
 for (let i = 0; i < depth; i++) {
 for (const p of providers) {
 const model = p.models[i];
 if (!model) continue;
 if (only && only !== `${p.name}/${model}`) continue;
-cands.push({ name: p.name, key: Deno.env.get(p.env) as string, url: p.url, model });
+cands.push({ name: p.name, key: cleanKey(Deno.env.get(p.env)), url: p.url, model });
 }
 }
 if (!cands.length) return null;
@@ -439,12 +444,12 @@ const url = new URL(req.url);
 const path = url.pathname.replace(/^.*\/novacore-free(\/chief)?/, "") || "/";
 
 // 任一渠道密钥已配置即可运行；全部未配置时匿名免费兜底仍可用
-const apiKey = Deno.env.get("AIHUBMIX_API_KEY") ?? "";
+const apiKey = cleanKey(Deno.env.get("AIHUBMIX_API_KEY"));
 
 if (path === "/v1/models" && req.method === "GET") {
 const models = apiKey ? await getModels(apiKey) : [];
 const keyModels = KEY_PROVIDERS
-.filter((p) => Deno.env.get(p.env))
+.filter((p) => cleanKey(Deno.env.get(p.env)))
 .flatMap((p) => p.models.map((m) => ({
 id: `${p.name}/${m}`, object: "model", owned_by: p.name,
 })));
