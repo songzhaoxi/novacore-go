@@ -5357,7 +5357,7 @@ class L10nZh extends L10n {
   String get botsPetSettings => '宠物设置';
 
   @override
-  String get botsPetNovaCore Star => '星核小星';
+  String get botsPetNovacoreStar => '星核小星';
 
   @override
   String get botsPetWhaleGirl => '星核小星';
