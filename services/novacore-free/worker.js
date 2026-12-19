@@ -121,30 +121,51 @@ async function callPollinations(messages) {
 // Cloudflare Workers AI 免费渠道（绑定 env.AI，2026-12-20 接入）：
 // 每日 10000 Neurons 免费额度，Workers 免费计划超额直接失败、永不自动转付费。
 // 白名单只含目录内文本模型；env.AI 未绑定时自动跳过不报错。
+// 2026-12-20 实测修复：qwen3-30b-a3b-fp8 已于 2026-11-20 弃用（410/5028），
+// glm-4.7-flash 返回空正文；换官方推荐替代 gemma-4-26b-a4b-it / qwen3.8-27b，
+// 保留已实测通的 llama-3.1-8b-instruct-fp8-fast。
 const CF_MODELS = [
-  "@cf/zai-org/glm-4.7-flash",
-  "@cf/qwen/qwen3-30b-a3b-fp8",
   "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "@cf/google/gemma-4-26b-a4b-it",
+  "@cf/qwen/qwen3.8-27b",
 ];
+function cfExtract(r) {
+  const msg = r?.choices?.[0]?.message || r?.result?.choices?.[0]?.message || {};
+  return r?.response || r?.result?.response || msg.content ||
+    msg.reasoning_content || msg.reasoning ||
+    r?.reasoning_content || r?.result?.reasoning_content ||
+    r?.output_text || r?.result?.output_text || "";
+}
 async function callCloudflare(env, messages, body, attempts, onlyModel) {
   if (!env.AI || typeof env.AI.run !== "function") return null; // 未绑定自动跳过
   const models = onlyModel ? [onlyModel] : CF_MODELS;
   for (const model of models) {
-    try {
-      const run = env.AI.run(model, {
-        messages,
-        max_tokens: Math.min(Number(body.max_tokens) || 1024, 2048),
-        temperature: body.temperature,
-      });
-      const r = await Promise.race([
-        run,
-        new Promise((_, reject) => setTimeout(() => reject(new Error("cloudflare timeout")), 30000)),
-      ]);
-      const content = r?.response || r?.result?.response ||
-        r?.choices?.[0]?.message?.content || r?.result?.choices?.[0]?.message?.content || "";
-      if (!String(content).trim()) throw new Error("cloudflare/" + model + " empty");
-      return { content: String(content), model: "cloudflare/" + model, usage: r?.usage || r?.result?.usage || null };
-    } catch (e) { attempts.push(String(e.message || e)); }
+    // 推理模型先关/降思考，避免 max_tokens 全耗在 reasoning 上正文为空；
+    // 空正文再以更大 max_tokens 重试一次。
+    const extra = model.includes("gemma-4")
+      ? { chat_template_kwargs: { enable_thinking: false } }
+      : model.includes("qwen3.8") ? { reasoning_effort: "low" } : {};
+    const tries = [Math.min(Math.max(Number(body.max_tokens) || 1024, 1024), 2048), 4096];
+    for (let t = 0; t < tries.length; t++) {
+      try {
+        const run = env.AI.run(model, {
+          messages,
+          max_tokens: tries[t],
+          temperature: body.temperature,
+          ...extra,
+        });
+        const r = await Promise.race([
+          run,
+          new Promise((_, reject) => setTimeout(() => reject(new Error("cloudflare timeout")), 30000)),
+        ]);
+        const content = cfExtract(r);
+        if (!String(content).trim()) {
+          if (t === 0) { attempts.push("cloudflare/" + model + " empty, retry larger"); continue; }
+          throw new Error("cloudflare/" + model + " empty");
+        }
+        return { content: String(content), model: "cloudflare/" + model, usage: r?.usage || r?.result?.usage || null };
+      } catch (e) { attempts.push(String(e.message || e)); break; }
+    }
   }
   return null;
 }
