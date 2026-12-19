@@ -63,6 +63,15 @@ jobs:
           sdk=$(grep -oE 'compileSdkVersion[^0-9]*[0-9]+' "$ext" | grep -oE '[0-9]+$' | head -1)
           echo "compileSdk=${sdk:-36} ndk=$ndk"
           sdkmanager "platform-tools" "platforms;android-${sdk:-36}" "build-tools;${sdk:-36}.0.0" "ndk;${ndk}" "cmake;3.22.1"
+          # tawcroot (runtime/tawcroot/source.json) pins NDK 28.2.13676358
+          # exactly, and the runner's preset ANDROID_NDK_HOME points at a
+          # different preinstalled NDK, which build.py would pick first.
+          # Install the pinned NDK and point every later step at it.
+          sdkmanager "ndk;28.2.13676358"
+          for var in ANDROID_NDK ANDROID_NDK_HOME ANDROID_NDK_ROOT; do
+            echo "$var=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
+          done
+          ls "$ANDROID_HOME/ndk"
           flutter config --no-analytics --android-sdk "$ANDROID_HOME" --jdk-dir "$JAVA_HOME" >/dev/null
           flutter precache --android
       - name: Restore runtime download cache
