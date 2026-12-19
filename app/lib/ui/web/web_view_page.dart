@@ -958,7 +958,7 @@ class _WebViewPageState extends State<WebViewPage> {
 
   /// CSS + script that fit DSH Web to a touch screen; read once per app run.
   ///
-  /// Also hands the page the app's JetBrains Mono: DSH's code font stack
+  /// Also hands the page the app's JetBrains Mono: NovaCore's code font stack
   /// (`"SF Mono", "JetBrains Mono", … Courier`) finds nothing on Android
   /// until `Courier`, which Android maps to a wide typewriter face.
   static Future<String> _phoneLayout() => _source('phone', () async {

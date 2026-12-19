@@ -109,7 +109,7 @@ String? humanizeRuntimeError(String? raw) {
   if (text.contains('No space left') || text.contains('ENOSPC')) {
     return appL10n.commonStorageFull;
   }
-  if (text.startsWith('DSH exited unexpectedly')) {
+  if (text.startsWith('NovaCore exited unexpectedly')) {
     return appL10n.phoneEngineExited;
   }
   if (text == 'runtime not installed') return appL10n.phoneEngineRuntimeMissing;

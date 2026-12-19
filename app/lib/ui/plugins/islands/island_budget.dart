@@ -34,7 +34,7 @@ abstract final class IslandBudgetRules {
   static const backgroundGrace = Duration(seconds: 60);
 
   /// A spec whose slot isn't there (missing, empty, no client) stays a web
-  /// link this long: the recipe doesn't fit this DSH, trying again won't help.
+  /// link this long: the recipe doesn't fit this NovaCore, trying again won't help.
   static const failureMemory = Duration(minutes: 10);
 
   /// A spec that only ran out of time (a cold start, a lost click, a load

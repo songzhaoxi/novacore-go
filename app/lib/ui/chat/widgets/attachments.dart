@@ -381,7 +381,7 @@ class _Thumb extends StatelessWidget {
   }
 }
 
-/// One of a message's sent pictures, fetched when shown (a DSH session's
+/// One of a message's sent pictures, fetched when shown (a NovaCore session's
 /// stored copy, an agent's).
 class _HeldImage extends ConsumerWidget {
   const _HeldImage({required this.pictures, required this.index, required this.single});

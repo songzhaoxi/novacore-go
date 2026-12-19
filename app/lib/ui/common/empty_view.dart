@@ -10,7 +10,7 @@ import '../theme/theme.dart';
 /// EmptyView(
 ///   icon: AppIcons.time,
 ///   title: '还没有自动化任务',
-///   message: '定时让 DSH 帮你跑一遍',
+///   message: '定时让 星核 帮你跑一遍',
 ///   actionLabel: '新建',
 ///   onAction: create,
 /// )

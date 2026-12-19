@@ -80,7 +80,7 @@ const pluginConfigFoldFrom = 12;
 PluginBundle? pluginConfigBundleOf(List<PluginBundle>? bundles, String ns) =>
     bundles?.where((b) => b.rows.any((r) => r.rowId == ns)).firstOrNull;
 
-/// Where [ns]'s own page is in DSH Web: its bundle's card on the Plugins
+/// Where [ns]'s own page is in NovaCore Web: its bundle's card on the Plugins
 /// page (titles in every language, then the package name).
 DshWebTarget pluginConfigWebTarget(String ns, {required String title, List<PluginBundle>? bundles}) {
   final bundle = pluginConfigBundleOf(bundles, ns);
@@ -538,7 +538,7 @@ class _PluginConfigPageState extends ConsumerState<PluginConfigPage> {
         isDirty: () => _dirty.value,
         child: Stack(
           children: [
-            // The form's own ways to DSH Web (「在网页版编辑此项」) go the page's way.
+            // The form's own ways to 星核 Web (「在网页版编辑此项」) go the page's way.
             DshWebOpenScope(onOpen: (target) => unawaited(_openWeb(title, bundles, target)), child: page),
             _SaveBarSlot(ns: ns, controller: _controller),
           ],

@@ -1,4 +1,4 @@
-// Dictation into a chat page's composer, as DSH's own chat sets it up; an
+// Dictation into a chat page's composer, as NovaCore's own chat sets it up; an
 // external agent's chat uses the same.
 
 import 'dart:async';

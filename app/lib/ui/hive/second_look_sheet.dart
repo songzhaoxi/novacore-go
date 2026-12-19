@@ -15,7 +15,7 @@ import 'hive_bits.dart';
 /// Agents that could look over what [self] did, on the Host the App works with.
 final secondLookProvider = Provider.autoDispose.family<List<({String id, String name})>, String>(
   (ref, self) => [
-    if (self != 'dsh') (id: 'dsh', name: 'DSH'),
+    if (self != 'dsh') (id: 'dsh', name: 'NovaCore'),
     for (final agent in ref.watch(knownAgentsProvider))
       if (!agent.signInMissing && agent.id != self) (id: agent.id, name: hiveAgentName(agent.id, agent.label)),
   ],

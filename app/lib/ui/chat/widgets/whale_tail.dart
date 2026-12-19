@@ -12,7 +12,7 @@ import 'package:flutter/widgets.dart';
 import '../../../performance/refresh_rate.dart';
 
 /// DeepSeek 官方蓝。浅色玻璃上约 3.9–4.3:1(图形的 3:1 线以上)。
-const deepSeekBlue = Color(0xFF4D6BFE);
+const deepSeekBlue = Color(0xFF1B7FD4);
 
 /// 深色模式的提亮版:同色相,OKLCH(0.70, 0.15, 270),在深色页面和玻璃
 /// (#14171E–#343944)上 4.2–6:1。只给图形用,文字仍用 onSurface。
@@ -88,21 +88,48 @@ abstract final class WhaleSprites {
   }
 
   static Future<WhaleAtlas> _load(AssetBundle bundle) async {
-    final json = jsonDecode(await bundle.loadString(manifest)) as Map<String, Object?>;
+    // NovaCore 星核 activity mark, drawn in code (white mask, tinted by caller):
+    // a core circle with a rotating gold-orbit ring and sparkle. No bundled art.
+    const fw = 120, fh = 96, cols = 8;
     final levels = <int, WhaleSheet>{};
-    for (final entry in (json['levels'] as List).cast<Map<String, Object?>>()) {
-      final data = await bundle.load('assets/whale/${entry['image']}');
-      final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
-      final frame = await codec.getNextFrame();
-      codec.dispose();
-      levels[entry['level'] as int] = WhaleSheet(frame.image, entry['frames'] as int, entry['frameMs'] as int);
+    for (final (level, frames, frameMs) in [(1, 1, 0), (2, 16, 90), (3, 16, 70), (4, 16, 50)]) {
+      final rec = ui.PictureRecorder();
+      final canvas = ui.Canvas(rec);
+      final paint = ui.Paint()..color = const ui.Color(0xFFFFFFFF);
+      for (var i = 0; i < frames; i++) {
+        final ox = (i % cols) * fw.toDouble(), oy = (i ~/ cols) * fh.toDouble();
+        final cx = ox + fw / 2, cy = oy + fh / 2;
+        final phase = frames <= 1 ? 0.0 : i / frames;
+        canvas.save();
+        canvas.translate(cx, cy);
+        canvas.rotate(-0.32 + math.sin(phase * math.pi * 2) * 0.10);
+        canvas.drawOval(
+          ui.Rect.fromCenter(center: ui.Offset.zero, width: 104, height: 42),
+          ui.Paint()
+            ..color = const ui.Color(0xFFFFFFFF)
+            ..style = ui.PaintingStyle.stroke
+            ..strokeWidth = 7,
+        );
+        canvas.restore();
+        canvas.drawCircle(ui.Offset(cx, cy), 24, paint);
+        final a = phase * math.pi * 2 - 0.32;
+        canvas.drawCircle(ui.Offset(cx + math.cos(a) * 50, cy + math.sin(a) * 19), 8, paint);
+        final sx = cx + 34, sy = cy - 34 + math.sin(phase * math.pi * 4) * 3;
+        canvas.drawPath(
+          ui.Path()
+            ..moveTo(sx, sy - 13)..lineTo(sx + 4, sy - 4)..lineTo(sx + 13, sy)
+            ..lineTo(sx + 4, sy + 4)..lineTo(sx, sy + 13)..lineTo(sx - 4, sy + 4)
+            ..lineTo(sx - 13, sy)..lineTo(sx - 4, sy - 4)..close(),
+          paint,
+        );
+      }
+      final pic = rec.endRecording();
+      final rows = (frames / cols).ceil();
+      final img = await pic.toImage(cols * fw, rows * fh);
+      pic.dispose();
+      levels[level] = WhaleSheet(img, frames, frameMs);
     }
-    return WhaleAtlas(
-      frameWidth: json['frameWidth'] as int,
-      frameHeight: json['frameHeight'] as int,
-      columns: json['columns'] as int,
-      levels: levels,
-    );
+    return WhaleAtlas(frameWidth: fw, frameHeight: fh, columns: cols, levels: levels);
   }
 }
 

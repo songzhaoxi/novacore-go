@@ -101,7 +101,7 @@ class ChannelOverview extends ConsumerWidget {
               ),
             ListPageRow(
               leading: const AgentMark.dsh(),
-              title: 'DSH',
+              title: 'NovaCore',
               subtitle: l10n.modelChannelsDshHint,
               chevron: true,
               onTap: () => push(MaterialPageRoute<void>(builder: (_) => const ProvidersPage())),
@@ -119,7 +119,7 @@ class ChannelOverview extends ConsumerWidget {
     final users = [
       for (final target in all.targets)
         if (channel.uses.contains(target.backend)) target.label,
-      if (channel.dsh != null) 'DSH',
+      if (channel.dsh != null) 'NovaCore',
     ];
     return [channelSummary(channel), users.isEmpty ? l10n.modelChannelsUnused : users.join('、')].join(' · ');
   }

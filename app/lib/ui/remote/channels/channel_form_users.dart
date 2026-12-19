@@ -99,7 +99,7 @@ class ChannelUsersSection extends StatelessWidget {
             installed: target.installed,
           ),
       if (fitsDsh || channel?.dsh != null)
-        row(channelDshId, 'DSH', const AgentMark.dsh(), note: channel == null ? null : l10n.modelChannelDshNote),
+        row(channelDshId, 'NovaCore', const AgentMark.dsh(), note: channel == null ? null : l10n.modelChannelDshNote),
     ];
     return Padding(
       padding: const EdgeInsets.only(top: 24),

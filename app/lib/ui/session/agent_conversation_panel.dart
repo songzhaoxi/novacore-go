@@ -23,7 +23,7 @@
 // agent's version — and the shortcuts as a list, as 快捷入口 does without a
 // conversation.
 //
-// The chat's title opens it as 对话详情 does DSH's ([openAgentDetail]): the
+// The chat's title opens it as 对话详情 does 星核's ([openAgentDetail]): the
 // column beside the chat on a wide window, a sheet on a medium one, a page
 // ([AgentDetailPage]) on a phone.
 

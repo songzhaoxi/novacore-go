@@ -234,7 +234,7 @@ class _OverviewCardState extends State<OverviewCard> {
 /// slot, then one line of text lined up with the title.
 ///
 /// ```dart
-/// OverviewFooter(tone: StatusTone.ok, text: '引擎 · 运行中 · DSH 0.2.1')
+/// OverviewFooter(tone: StatusTone.ok, text: '引擎 · 运行中 · 星核 0.2.1')
 /// ```
 class OverviewFooter extends StatelessWidget {
   const OverviewFooter({super.key, required this.tone, required this.text, this.leading});

@@ -1,4 +1,4 @@
-// The `@` picker's state, after DSH's `dsh-client-ui-reference` source: files
+// The `@` picker's state, after NovaCore's `dsh-client-ui-reference` source: files
 // first, then the current conversation's subagents, then other conversations;
 // one domain failing leaves the others listed.
 

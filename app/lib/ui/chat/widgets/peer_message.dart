@@ -26,7 +26,7 @@ import 'stream_row.dart';
 String peerName(String address) {
   if (peerIsBareRoom(address)) return appL10n.hiveTitle;
   return switch (peerBackendOf(address)) {
-    AgentMark.dshId || 'acp:dsh' => 'DSH',
+    AgentMark.dshId || 'acp:dsh' => 'NovaCore',
     'claude' => 'Claude',
     'codex' => 'Codex',
     'acp:agy' => 'Antigravity',

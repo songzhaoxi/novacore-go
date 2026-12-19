@@ -235,7 +235,7 @@ class _AgentSignInPageState extends ConsumerState<AgentSignInPage> {
     _ => keyActive ? null : backend.auth,
   };
 
-  /// Whether the Host's channels go to this agent (DSH's own adapter is not one).
+  /// Whether the Host's channels go to this agent (NovaCore's own adapter is not one).
   bool _hasChannels(ModelChannels? all) => all?.targets.any((target) => target.backend == _id) ?? false;
 
   void _changed() {

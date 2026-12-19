@@ -73,7 +73,7 @@ class ChannelBasicsSection extends StatelessWidget {
                 '选“NovaCore Chief 星核总管”由星核自己的总管分派任务给 Muse、星核、'
                 'Hermes 爱马仕、OpenClaw 小龙虾并汇总结果；选“星核免费·全部智能体”可单选各渠道。'
                 '全部走星核免费后端，国内外最新免费模型自动更新、免费优先自动切换、永不付费，'
-                '不用填密钥（密钥只在后端）。NovaCore Chief 不是原版 DSH Chief，原版尚未配对、保留标注。'
+                '不用填密钥（密钥只在后端）。NovaCore Chief 不是原版 星核 Chief，原版尚未配对、保留标注。'
                 '对话历史在会话列表里可单条删除、多选一键删除。',
                 style: Theme.of(context).textTheme.bodyMedium,
               ),

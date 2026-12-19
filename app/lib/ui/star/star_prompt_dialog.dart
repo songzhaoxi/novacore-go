@@ -32,6 +32,7 @@ import '../whale_island/whale_island_stage_sheet.dart' show showWhaleIslandStage
 import '../common/app_dialog.dart';
 import '../settings/stargazer_plaque.dart' show WhaleIslandCoverThumbnail;
 import '../theme/app_icons.dart';
+import '../shell/brand_mark.dart';
 import '../theme/theme.dart';
 
 /// What the dialog was left with (null: back, or a tap outside).
@@ -414,7 +415,7 @@ class StarPicture extends StatelessWidget {
               gradient: RadialGradient(colors: [glow, glow.withValues(alpha: 0)], stops: const [0.3, 1]),
             ),
           ),
-          Image.asset(asset, fit: BoxFit.contain, excludeFromSemantics: true),
+          Center(child: BrandMark(size: side * 0.72, tile: true)),
         ],
       ),
     );

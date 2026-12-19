@@ -732,7 +732,7 @@ class _SshHostFormPageState extends ConsumerState<SshHostFormPage> with FieldPas
               ],
             ),
             SettingsSection(
-              title: 'DSH',
+              title: 'NovaCore',
               footer: _dshMode == SshDshMode.none
                   ? null
                   : Text.rich(

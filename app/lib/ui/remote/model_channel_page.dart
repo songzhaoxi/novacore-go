@@ -124,7 +124,7 @@ class _ModelChannelPageState extends ConsumerState<ModelChannelPage> with FieldP
   }
 
   String _labelOf(String backend) =>
-      backend == channelDshId ? 'DSH' : _targets.where((t) => t.backend == backend).firstOrNull?.label ?? backend;
+      backend == channelDshId ? 'NovaCore' : _targets.where((t) => t.backend == backend).firstOrNull?.label ?? backend;
 
   Future<void> _save() async {
     final l10n = context.l10n;
@@ -185,7 +185,7 @@ class _ModelChannelPageState extends ConsumerState<ModelChannelPage> with FieldP
         try {
           saved = await actions.giveToDsh(saved, key);
         } on Object {
-          failed.add('DSH');
+          failed.add('NovaCore');
         }
       }
       ref.read(agentBackendsRefreshProvider.notifier).refresh();

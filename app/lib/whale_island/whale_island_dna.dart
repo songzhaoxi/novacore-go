@@ -93,7 +93,7 @@ enum WhaleIslandWindowStyle {
 }
 
 enum WhaleIslandWhalePalette {
-  deepyRoyal('deepy_royal', '深海皇家蓝鲸', 'Deepy Royal', 0xFF3E6AE1, 0xFFF3F6FC),
+  deepyRoyal('deepy_royal', '深海皇家蓝鲸', 'NovaCore Star Royal', 0xFF3E6AE1, 0xFFF3F6FC),
   sakuraMochi('sakura_mochi', '樱花麻薯鲸', 'Sakura Mochi', 0xFFF2A7BE, 0xFFFFF6F8),
   matchaMint('matcha_mint', '抹茶薄荷鲸', 'Matcha Mint', 0xFF83BFA0, 0xFFF4FBF7),
   taroLavender('taro_lavender', '芋泥薰衣草鲸', 'Taro Lavender', 0xFFA896E6, 0xFFF7F4FF),

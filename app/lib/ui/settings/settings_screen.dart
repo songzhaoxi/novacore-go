@@ -566,7 +566,7 @@ class _SettingsOverviewState extends ConsumerState<SettingsOverview> {
             ? null
             : OverviewFooter(
                 tone: engine.tone,
-                text: [l10n.hubSettingsEngine, engine.label, if (dsh != null) 'DSH $dsh'].join(' · '),
+                text: [l10n.hubSettingsEngine, engine.label, if (dsh != null) 'NovaCore $dsh'].join(' · '),
               ),
         onFooterTap: isDesktop ? null : () => _push(const EngineScreen()),
       ),

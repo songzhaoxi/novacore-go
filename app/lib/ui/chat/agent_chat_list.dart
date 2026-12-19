@@ -274,7 +274,7 @@ class _AgentChatListState extends ConsumerState<AgentChatList> {
     );
   }
 
-  /// A sent message's pictures, right-aligned above its bubble as DSH's.
+  /// A sent message's pictures, right-aligned above its bubble as NovaCore's.
   Widget? _sentAttachments(String key, List<String> files) {
     final images = widget.transcript?.imagesOf(key) ?? const [];
     if (images.isEmpty && files.isEmpty) return null;

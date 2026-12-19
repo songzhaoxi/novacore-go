@@ -940,7 +940,7 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
                     unawaited(controller.newChat());
                   }
                 : null,
-            // The title opens the conversation's details, as DSH's does
+            // The title opens the conversation's details, as NovaCore's does
             // (on a wide window it folds and unfolds the panel beside us).
             onTitleTap: () => openAgentDetail(context, toggle: true),
             // As DSH: on a phone a started conversation's title needs the

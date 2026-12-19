@@ -11,7 +11,7 @@ import '../../theme/theme.dart';
 class IslandTheme {
   const IslandTheme({required this.dark, required this.tokens, this.textScale = 1});
 
-  /// The App's theme as DSH Web tokens. [textScale] is the App's (system)
+  /// The App's theme as NovaCore Web tokens. [textScale] is the App's (system)
   /// text scale; the WebView applies it as its text zoom.
   factory IslandTheme.fromTheme(ThemeData theme, {double textScale = 1}) {
     final scheme = theme.colorScheme;

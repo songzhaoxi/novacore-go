@@ -1278,7 +1278,7 @@ class CompanionPixelWhale extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final pack = ref.watch(petPackProvider('whale-girl')).value;
+    final pack = ref.watch(petPackProvider('novacore-star')).value;
     final dpr = MediaQuery.devicePixelRatioOf(context);
     if (pack == null) return SizedBox(height: bodyHeight);
     // Whole device pixels per art pixel, or pixel art goes soft.

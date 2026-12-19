@@ -22,6 +22,7 @@ import '../../launch/whale_motion.dart';
 import '../../runtime/runtime_bridge.dart';
 import '../../runtime/runtime_state.dart';
 import '../../state/app_info.dart';
+import '../shell/brand_mark.dart';
 import '../theme/theme.dart';
 import 'whale_painter.dart';
 
@@ -320,9 +321,30 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
                       LaunchBackground(snapshot: snapshot),
                       if (scene != null)
                         RepaintBoundary(
-                          child: CustomPaint(
-                            key: LaunchOverlay.whaleKey,
-                            painter: WhalePainter(scene: scene, cover: square, progress: _play),
+                          key: LaunchOverlay.whaleKey,
+                          child: AnimatedBuilder(
+                            animation: _play,
+                            builder: (context, _) {
+                              final v = Curves.easeOutCubic.transform(_play.value);
+                              return Center(
+                                child: Opacity(
+                                  opacity: v,
+                                  child: Transform.scale(
+                                    scale: 0.82 + 0.18 * v,
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        const BrandMark(size: 128, tile: true),
+                                        const SizedBox(height: 20),
+                                        Text(AppInfo.name, style: Theme.of(context).textTheme.headlineMedium),
+                                        const SizedBox(height: 6),
+                                        const Text('星核智能 · NovaCore'),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              );
+                            },
                           ),
                         )
                       else

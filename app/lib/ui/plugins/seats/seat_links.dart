@@ -1,4 +1,4 @@
-// The "open in DSH Web" end of the plugin seats (docs/design/plugin-seams.md
+// The "open in NovaCore Web" end of the plugin seats (docs/design/plugin-seams.md
 // §2): where an occupant lands in DSH Web, what it is called, and the entry a
 // seat draws for it when it can't be a native form or an island in place.
 
@@ -138,7 +138,7 @@ SeatRowEntry seatRowEntry(WidgetRef ref, SeatContext seat, SeatItem item, {requi
   return SeatRowEntry(web: true, open: (context) => ref.read(seatWebOpenerProvider)(context, ref, target));
 }
 
-/// The seats' "open in DSH Web" entry (`SeatRenderers.webLink`).
+/// The seats' "open in NovaCore Web" entry (`SeatRenderers.webLink`).
 ///
 /// - In a list ([SeatPlacement.row], [SeatPlacement.panel]): a row named for
 ///   the occupant, 「网页版」 at its end. When an island fits at page size the

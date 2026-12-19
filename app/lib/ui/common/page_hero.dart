@@ -11,7 +11,7 @@ import '../theme/theme.dart';
 ///   hero: PageHero(
 ///     leading: EngineRing(...),
 ///     title: '本机引擎',
-///     subtitle: const Text('运行中 · DSH 0.2.1'),
+///     subtitle: const Text('运行中 · 星核 0.2.1'),
 ///     stats: const [('2 小时', '已运行'), ('34', '对话'), ('1.2 GB', '占用')],
 ///   ),
 ///   slivers: [...],

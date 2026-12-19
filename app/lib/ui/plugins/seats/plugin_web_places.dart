@@ -110,7 +110,7 @@ class PluginWebPlacesSection extends ConsumerWidget {
 
   final String package;
 
-  /// The plugin's names on DSH Web's Plugins page (its titles, its package).
+  /// The plugin's names on NovaCore Web's Plugins page (its titles, its package).
   final List<String> pluginNames;
 
   @override
