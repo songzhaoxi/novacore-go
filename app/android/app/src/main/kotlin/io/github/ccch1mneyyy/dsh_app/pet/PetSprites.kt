@@ -6,6 +6,12 @@ import android.graphics.BitmapFactory
 import android.graphics.BitmapRegionDecoder
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.Color
+import android.graphics.Path
+import android.graphics.RectF
+import kotlin.math.cos
+import kotlin.math.sin
+import kotlin.math.PI
 import android.graphics.Rect
 import android.os.Handler
 import android.os.Looper
@@ -97,6 +103,7 @@ internal class PetSprites(
 
         private fun decode(anim: PetAnimation): PetSheet? = try {
             val r = perLogical(anim)
+            if (pack.id == "novacore-star") return PetSheet(novacoreStarBitmap(anim, r), r)
             val bmp = if (r == pack.scale) {
                 source(anim.sheet)?.use { BitmapFactory.decodeStream(it, null, options()) }
             } else {
@@ -164,7 +171,10 @@ internal class PetSprites(
                 inSampleSize = 1
                 while (maxOf(anim.frameW, anim.frameH) / (inSampleSize * 2) >= 2 * px) inSampleSize *= 2
             }
-            val frame = source(anim.sheet)?.use { input ->
+            val frame = if (pack.id == "novacore-star") {
+                val sheet = novacoreStarBitmap(anim, pack.scale)
+                Bitmap.createBitmap(sheet, col * anim.frameW, row * anim.frameH, anim.frameW, anim.frameH)
+            } else source(anim.sheet)?.use { input ->
                 val decoder = BitmapRegionDecoder.newInstance(input, false) ?: return null
                 try {
                     decoder.decodeRegion(Rect(col * anim.frameW, row * anim.frameH, (col + 1) * anim.frameW, (row + 1) * anim.frameH), opts)
@@ -255,4 +265,52 @@ internal class PetSprites(
             return r
         }
     }
+}
+
+
+/** 星核小星 NovaCore original pet, drawn in code (no bundled art). */
+internal fun novacoreStarBitmap(anim: PetAnimation, r: Int): Bitmap {
+    val cellW = (anim.box.w * r).toInt().coerceAtLeast(1)
+    val cellH = (anim.box.h * r).toInt().coerceAtLeast(1)
+    val cols = minOf(anim.cols, anim.cells).coerceAtLeast(1)
+    val rows = anim.rows.coerceAtLeast(1)
+    val out = Bitmap.createBitmap(cols * cellW, rows * cellH, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(out)
+    val gold = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(245, 197, 66) }
+    val cyan = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(64, 200, 255) }
+    val white = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
+    val dark = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(10, 18, 38) }
+    anim.frames.forEachIndexed { i, f ->
+        val ox = (f.cell % anim.cols) * cellW.toFloat()
+        val oy = (f.cell / anim.cols) * cellH.toFloat()
+        val phase = i / 8f
+        val bounce = if (anim.name in setOf("happy", "roam-hop", "waking")) -kotlin.math.abs(sin(phase * 2 * PI)).toFloat() * cellH * 0.10f else sin(phase * 2 * PI).toFloat() * cellH * 0.02f
+        val cx = ox + cellW / 2f; val cy = oy + cellH * 0.54f + bounce; val rad = cellH * 0.30f
+        canvas.drawOval(RectF(cx - rad * 0.8f, cy + rad * 0.96f, cx - rad * 0.1f, cy + rad * 1.28f), gold)
+        canvas.drawOval(RectF(cx + rad * 0.1f, cy + rad * 0.96f, cx + rad * 0.8f, cy + rad * 1.28f), gold)
+        val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(245, 197, 66); style = Paint.Style.STROKE; strokeWidth = rad * 0.16f }
+        canvas.save(); canvas.translate(cx, cy); canvas.rotate(-18f + sin(phase * 2 * PI).toFloat() * 3f)
+        canvas.drawOval(RectF(-rad * 1.45f, -rad * 0.58f, rad * 1.45f, rad * 0.58f), ring); canvas.restore()
+        canvas.drawCircle(cx, cy, rad, cyan)
+        canvas.drawCircle(cx - rad * 0.32f, cy - rad * 0.36f, rad * 0.34f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(220, 245, 255) })
+        canvas.drawCircle(cx, cy + rad * 0.34f, rad * 0.30f, gold)
+        val sx = cx + rad * 0.55f; val sy = cy - rad * 1.28f
+        val star = Path().apply {
+            moveTo(sx, sy - rad * 0.42f); lineTo(sx + rad * 0.13f, sy - rad * 0.13f); lineTo(sx + rad * 0.42f, sy)
+            lineTo(sx + rad * 0.13f, sy + rad * 0.13f); lineTo(sx, sy + rad * 0.42f); lineTo(sx - rad * 0.13f, sy + rad * 0.13f)
+            lineTo(sx - rad * 0.42f, sy); lineTo(sx - rad * 0.13f, sy - rad * 0.13f); close()
+        }
+        canvas.drawPath(star, gold)
+        val sleeping = anim.name == "sleeping"; val blink = i % 8 == 7
+        for (s in listOf(-1f, 1f)) {
+            val ex = cx + s * rad * 0.36f; val ey = cy - rad * 0.12f
+            if (sleeping || blink) canvas.drawLine(ex - rad * 0.14f, ey, ex + rad * 0.14f, ey, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(10, 18, 38); strokeWidth = rad * 0.09f })
+            else { canvas.drawCircle(ex, ey, rad * 0.15f, dark); canvas.drawCircle(ex + rad * 0.05f, ey - rad * 0.05f, rad * 0.05f, white) }
+        }
+        if (!sleeping && anim.name != "error") {
+            canvas.drawArc(RectF(cx - rad * 0.28f, cy - rad * 0.12f, cx + rad * 0.28f, cy + rad * 0.32f), 15f, 150f, false,
+                Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(10, 18, 38); style = Paint.Style.STROKE; strokeWidth = rad * 0.08f; strokeCap = Paint.Cap.ROUND })
+        }
+    }
+    return out
 }

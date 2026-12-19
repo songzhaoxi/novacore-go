@@ -64,7 +64,7 @@ class CompanionHiveTools {
 
   static final _look = _tool(
     'hive_look',
-    '看电脑和手机上的 Agent（Claude、Codex、DSH 等）在哪、在忙什么，他们一起做事的群进展如何。对方问「他们做到哪了」时先用它。给 room 就细看那一个群。',
+    '看电脑和手机上的 Agent（Claude、Codex、星核 等）在哪、在忙什么，他们一起做事的群进展如何。对方问「他们做到哪了」时先用它。给 room 就细看那一个群。',
     {
       'room': _room,
       'watch': {'type': 'boolean', 'description': '和 room 一起用。true：对方要你盯着这个群，有事你会知道；false：不用再盯'},
