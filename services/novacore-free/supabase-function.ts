@@ -3,7 +3,7 @@
 // =============================================================================
 // 用途：创始人不用再填密钥。全部密钥只放 Supabase Secret，本函数只读
 // Deno.env：AIHUBMIX_API_KEY / ZHIPU_API_KEY（智谱）/ GEMINI_API_KEY /
-// GROQ_API_KEY / SILICONFLOW_API_KEY（硅基流动）。
+// GROQ_API_KEY / SILICONFLOW_API_KEY（硅基流动）/ NVIDIA_API_KEY（英伟达）。
 // 未配置的渠道自动跳过，绝不硬编码、绝不显示密钥。
 // 接口：OpenAI 兼容
 // GET /functions/v1/novacore-free/v1/models
@@ -11,7 +11,7 @@
 // 渠道：novacore-free / muse-free / hermes-free / openclaw-free /
 // chief-free（星核总管真实分派四渠道再汇总）/ chief-queued（原版排队）
 // 规则：只调免费白名单模型（AIHubMix -free/:free + 智谱/Gemini/Groq/
-// 硅基流动免费型白名单），限流自动切换，付费模型一律拒绝，永不转付费。
+// 硅基流动/NVIDIA 免费型白名单），限流自动切换，付费模型一律拒绝，永不转付费。
 // Gemini 免费层内容可能被用于改进产品，勿发敏感内容；其项目结算须保持
 // 免费层（不绑卡/不开通结算），Groq 须保持 Free plan 不升级。
 // 部署：Supabase Dashboard → Edge Functions → 新建 novacore-free 粘贴本文件
@@ -78,7 +78,7 @@ headers: {
 "access-control-allow-origin": "*",
 "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
 "access-control-allow-methods": "GET,POST,OPTIONS",
-"x-novacore-free-build": "2026-12-20.2",
+"x-novacore-free-build": "2026-12-20.3",
 },
 });
 }
@@ -109,7 +109,7 @@ headers: {
 "content-type": "text/event-stream; charset=utf-8",
 "cache-control": "no-cache",
 connection: "keep-alive",
-"x-novacore-free-build": "2026-12-20.2",
+"x-novacore-free-build": "2026-12-20.3",
 "access-control-allow-origin": "*",
 "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
 "access-control-allow-methods": "GET,POST,OPTIONS",
@@ -217,8 +217,13 @@ clearTimeout(timer);
 // Groq 的 Llama 系列已转企业版已排除，Gemini 只用 Flash/Flash-Lite 免费层。
 // 硅基流动只用国内站标免费（价格 0）的对话模型，Pro/ 前缀付费版已排除；
 // 名单 2026-12-20 核对官方价格页免费示例与价格 0 记录，价格变化时须复核。
+// NVIDIA NIM 只用 build.nvidia.com 标 Free Endpoint 的免费原型模型
+// （官方：全部模型免费原型、约 40 次/分钟限流、无按 token 计费；
+// 名单 2026-12-20 核对官方 Free Endpoint 目录与各模型页 API 示例，
+// 旧 meta/llama-3.3-70b-instruct、qwen/qwen3-next-80b-a3b-instruct 已下线不用；
+// 模型有下线日期，下线后须复核更换，名单外一律不调、永不付费）。
 // 顺序：智谱+Groq 先行轮换（Chief 并行分派时分散到不同渠道防限流），
-// 硅基流动随后、匿名兜底之前；Gemini 每日额度低，放在 AIHubMix 之后兜底。
+// NVIDIA+硅基流动随后轮换、匿名兜底之前；Gemini 每日额度低，放在 AIHubMix 之后兜底。
 // 失败冷却 10 分钟自动切换。
 const KEY_PROVIDERS = [
 { name: "zhipu", env: "ZHIPU_API_KEY",
@@ -233,6 +238,11 @@ url: "https://api.siliconflow.cn/v1/chat/completions",
 models: ["Qwen/Qwen2.5-7B-Instruct", "THUDM/GLM-4-9B-0414",
 "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B", "THUDM/GLM-Z1-9B-0414",
 "tencent/Hunyuan-MT-7B"] },
+{ name: "nvidia", env: "NVIDIA_API_KEY",
+url: "https://integrate.api.nvidia.com/v1/chat/completions",
+models: ["z-ai/glm-5.3-flash", "nvidia/nemotron-3.5-lightning-30b-a3b",
+"minimaxai/minimax-m3.1-flash", "stepfun-ai/step-5-preview",
+"nvidia/nemotron-3-ultra-550b-a55b"] },
 { name: "gemini", env: "GEMINI_API_KEY",
 url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
 models: ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite"] },
@@ -299,7 +309,7 @@ return null;
 const keyProviderOf = (wanted: string) =>
 KEY_PROVIDERS.find((p) => wanted.startsWith(p.name + "/"));
 
-// 免费池调用：智谱/Groq 官方免费先行，硅基流动免费随后，再匿名真免费，
+// 免费池调用：智谱/Groq 官方免费先行，NVIDIA/硅基流动免费随后轮换，再匿名真免费，
 // 再试 AIHubMix 免费模型逐个切换（失败冷却 10 分钟），最后其余匿名兜底，永不付费。
 async function callFree(
 apiKey: string,
@@ -314,7 +324,7 @@ return await callKeyProviders(messages, body, attempts, undefined, onlyModel);
 if (!onlyModel) {
 const keyed = await callKeyProviders(messages, body, attempts, ["zhipu", "groq"]);
 if (keyed) return keyed;
-const silicon = await callKeyProviders(messages, body, attempts, ["siliconflow"]);
+const silicon = await callKeyProviders(messages, body, attempts, ["nvidia", "siliconflow"]);
 if (silicon) return silicon;
 const primary = await callAnonFree(messages, attempts, 0, 4);
 if (primary) return primary;
