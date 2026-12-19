@@ -1,4 +1,4 @@
-// 星核免费模型代理（NovaCore Free） NOVACORE_FREE_FULL_2026_12_20_8
+// 星核免费模型代理（NovaCore Free） NOVACORE_FREE_FULL_2026_12_20_9
 // 路由：szxfuyin.com/novacore-free/*  → 本 Worker（或并入 xinyang-browser Worker）
 // OpenAI 兼容：GET /novacore-free/v1/models，POST /novacore-free/v1/chat/completions
 // 全部密钥只放 Supabase Secret（AIHUBMIX/ZHIPU/GEMINI/GROQ_API_KEY），
@@ -28,13 +28,15 @@ async function forwardSupabase(request, path, presetBody) {
   if (request.method === "POST") init.body = presetBody ?? await request.text();
   const r = await fetch(SUPABASE_FN + path, init);
   // 透传上游 body 与 content-type：stream:true 时是 SSE(text/event-stream)，不能改成 JSON
-  return new Response(r.body, { status: r.status, headers: { "content-type": r.headers.get("content-type") || "application/json; charset=utf-8", "cache-control": "no-cache", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.8" } });
+  const fh = { "content-type": r.headers.get("content-type") || "application/json; charset=utf-8", "cache-control": "no-cache", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.9" };
+  for (const h of ["x-novacore-free-modelscope", "x-novacore-free-upstream"]) { const v = r.headers.get(h); if (v) fh[h] = v; }
+  return new Response(r.body, { status: r.status, headers: fh });
 }
 
 function json(obj, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(obj), {
     status,
-    headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.8", ...extraHeaders },
+    headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.9", ...extraHeaders },
   });
 }
 
@@ -53,7 +55,7 @@ function sse(content, model, id = "chatcmpl-novacore") {
       controller.close();
     },
   });
-  return new Response(stream, { headers: { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-cache", connection: "keep-alive", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.8" } });
+  return new Response(stream, { headers: { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-cache", connection: "keep-alive", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.9" } });
 }
 // 按请求 stream 标志选输出格式
 function reply(body, content, model, extra = {}) {

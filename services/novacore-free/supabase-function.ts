@@ -1,5 +1,5 @@
 // =============================================================================
-// novacore-free — Supabase Edge Function（星核免费模型代理，免填密钥版） NOVACORE_FREE_FULL_2026_12_20_8
+// novacore-free — Supabase Edge Function（星核免费模型代理，免填密钥版） NOVACORE_FREE_FULL_2026_12_20_9
 // =============================================================================
 // 用途：创始人不用再填密钥。全部密钥只放 Supabase Secret，本函数只读
 // Deno.env：AIHUBMIX_API_KEY / ZHIPU_API_KEY（智谱）/ GEMINI_API_KEY /
@@ -79,7 +79,8 @@ headers: {
 "access-control-allow-origin": "*",
 "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
 "access-control-allow-methods": "GET,POST,OPTIONS",
-"x-novacore-free-build": "2026-12-20.8",
+"x-novacore-free-build": "2026-12-20.9",
+"x-novacore-free-modelscope": "MiniMax-M1-80k,Kimi-K3.1-Pro,DeepSeek-V4.1-Flash-1017,Qwen3.8-27B,DeepSeek-V4.1-Flash-1214",
 },
 });
 }
@@ -110,7 +111,8 @@ headers: {
 "content-type": "text/event-stream; charset=utf-8",
 "cache-control": "no-cache",
 connection: "keep-alive",
-"x-novacore-free-build": "2026-12-20.8",
+"x-novacore-free-build": "2026-12-20.9",
+"x-novacore-free-modelscope": "MiniMax-M1-80k,Kimi-K3.1-Pro,DeepSeek-V4.1-Flash-1017,Qwen3.8-27B,DeepSeek-V4.1-Flash-1214",
 "access-control-allow-origin": "*",
 "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
 "access-control-allow-methods": "GET,POST,OPTIONS",
@@ -230,7 +232,9 @@ clearTimeout(timer);
 // supported"，GLM-4.7-Flash 空正文，均已剔除；MiniMax-M1-80k 后端真实
 // 回复成功保留首位，其余换 2026-12-19 公开可用名单的 Kimi-K3.1-Pro、
 // DeepSeek-V4.1-Flash-1017、Qwen3.8-27B 与最新日期版 DeepSeek-V4.1-
-// Flash-1214，部署后逐个实测、无 provider 再剔除；名单外一律不调、
+// Flash-1214，部署后逐个实测、无 provider 再剔除；2026-12-20 线上曾出现另一份
+// 代码（models 89、魔搭为 Qwen3-32B 等旧名单 upstream_error、MiniMax 被拒），
+// 与本地不一致，以本文件白名单为准，响应头 x-novacore-free-modelscope 为指纹验真；名单外一律不调、
 // 额度耗尽如实失败自动切换，永不付费）。
 // 顺序：智谱+Groq 先行轮换（Chief 并行分派时分散到不同渠道防限流），
 // 魔搭+NVIDIA+硅基流动随后轮换、匿名兜底之前；Gemini 每日额度低，放在 AIHubMix 之后兜底。
