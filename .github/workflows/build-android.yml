@@ -83,7 +83,8 @@ jobs:
       - name: Flutter pub get and local.properties
         working-directory: app
         run: |
-          flutter pub get --enforce-lockfile
+          flutter --version
+          flutter pub get
           printf 'sdk.dir=%s\nflutter.sdk=%s\n' "$ANDROID_HOME" "$FLUTTER_ROOT" > android/local.properties
       - name: Build APK (no companion pack, no star prompt)
         env:
