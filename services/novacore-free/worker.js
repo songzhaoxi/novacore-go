@@ -81,17 +81,36 @@ async function callUpstream(env, cand, messages, body) {
 }
 
 async function callPollinations(messages) {
-  const r = await fetch("https://text.pollinations.ai/openai", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ model: "openai-fast", messages }),
-  });
+  // GET 文本接口（POST /openai 已 402/503；GET hello 实测可回复，上游别名故障时如实报错）
+  const sys = messages.find((m) => m.role === "system")?.content || "";
+  const hist = messages.filter((m) => m.role !== "system").slice(-6)
+    .map((m) => (m.role === "assistant" ? "助手：" : "用户：") + String(m.content)).join("\n");
+  const prompt = (sys ? sys + "\n" : "") + hist + "\n助手：";
+  const r = await fetch("https://text.pollinations.ai/" + encodeURIComponent(prompt.slice(0, 3000)) + "?model=openai-fast");
   const text = await r.text();
-  if (!r.ok) throw new Error("pollinations " + r.status);
-  const d = JSON.parse(text);
-  const content = d.choices?.[0]?.message?.content;
-  if (!content) throw new Error("pollinations empty");
-  return { content, model: "pollinations/openai-fast", usage: d.usage || null };
+  if (!r.ok) throw new Error("pollinations-get " + r.status);
+  const content = text.trim();
+  if (!content || content.startsWith("{")) throw new Error("pollinations-get empty");
+  return { content, model: "pollinations/openai-fast", usage: null };
+}
+
+async function callAnonFree(messages, attempts) {
+  // 匿名免费兜底链：Pollinations GET → OVHcloud 匿名 → LLM7 匿名，限流自动切换，永不付费
+  try { return await callPollinations(messages); } catch (e) { attempts.push(String(e.message || e)); }
+  for (const [name, url, model] of [
+    ["ovh", "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", "gpt-oss-20b"],
+    ["llm7", "https://api.llm7.io/v1/chat/completions", "default"],
+  ]) {
+    try {
+      const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ model, messages, max_tokens: 1024 }) });
+      const d = await r.json().catch(() => ({}));
+      const content = d.choices?.[0]?.message?.content;
+      if (!r.ok || !content) throw new Error(name + " " + r.status);
+      return { content, model: name + "/" + model, usage: d.usage || null };
+    } catch (e) { attempts.push(String(e.message || e)); }
+  }
+  return null;
 }
 
 
@@ -104,8 +123,7 @@ async function callFree(env, messages, body, attempts) {
       if (got) return got;
     } catch (e) { attempts.push(String(e.message || e)); }
   }
-  try { return await callPollinations(messages); }
-  catch (e) { attempts.push(String(e.message || e)); return null; }
+  return await callAnonFree(messages, attempts);
 }
 
 // NovaCore Chief 星核总管：真实分派四个渠道（同一免费池不同角色），再汇总
@@ -174,7 +192,8 @@ export default {
         } catch (e) { attempts.push(String(e.message || e)); }
       }
       try {
-        const got = await callPollinations(messages);
+        const got = await callAnonFree(messages, attempts);
+        if (!got) throw new Error("anon-free all limited");
         return json({ id: "chatcmpl-novacore", object: "chat.completion", model: got.model, choices: [{ index: 0, message: { role: "assistant", content: got.content }, finish_reason: "stop" }], usage: got.usage, novacore: { agent: wanted, attempts } });
       } catch (e) { attempts.push(String(e.message || e)); }
       return json({ error: { message: "免费模型暂时全部限流或未配置后端密钥，请稍后重试；永不自动转付费。", attempts } }, 429);

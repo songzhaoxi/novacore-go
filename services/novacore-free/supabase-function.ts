@@ -175,6 +175,39 @@ failedAt.set(model, Date.now());
 attempts.push(String((e as Error).message?? e));
 }
 }
+if (!onlyModel) return await callAnonFree(messages, attempts);
+return null;
+}
+
+// 匿名免费兜底链：Pollinations GET → OVHcloud 匿名 → LLM7 匿名，限流自动切换，永不付费。
+// 实测 2026-12-19：Pollinations POST /openai 402/503，GET hello 曾正常回复；上游别名故障时如实报错。
+async function callAnonFree(messages: Msg[], attempts: string[]) {
+try {
+const sys = messages.find((m) => m.role === "system")?.content?? "";
+const hist = messages.filter((m) => m.role !== "system").slice(-6)
+.map((m) => (m.role === "assistant" ? "助手：" : "用户：") + String(m.content)).join("\n");
+const prompt = (sys ? sys + "\n" : "") + hist + "\n助手：";
+const r = await fetch("https://text.pollinations.ai/" +
+encodeURIComponent(prompt.slice(0, 3000)) + "?model=openai-fast");
+const text = await r.text();
+if (!r.ok) throw new Error("pollinations-get " + r.status);
+const content = text.trim();
+if (!content || content.startsWith("{")) throw new Error("pollinations-get empty");
+return { content, model: "pollinations/openai-fast", usage: null };
+} catch (e) { attempts.push(String((e as Error).message?? e)); }
+for (const [name, url, model] of [
+["ovh", "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", "gpt-oss-20b"],
+["llm7", "https://api.llm7.io/v1/chat/completions", "default"],
+] as const) {
+try {
+const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" },
+body: JSON.stringify({ model, messages, max_tokens: 1024 }) });
+const d = await r.json().catch(() => ({}));
+const content = d?.choices?.[0]?.message?.content;
+if (!r.ok || !content) throw new Error(name + " " + r.status);
+return { content, model: name + "/" + model, usage: d.usage?? null };
+} catch (e) { attempts.push(String((e as Error).message?? e)); }
+}
 return null;
 }
 
