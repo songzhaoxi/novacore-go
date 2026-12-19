@@ -4,7 +4,8 @@
 // 密钥只放 Cloudflare Worker Secret，绝不进 APK/公开仓库：
 //   AIHUBMIX_API_KEY（免费 -free 路由）、OPENROUTER_API_KEY（零价 :free，key 限额 USD 0）
 //   可选 NOVACORE_FREE_TOKEN：设置后请求须带 Authorization: Bearer <token>
-// 无密钥时走 Pollinations 匿名免费通道（限流严，作兜底）。
+// 无 Cloudflare Secret 时自动转发 Supabase Edge Function novacore-free
+// （密钥之前已填在 Supabase Secret，创始人不用再填）；anon key 是公开的。
 // 模型列表实时拉取（缓存1小时）= 每日自动更新最新免费模型；免费优先、限流自动切换、永不付费：
 // 只调用 -free / :free / 零价模型，付费模型一律拒绝。
 
@@ -16,6 +17,18 @@ const AGENTS = {
   "chief-free": { name: "NovaCore Chief 星核总管（免费池）", sys: "你是 NovaCore Chief 星核总管，是星核自己的总管智能体，不是原版 DSH Chief。你负责把任务分派给 Muse、星核 NovaCore、Hermes 爱马仕、OpenClaw 小龙虾四个渠道，汇总各渠道结果后用中文给出清晰结论、完成情况和下一步。不要冒充任何原版软件或真人。" },
   "chief-queued": { name: "原版 DSH Chief（未配对）", sys: null },
 };
+
+// Supabase 免填密钥转发：项目 URL + 公开 anon key（已公开在粉丝站页面）
+const SUPABASE_FN = "https://ayriahgjhqxtmberyxxu.supabase.co/functions/v1/novacore-free";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF5cmlhaGdqaHF4dG1iZXJ5eHh1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjEyMDIsImV4cCI6MjExMjE5NzIwMn0.eK-zRn4_LndG-IGlEpgmdwr8gGat-G71CSDypifTa5w";
+
+async function forwardSupabase(request, path) {
+  const init = { method: request.method, headers: { "content-type": "application/json", apikey: SUPABASE_ANON_KEY, authorization: "Bearer " + SUPABASE_ANON_KEY } };
+  if (request.method === "POST") init.body = await request.text();
+  const r = await fetch(SUPABASE_FN + path, init);
+  const text = await r.text();
+  return new Response(text, { status: r.status, headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS" } });
+}
 
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), {
@@ -117,6 +130,10 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname.replace(/^\/novacore-free(\/chief)?/, "");
     if (request.method === "OPTIONS") return json({});
+    // 无 Cloudflare Secret：转发 Supabase（密钥已在 Supabase，免填）
+    if (!env.AIHUBMIX_API_KEY && !env.OPENROUTER_API_KEY && path.startsWith("/v1/")) {
+      try { return await forwardSupabase(request, path); } catch (e) { /* 转发失败再走本地兜底 */ }
+    }
     if (env.NOVACORE_FREE_TOKEN) {
       const auth = request.headers.get("authorization") || "";
       if (auth !== "Bearer " + env.NOVACORE_FREE_TOKEN) return json({ error: { message: "unauthorized" } }, 401);
