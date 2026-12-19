@@ -1,15 +1,15 @@
 {
-  "localEnvChooseTitle": "¿Dónde debe ejecutarse DSH?",
+  "localEnvChooseTitle": "¿Dónde debe ejecutarse NovaCore?",
   "localEnvChooseMessage": "Puedes cambiarlo más tarde en Ajustes",
   "localEnvThisPhoneDetail": "{storage} MB de almacenamiento · {memory} MB de memoria",
   "localEnvThisPhoneDetailShort": "{memory} MB de memoria en uso",
   "localEnvLowStorage": "Espacio insuficiente; se necesitan unos {needed} MB",
-  "localEnvRemoteDetail": "Conecta con DSH en tu equipo o servidor",
-  "localEnvUnavailable": "DSH aún no puede ejecutarse en este dispositivo",
+  "localEnvRemoteDetail": "Conecta con NovaCore en tu equipo o servidor",
+  "localEnvUnavailable": "NovaCore aún no puede ejecutarse en este dispositivo",
   "localEnvUnsupported": "No compatible",
   "localEnvRecommended": "Recomendado",
   "localEnvInstallTitle": "Instalar entorno local",
-  "localEnvInstallMessage": "Ejecuta DSH directamente en este teléfono",
+  "localEnvInstallMessage": "Ejecuta NovaCore directamente en este teléfono",
   "localEnvFactStorage": "Unos {storage} MB de almacenamiento",
   "localEnvFactMemory": "Unos {memory} MB de memoria en ejecución",
   "localEnvUseRemote": "Usar un host remoto",
@@ -36,7 +36,7 @@
   "engineCapYes": "Disponible",
   "engineCapNone": "No disponible",
   "marketInstallRefused": "Este motor no puede instalar plugins del mercado",
-  "localEnvChooseUseTitle": "¿Cómo quieres usar dsh-Go?",
+  "localEnvChooseUseTitle": "¿Cómo quieres usar NovaCore Go?",
   "localEnvTavernTitle": "Chatear con personajes",
   "localEnvTavernDetail": "Trae aquí tus chats de DeepSeek · sin instalar nada"
 }

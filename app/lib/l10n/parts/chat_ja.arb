@@ -170,7 +170,7 @@
   "chatSaveToDownloads": "「ダウンロード」に保存",
   "chatCopyPath": "パスをコピー",
   "chatOpenInDefaultApp": "既定のアプリで開く",
-  "chatDownloadsFolderHint": "ダウンロード/DSH-Go フォルダ",
+  "chatDownloadsFolderHint": "ダウンロード/NovaCore Go フォルダ",
   "chatSavedToDownloadsPath": "ダウンロード/{path} に保存しました",
   "chatSavedToPath": "{path} に保存しました",
   "chatDeliveredFiles": "{count}件のファイルを受け渡しました",

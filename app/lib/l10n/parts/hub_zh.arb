@@ -41,7 +41,7 @@
   "hubSettingsFullAccessBody": "AI 执行命令、改动文件前不再问你。",
   "hubSettingsStorageTitle": "让 AI 访问手机文件？",
   "hubSettingsStorageAllow": "允许读写",
-  "hubSettingsStorageDenied": "没有拿到存储权限。到系统设置里给 DSH Go 开启「所有文件访问」后再试",
+  "hubSettingsStorageDenied": "没有拿到存储权限。到系统设置里给 NovaCore Go 开启「所有文件访问」后再试",
   "hubSettingsRestartRequired": "重启引擎后生效",
   "hubSettingsRestartNow": "立即重启",
   "hubSettingsInterface": "界面",
@@ -83,7 +83,7 @@
   "hubPluginStars": "星标",
   "hubPluginSource": "来源",
   "hubPluginInstalledVersion": "已装版本",
-  "hubPluginRequiresDsh": "需要 DSH",
+  "hubPluginRequiresDsh": "需要 星核",
   "hubPluginPackageName": "包名",
   "hubPluginHomepage": "主页",
   "hubPluginRepository": "代码仓库",
@@ -95,7 +95,7 @@
   "hubPluginInstalling": "安装中…",
   "hubPluginAllowBuilds": "允许构建脚本并重试",
   "hubPluginRetryInstall": "重试安装",
-  "hubPluginOfficial": "DSH 官方",
+  "hubPluginOfficial": "星核 官方",
   "hubPluginNotLoaded": "没有正常加载",
   "hubPluginComponents": "组件",
   "hubPluginSafeModeRemove": "安全模式下不能卸载",
@@ -293,7 +293,7 @@
   "hubPrivacy": "隐私与分享",
   "hubPrivacySharing": "分享",
   "hubInterfaceHome": "首页",
-  "hubInterfaceWebHint": "DSH 官方网页版",
+  "hubInterfaceWebHint": "星核 官方网页版",
   "hubInterfaceOpenWeb": "打开网页版",
   "hubInterfacePhoneLayout": "手机布局",
   "hubTableTint": "表格底色",
@@ -303,8 +303,8 @@
   "hubTableTintFillHint": "隔行淡一档，长表格更好扫读",
   "hubTableTintFollowHint": "表头浅底，表身跟随正文",
   "hubTableTintNoneHint": "只剩网格线，最轻",
-  "hubAbout": "关于 DSH Go",
-  "hubAboutAuthor": "DSH Go 原作者",
+  "hubAbout": "关于 NovaCore Go",
+  "hubAboutAuthor": "NovaCore Go 原作者",
   "hubAboutWebsite": "个人网站",
   "hubAboutBilibili": "B站主页",
   "hubAboutX": "X 主页",
@@ -364,7 +364,7 @@
   },
   "easterEggTicketEyebrow": "DEEP-SEA SONAR · 秘密频道",
   "easterEggTicketTitle": "你敲开了烟囱底下的暗门",
-  "easterEggTicketBody": "谢谢你一路点到这里。DSH Go 是一条在手机里自己游起来的小飞鱼，愿它陪你把奇思妙想都变成现实。",
+  "easterEggTicketBody": "谢谢你一路点到这里。NovaCore Go 是一条在手机里自己游起来的小飞鱼，愿它陪你把奇思妙想都变成现实。",
   "easterEggTicketFirstEcho": "相逢日",
   "easterEggTicketHull": "航行版本",
   "easterEggTicketBadges": "点亮藏品",
@@ -389,7 +389,7 @@
   "easterEggBadgeWorkshopDesc": "你的创意工坊作品已上架，分享给更多船长了",
   "easterEggBadgeWorkshopHint": "线索：在「创意工坊」投稿并通过审核，点亮创作者印记",
   "stargazerBadgeTitle": "星海同行者",
-  "stargazerBadgeDesc": "在 GitHub 为 DSH Go 点亮星光 · 已镌刻 @{login}",
+  "stargazerBadgeDesc": "在 GitHub 为 NovaCore Go 点亮星光 · 已镌刻 @{login}",
   "@stargazerBadgeDesc": {
     "placeholders": {
       "login": {
@@ -446,8 +446,8 @@
   "stargazerEngravedAccount": "镌刻署名",
   "stargazerEngravedDate": "点星纪年",
   "stargazerSwitchAccount": "切换 GitHub 账号",
-  "whaleIslandTitle": "鲸屿 · 3D 盒庭",
-  "whaleIslandNumberedTitle": "第 {serialNo} 号鲸屿",
+  "whaleIslandTitle": "星屿 · 3D 盒庭",
+  "whaleIslandNumberedTitle": "第 {serialNo} 号星屿",
   "@whaleIslandNumberedTitle": {
     "placeholders": {
       "serialNo": {
@@ -455,8 +455,8 @@
       }
     }
   },
-  "whaleIslandCardLitPendingSubtitle": "暖灯已亮 · 同步领取你的全球鲸屿编号",
-  "whaleIslandOneTapStarCta": "一键前往点 Star，领取我的专属鲸屿",
+  "whaleIslandCardLitPendingSubtitle": "暖灯已亮 · 同步领取你的全球星屿编号",
+  "whaleIslandOneTapStarCta": "一键前往点 Star，领取我的专属星屿",
   "whaleIslandVerifyNowSignedIn": "已点过 Star？立即核验 @{login}",
   "@whaleIslandVerifyNowSignedIn": {
     "placeholders": {
@@ -480,16 +480,16 @@
   "whaleIslandMoodSunset": "落日",
   "whaleIslandMoodMorning": "清晨",
   "whaleIslandCamOverview": "全览",
-  "whaleIslandCamWhale": "小鲸鱼",
+  "whaleIslandCamWhale": "星核小星",
   "whaleIslandCamPlaque": "铭牌",
-  "whaleIslandSyncNumber": "同步鲸屿编号",
-  "whaleIslandSyncingNumber": "正在领取全球鲸屿编号…",
-  "whaleIslandClaimSyncError": "Star 已核验成功！鲸屿发号服务暂时未连上，可随时轻点「同步鲸屿编号」补领全球顺号。",
-  "whaleIslandClaimUnauthorized": "GitHub 登录态已失效，请重新连接后同步鲸屿编号。",
-  "whaleIslandStageLoading": "正在点亮 3D 鲸屿暖灯…",
-  "whaleIslandStageUnavailable": "3D 鲸屿引擎暂时无法加载，可稍后重试。",
+  "whaleIslandSyncNumber": "同步星屿编号",
+  "whaleIslandSyncingNumber": "正在领取全球星屿编号…",
+  "whaleIslandClaimSyncError": "Star 已核验成功！星屿发号服务暂时未连上，可随时轻点「同步星屿编号」补领全球顺号。",
+  "whaleIslandClaimUnauthorized": "GitHub 登录态已失效，请重新连接后同步星屿编号。",
+  "whaleIslandStageLoading": "正在点亮 3D 星屿暖灯…",
+  "whaleIslandStageUnavailable": "3D 星屿引擎暂时无法加载，可稍后重试。",
   "whaleIslandZeroScopeNote": "零仓库写权限 · 仅核验公开点星状态",
-  "whaleIslandUnlockCelebration": "欢迎回家，第 {serialNo} 号鲸屿的主人",
+  "whaleIslandUnlockCelebration": "欢迎回家，第 {serialNo} 号星屿的主人",
   "@whaleIslandUnlockCelebration": {
     "placeholders": {
       "serialNo": {
@@ -508,10 +508,10 @@
       }
     }
   },
-  "whaleIslandSettingsEntryTitle": "鲸屿 · 专属 3D 小屋",
+  "whaleIslandSettingsEntryTitle": "星屿 · 专属 3D 小屋",
   "whaleIslandSettingsEntryUnlit": "点 Star 领取专属编号",
   "whaleIslandEntryValueUnlit": "点 Star 领取",
-  "whaleIslandSettingsEntryLit": "第 {serial} 号鲸屿 · 进入 360° 盒庭",
+  "whaleIslandSettingsEntryLit": "第 {serial} 号星屿 · 进入 360° 盒庭",
   "@whaleIslandSettingsEntryLit": {
     "placeholders": {
       "serial": {
@@ -523,13 +523,13 @@
   "whaleIslandStarPromptCardSub": "829,440 种绝版组合 · 专属金属浮雕编号铭牌",
   "whaleIslandStarPromptPreviewBtn": "先逛 3D 小屋",
   "whaleIslandPosterBtn": "卡片",
-  "whaleIslandPosterTitle": "鲸屿卡片",
+  "whaleIslandPosterTitle": "星屿卡片",
   "whaleIslandPosterSave": "保存到相册",
   "whaleIslandPosterShare": "分享卡片",
   "whaleIslandPosterSaved": "已保存到相册",
   "whaleIslandPosterSaveFailed": "保存失败，可改用系统分享",
   "whaleIslandPosterUnlitHint": "点亮 Star，领取你的编号",
-  "whaleIslandCardUnnumbered": "鲸屿 · 待编号",
+  "whaleIslandCardUnnumbered": "星屿 · 待编号",
   "whaleIslandCardPalette": "卡片配色",
   "whaleIslandCardVerseCreamStudio": "午后的光落在画布上，\n什么都不急。",
   "whaleIslandCardVerseMidnightGalaxy": "夜很深的时候，\n星星和灯都还醒着。",
