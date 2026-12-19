@@ -18,27 +18,33 @@ const AIHUBMIX_BASE = "https://aihubmix.com/v1";
 const NON_CHAT = new Set(["dots-3-note-preview-free"]);
 
 // 已实测优先顺序（与 muse-chat 一致），新免费模型自动排在后面补充。
+// 优先顺序（2026-12-19 实测修复）：非 coding 普通免费模型在前（实测可用），
+// coding 系列实测全 429 限流，靠后兜底；新免费模型自动补充，coding 新模型也靠后。
 const FALLBACK_MODELS: string[] = [
-"coding-glm-5.4-free", "coding-glm-5.3-free", "glm-4.7-flash-free",
-"coding-glm-5.3-flash-free", "coding-glm-5.2-free", "coding-glm-5.1-free",
-"coding-glm-5-free", "coding-glm-5-turbo-free", "coding-glm-4.7-free",
-"coding-kimi-k3-free", "kimi-for-coding-free", "k2.6-code-preview-free",
-"coding-minimax-m3-free", "coding-minimax-m2.7-free", "coding-minimax-m2.5-free",
+"glm-4.7-flash-free", "gemma-4-31b-it-free", "gemma-4-26b-a4b-it-free",
 "xiaomi-mimo-v2.6-pro-free", "xiaomi-mimo-v2.6-flash-free", "mimo-v2-flash-free",
-"gemma-4-31b-it-free", "gemma-4-26b-a4b-it-free",
-"meta-llama/llama-3.1-405b-instruct:free", "meta-llama/llama-3.1-70b-instruct:free",
 "qwen3.6-plus-preview-free", "ernie-5.5-flash-preview-free",
-"nemotron-3-ultra-550b-a55b-free", "agents-a1-free", "coding-glm-4.6-free",
-"coding-minimax-m2-free", "coding-minimax-m2.1-free", "flint-latest-free",
-"flint-v1.0-free", "flint-v1.1-free", "intern-s2-free", "lfm-2.5-2.6b-free",
-"lfm-3-1.7b-free", "meta-llama/llama-3.1-8b-instruct:free",
+"nemotron-3-ultra-550b-a55b-free", "agents-a1-free",
+"meta-llama/llama-3.1-405b-instruct:free", "meta-llama/llama-3.1-70b-instruct:free",
+"flint-latest-free", "flint-v1.1-free", "flint-v1.0-free", "intern-s2-free",
+"lfm-2.5-2.6b-free", "lfm-3-1.7b-free",
+"meta-llama/llama-3.1-8b-instruct:free",
 "meta-llama/llama-3.2-11b-vision-instruct:free",
 "meta-llama/llama-3.2-3b-instruct:free", "mistralai/mistral-7b-instruct:free",
 "nemotron-3-nano-omni-30b-a3b-reasoning-free", "nemotron-3.5-lightning-free",
-"nemotron-3.5-super-vl-free", "north-mini-code-free", "particle-1-free",
-"tinsel-alpha-free",
+"nemotron-3.5-super-vl-free", "particle-1-free", "tinsel-alpha-free",
+// coding 系列靠后（实测限流，仅兜底）
+"coding-glm-5.4-free", "coding-glm-5.3-free", "coding-glm-5.3-flash-free",
+"coding-glm-5.2-free", "coding-glm-5.1-free", "coding-glm-5-free",
+"coding-glm-5-turbo-free", "coding-glm-4.7-free", "coding-kimi-k3-free",
+"kimi-for-coding-free", "k2.6-code-preview-free", "coding-minimax-m3-free",
+"coding-minimax-m2.7-free", "coding-minimax-m2.5-free", "coding-glm-4.6-free",
+"coding-minimax-m2-free", "coding-minimax-m2.1-free", "north-mini-code-free",
 ];
 const PRIORITY = new Map(FALLBACK_MODELS.map((m, i) => [m, i]));
+const isCoding = (id: string) => /coding|code-preview|north-mini-code/.test(id);
+const rankModel = (id: string) =>
+PRIORITY.get(id) ?? (isCoding(id) ? 9000 : 5000);
 
 const AGENTS: Record<string, { name: string; sys: string | null}> = {
 "novacore-free": { name: "星核 NovaCore 免费自动", sys: "你是星核 NovaCore 智能助手，用中文简洁准确回答。"},
@@ -49,8 +55,8 @@ const AGENTS: Record<string, { name: string; sys: string | null}> = {
 "chief-queued": { name: "原版 DSH Chief（未配对）", sys: null},
 };
 
-const MAX_ATTEMPTS = 8;
-const ATTEMPT_TIMEOUT_MS = 25_000;
+const MAX_ATTEMPTS = 24;
+const ATTEMPT_TIMEOUT_MS = 8_000;
 const RATE_LIMIT = 60;
 const RATE_WINDOW_MS = 5 * 60_000;
 let modelCache: { list: string[]; fetchedAt: number} | null = null;
@@ -99,7 +105,7 @@ const ids = (data?.data?? [])
 .filter((id: unknown): id is string => typeof id === "string")
 .filter(isFree)
 .sort((a: string, b: string) =>
-(PRIORITY.get(a)?? 9999) - (PRIORITY.get(b)?? 9999)
+rankModel(a) - rankModel(b)
 );
 if (!ids.length) throw new Error("empty");
 modelCache = { list: ids, fetchedAt: Date.now()};
@@ -159,7 +165,8 @@ let models = await getModels(apiKey);
 if (onlyModel) models = models.filter((m) => m === onlyModel);
 const now = Date.now();
 const fresh = models.filter((m) => now - (failedAt.get(m)?? 0) >= 600_000);
-const pool = (fresh.length? fresh: models).slice(0, MAX_ATTEMPTS);
+const cooled = models.filter((m) => now - (failedAt.get(m)?? 0) < 600_000);
+const pool = [...fresh, ...cooled].slice(0, onlyModel ? 1 : MAX_ATTEMPTS);
 for (const model of pool) {
 try {
 return await callOne(apiKey, model, messages, body);
