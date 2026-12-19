@@ -91,7 +91,7 @@ jobs:
           key: ${{ steps.runtime-cache.outputs.cache-primary-key }}
       - name: Flutter pub get and local.properties
         working-directory: app
-                run: |
+      run: |
           flutter pub get
           printf 'sdk.dir=%s\nflutter.sdk=%s\n' "$ANDROID_HOME" "$FLUTTER_ROOT" > android/local.properties
           cat android/local.properties
