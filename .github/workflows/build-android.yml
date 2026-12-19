@@ -91,31 +91,87 @@ jobs:
           key: ${{ steps.runtime-cache.outputs.cache-primary-key }}
       - name: Flutter pub get and local.properties
         working-directory: app
-        run: |
-          flutter --version
+                run: |
           flutter pub get
           printf 'sdk.dir=%s\nflutter.sdk=%s\n' "$ANDROID_HOME" "$FLUTTER_ROOT" > android/local.properties
+          cat android/local.properties
+
+      - name: Install the fixed signing key
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.android"
+          base64 -d > "$HOME/.android/debug.keystore" <<'EOF'
+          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
+          EOF
+          chmod 600 "$HOME/.android/debug.keystore"
+          keytool -list -keystore "$HOME/.android/debug.keystore" \
+            -alias androiddebugkey -storepass android | grep -i sha256 || true
+
       - name: Build APK (no companion pack, no star prompt)
         env:
           VERSION_NAME: ${{ inputs.version || '2.1.2-novacore.1' }}
         run: tooling/build-apk.sh --no-companion --no-star --build-name "$VERSION_NAME"
+
       - name: Rename and checksum
-        id: assets
-        env:
-          VERSION_NAME: ${{ inputs.version || '2.1.2-novacore.1' }}
         run: |
           set -euo pipefail
-          out=app/build/app/outputs/flutter-apk
-          ls -lh "$out"
-          apk="novacore-go-$VERSION_NAME-arm64.apk"
-          mv "$out/app-arm64-release.apk" "$out/$apk"
-          (cd "$out" && sha256sum "$apk" > SHA256SUMS && cat SHA256SUMS)
-          echo "out=$out" >> "$GITHUB_OUTPUT"
+          apk=$(find app/build/app/outputs/flutter-apk -name '*.apk' | head -1)
+          echo "built: $apk"
+          cp "$apk" "novacore-go-${{ inputs.version || '2.1.2-novacore.1' }}-arm64.apk"
+          sha256sum novacore-go-*.apk | tee novacore-go-*.apk.sha256
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: novacore-go-apk
           path: |
-            ${{ steps.assets.outputs.out }}/novacore-go-*.apk
-            ${{ steps.assets.outputs.out }}/SHA256SUMS
+            novacore-go-*.apk
+            novacore-go-*.apk.sha256
           retention-days: 30
+          if-no-files-found: error
