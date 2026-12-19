@@ -5872,7 +5872,7 @@ class L10nRu extends L10n {
   String get botsPetSettings => 'Настройки питомца';
 
   @override
-  String get botsPetNovaCore Star => 'Китёнок NovaCore Star';
+  String get botsPetNovacoreStar => 'Китёнок NovaCore Star';
 
   @override
   String get botsPetWhaleGirl => 'Девушка-кит';
