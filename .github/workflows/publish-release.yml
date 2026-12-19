@@ -2,6 +2,21 @@ name: Publish NovaCore Go Release
 
 on:
   workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful Build NovaCore Go APK run id
+        required: true
+        type: string
+      tag:
+        description: Release tag
+        required: true
+        default: v2.1.2-novacore.3
+        type: string
+      version:
+        description: Version name
+        required: true
+        default: 2.1.2-novacore.3
+        type: string
 
 permissions:
   contents: write
@@ -15,20 +30,22 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: novacore-go-apk
-          run-id: 50451796516
+          run-id: ${{ inputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: dist
 
       - name: Publish Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+          VERSION: ${{ inputs.version }}
         run: |
           set -euo pipefail
           ls -lh dist
-          notes="NovaCore Go 星核安装包，真机验收尚未完成。桌宠等未授权素材公开发布前还要换星核原创。首次打开要展开约900MB运行文件，请保持屏幕亮着、不要划掉软件，耐心等百分比到100%。"
-          if gh release view novacore.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload novacore.1 dist/*.apk dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --clobber
+          notes="NovaCore Go 星核安装包，独立包名 com.songfuyin.novacorego，可与原版 DSH Go 共存、数据独立，不要卸载原版。含 NovaCore Chief 星核总管；星核免费模型中心已直接接入后端。首次打开要展开约900MB运行文件，请保持屏幕亮着、不要划掉软件，耐心等百分比到100%。"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.apk dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create novacore.1 dist/*.apk dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --title "NovaCore Go 星核 2.1.2-novacore.1" --notes "$notes"
+            gh release create "$TAG" dist/*.apk dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --title "NovaCore Go 星核 $VERSION" --notes "$notes"
           fi
-          gh release view novacore.1 --repo "$GITHUB_REPOSITORY" --json url,assets
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,assets
