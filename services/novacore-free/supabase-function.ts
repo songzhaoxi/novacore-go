@@ -3,14 +3,15 @@
 // =============================================================================
 // 用途：创始人不用再填密钥。全部密钥只放 Supabase Secret，本函数只读
 // Deno.env：AIHUBMIX_API_KEY / ZHIPU_API_KEY（智谱）/ GEMINI_API_KEY /
-// GROQ_API_KEY。未配置的渠道自动跳过，绝不硬编码、绝不显示密钥。
+// GROQ_API_KEY / SILICONFLOW_API_KEY（硅基流动）。
+// 未配置的渠道自动跳过，绝不硬编码、绝不显示密钥。
 // 接口：OpenAI 兼容
 // GET /functions/v1/novacore-free/v1/models
 // POST /functions/v1/novacore-free/v1/chat/completions
 // 渠道：novacore-free / muse-free / hermes-free / openclaw-free /
 // chief-free（星核总管真实分派四渠道再汇总）/ chief-queued（原版排队）
-// 规则：只调免费白名单模型（AIHubMix -free/:free + 智谱/Gemini/Groq
-// 免费型白名单），限流自动切换，付费模型一律拒绝，永不转付费。
+// 规则：只调免费白名单模型（AIHubMix -free/:free + 智谱/Gemini/Groq/
+// 硅基流动免费型白名单），限流自动切换，付费模型一律拒绝，永不转付费。
 // Gemini 免费层内容可能被用于改进产品，勿发敏感内容；其项目结算须保持
 // 免费层（不绑卡/不开通结算），Groq 须保持 Free plan 不升级。
 // 部署：Supabase Dashboard → Edge Functions → 新建 novacore-free 粘贴本文件
@@ -209,15 +210,24 @@ clearTimeout(timer);
 // 官方免费密钥渠道（2026-12-19 接入代码，密钥只读 Supabase Secret）：
 // 白名单只含免费型，名单外一律不调——智谱 glm-4-flashx 是付费型已排除，
 // Groq 的 Llama 系列已转企业版已排除，Gemini 只用 Flash/Flash-Lite 免费层。
+// 硅基流动只用国内站标免费（价格 0）的对话模型，Pro/ 前缀付费版已排除；
+// 名单 2026-12-20 核对官方价格页免费示例与价格 0 记录，价格变化时须复核。
 // 顺序：智谱+Groq 先行轮换（Chief 并行分派时分散到不同渠道防限流），
-// Gemini 每日额度低，放在 AIHubMix 之后兜底。失败冷却 10 分钟自动切换。
+// 硅基流动随后、匿名兜底之前；Gemini 每日额度低，放在 AIHubMix 之后兜底。
+// 失败冷却 10 分钟自动切换。
 const KEY_PROVIDERS = [
 { name: "zhipu", env: "ZHIPU_API_KEY",
 url: "https://open.bigmodel.cn/api/paas/v4/chat/completions",
-models: ["glm-4-flash", "glm-4.7-flash", "glm-4-flash-250414"] },
+models: ["glm-4-flash", "glm-4.5-flash", "glm-4.6v-flash", "glm-4.1v-thinking-flash"] },
 { name: "groq", env: "GROQ_API_KEY",
 url: "https://api.groq.com/openai/v1/chat/completions",
-models: ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"] },
+models: ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "openai/gpt-oss-20b",
+"qwen/qwen3-32b", "llama-3.1-8b-instant"] },
+{ name: "siliconflow", env: "SILICONFLOW_API_KEY",
+url: "https://api.siliconflow.cn/v1/chat/completions",
+models: ["Qwen/Qwen2.5-7B-Instruct", "THUDM/GLM-4-9B-0414",
+"deepseek-ai/DeepSeek-R1-0528-Qwen3-8B", "THUDM/GLM-Z1-9B-0414",
+"tencent/Hunyuan-MT-7B"] },
 { name: "gemini", env: "GEMINI_API_KEY",
 url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
 models: ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite"] },
@@ -268,7 +278,10 @@ signal: ctl.signal,
 clearTimeout(timer);
 if (!res.ok) throw new Error(`${id} ${res.status}`);
 const data = await res.json();
-const content = data?.choices?.[0]?.message?.content;
+const msg = data?.choices?.[0]?.message;
+// 推理型（如硅基流动 DeepSeek-R1 蒸馏）正文可能在 reasoning_content
+const content = (typeof msg?.content === "string" && msg.content.trim())
+? msg.content : msg?.reasoning_content;
 if (typeof content !== "string" || !content.trim()) throw new Error(`${id} empty`);
 return { content, model: id, usage: data.usage ?? null };
 } catch (e) {
@@ -281,7 +294,7 @@ return null;
 const keyProviderOf = (wanted: string) =>
 KEY_PROVIDERS.find((p) => wanted.startsWith(p.name + "/"));
 
-// 免费池调用：智谱/Groq 官方免费先行，再匿名真免费（AIHubMix 限流时仍能用），
+// 免费池调用：智谱/Groq 官方免费先行，硅基流动免费随后，再匿名真免费，
 // 再试 AIHubMix 免费模型逐个切换（失败冷却 10 分钟），最后其余匿名兜底，永不付费。
 async function callFree(
 apiKey: string,
@@ -296,6 +309,8 @@ return await callKeyProviders(messages, body, attempts, undefined, onlyModel);
 if (!onlyModel) {
 const keyed = await callKeyProviders(messages, body, attempts, ["zhipu", "groq"]);
 if (keyed) return keyed;
+const silicon = await callKeyProviders(messages, body, attempts, ["siliconflow"]);
+if (silicon) return silicon;
 const primary = await callAnonFree(messages, attempts, 0, 4);
 if (primary) return primary;
 }
