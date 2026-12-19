@@ -159,19 +159,22 @@ jobs:
         run: tooling/build-apk.sh --no-companion --no-star --build-name "$VERSION_NAME"
 
       - name: Rename and checksum
+        id: assets
+        env:
+          VERSION_NAME: ${{ inputs.version || '2.1.2-novacore.1' }}
         run: |
           set -euo pipefail
-          apk=$(find app/build/app/outputs/flutter-apk -name '*.apk' | head -1)
-          echo "built: $apk"
-          cp "$apk" "novacore-go-${{ inputs.version || '2.1.2-novacore.1' }}-arm64.apk"
-          sha256sum novacore-go-*.apk | tee novacore-go-*.apk.sha256
-
+          out=app/build/app/outputs/flutter-apk
+          ls -lh "$out"
+          apk="novacore-go-$VERSION_NAME-arm64.apk"
+          mv "$out/app-arm64-release.apk" "$out/$apk"
+          (cd "$out" && sha256sum "$apk" > SHA256SUMS && cat SHA256SUMS)
+          echo "out=$out" >> "$GITHUB_OUTPUT"
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: novacore-go-apk
           path: |
-            novacore-go-*.apk
-            novacore-go-*.apk.sha256
+            ${{ steps.assets.outputs.out }}/novacore-go-*.apk
+            ${{ steps.assets.outputs.out }}/SHA256SUMS
           retention-days: 30
-          if-no-files-found: error
