@@ -9847,11 +9847,11 @@ abstract class L10n {
   /// **'宠物设置'**
   String get botsPetSettings;
 
-  /// No description provided for @botsPetNovaCore Star.
+  /// No description provided for @botsPetNovacoreStar.
   ///
   /// In zh, this message translates to:
   /// **'星核小星'**
-  String get botsPetNovaCore Star;
+  String get botsPetNovacoreStar;
 
   /// No description provided for @botsPetWhaleGirl.
   ///
