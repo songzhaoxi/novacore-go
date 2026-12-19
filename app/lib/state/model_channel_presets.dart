@@ -18,10 +18,17 @@ typedef ChannelPreset = ({
 
 const channelPresets = <ChannelPreset>[
   (
+    id: 'novacore-chief',
+    name: 'NovaCore Chief 星核总管',
+    endpoints: {'openai': 'https://szxfuyin.com/novacore-free/chief/v1'},
+    models: ['chief-free'],
+    piProvider: null,
+  ),
+  (
     id: 'novacore-free',
     name: '星核免费·全部智能体',
     endpoints: {'openai': 'https://szxfuyin.com/novacore-free/v1'},
-    models: ['novacore-free', 'muse-free', 'hermes-free', 'openclaw-free', 'chief-queued'],
+    models: ['chief-free', 'novacore-free', 'muse-free', 'hermes-free', 'openclaw-free'],
     piProvider: null,
   ),
   (

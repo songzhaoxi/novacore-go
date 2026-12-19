@@ -13,7 +13,8 @@ const AGENTS = {
   "muse-free": { name: "Muse 渠道（免费池）", sys: "你是 Muse 渠道的智能助手（经星核免费模型池回答），用中文简洁准确回答。" },
   "hermes-free": { name: "Hermes 爱马仕（免费池）", sys: "你是 Hermes 爱马仕智能体渠道（经星核免费模型池回答），擅长任务执行与工具规划，用中文回答。" },
   "openclaw-free": { name: "OpenClaw 小龙虾（免费池）", sys: "你是 OpenClaw 小龙虾智能体渠道（经星核免费模型池回答），擅长自动化与多步任务，用中文回答。" },
-  "chief-queued": { name: "Chief（排队中，未配通）", sys: null },
+  "chief-free": { name: "NovaCore Chief 星核总管（免费池）", sys: "你是 NovaCore Chief 星核总管，是星核自己的总管智能体，不是原版 DSH Chief。你负责把任务分派给 Muse、星核 NovaCore、Hermes 爱马仕、OpenClaw 小龙虾四个渠道，汇总各渠道结果后用中文给出清晰结论、完成情况和下一步。不要冒充任何原版软件或真人。" },
+  "chief-queued": { name: "原版 DSH Chief（未配对）", sys: null },
 };
 
 function json(obj, status = 200) {
@@ -70,7 +71,7 @@ async function callPollinations(messages) {
   const r = await fetch("https://text.pollinations.ai/openai", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ model: "openai", messages }),
+    body: JSON.stringify({ model: "openai-fast", messages }),
   });
   const text = await r.text();
   if (!r.ok) throw new Error("pollinations " + r.status);
@@ -80,10 +81,41 @@ async function callPollinations(messages) {
   return { content, model: "pollinations/openai-fast", usage: d.usage || null };
 }
 
+
+// 免费池调用：最新免费优先逐个切换，永不付费；全失败返回 null 并记录 attempts
+async function callFree(env, messages, body, attempts) {
+  const cands = await freeCatalog();
+  for (const cand of cands.slice(0, 12)) {
+    try {
+      const got = await callUpstream(env, cand, messages, body);
+      if (got) return got;
+    } catch (e) { attempts.push(String(e.message || e)); }
+  }
+  try { return await callPollinations(messages); }
+  catch (e) { attempts.push(String(e.message || e)); return null; }
+}
+
+// NovaCore Chief 星核总管：真实分派四个渠道（同一免费池不同角色），再汇总
+async function callChief(env, messages, body, attempts) {
+  const task = [...messages].reverse().find((m) => m.role === "user")?.content || "";
+  const roles = [["muse-free", "Muse"], ["novacore-free", "星核 NovaCore"], ["hermes-free", "Hermes 爱马仕"], ["openclaw-free", "OpenClaw 小龙虾"]];
+  const settled = await Promise.allSettled(roles.map(async ([id, label]) => {
+    const got = await callFree(env, [{ role: "system", content: AGENTS[id].sys + " 你是被 NovaCore Chief 分派的子渠道，只完成你负责的部分，简洁汇报。" }, { role: "user", content: String(task) }], { ...body, max_tokens: 800 }, attempts);
+    if (!got) throw new Error(label + " 免费池暂不可用");
+    return { label, model: got.model, content: got.content };
+  }));
+  const done = settled.filter((r) => r.status === "fulfilled").map((r) => r.value);
+  if (!done.length) return null;
+  const brief = done.map((d) => "【" + d.label + "】" + d.content).join("\n\n");
+  const summary = await callFree(env, [{ role: "system", content: AGENTS["chief-free"].sys }, { role: "user", content: "任务：" + task + "\n\n各渠道汇报：\n" + brief + "\n\n请汇总成最终答复，标明哪些渠道完成了、结论是什么、下一步做什么。" }], body, attempts);
+  const content = summary ? summary.content : brief;
+  return { content, model: summary?.model || done[0].model, usage: summary?.usage || null, dispatch: done.map((d) => ({ channel: d.label, model: d.model })) };
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const path = url.pathname.replace(/^\/novacore-free/, "");
+    const path = url.pathname.replace(/^\/novacore-free(\/chief)?/, "");
     if (request.method === "OPTIONS") return json({});
     if (env.NOVACORE_FREE_TOKEN) {
       const auth = request.headers.get("authorization") || "";
@@ -99,7 +131,13 @@ export default {
       try { body = await request.json(); } catch (e) { return json({ error: { message: "bad json" } }, 400); }
       const wanted = body.model || "novacore-free";
       if (wanted === "chief-queued") {
-        return json({ id: "chatcmpl-chief", object: "chat.completion", model: wanted, choices: [{ index: 0, message: { role: "assistant", content: "Chief 尚未配通，消息已排队。配通后会真实回复，这里不伪造 Chief 本人回答。" }, finish_reason: "stop" }], usage: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 } });
+        return json({ id: "chatcmpl-chief", object: "chat.completion", model: wanted, choices: [{ index: 0, message: { role: "assistant", content: "原版 DSH Chief 尚未配对，消息已排队。星核自己的 NovaCore Chief 星核总管请选择 chief-free 渠道，这里不冒充原版 Chief 回答。" }, finish_reason: "stop" }], usage: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 } });
+      }
+      if (wanted === "chief-free" || wanted === "novacore-chief") {
+        const attempts = [];
+        const got = await callChief(env, Array.isArray(body.messages) ? body.messages : [], body, attempts);
+        if (!got) return json({ error: { message: "NovaCore Chief 免费模型暂时全部限流或未配置后端密钥，请稍后重试；永不自动转付费。", attempts } }, 429);
+        return json({ id: "chatcmpl-novacore-chief", object: "chat.completion", model: got.model, choices: [{ index: 0, message: { role: "assistant", content: got.content }, finish_reason: "stop" }], usage: got.usage, novacore: { agent: "chief-free", dispatch: got.dispatch, attempts } });
       }
       const agent = AGENTS[wanted];
       let messages = Array.isArray(body.messages) ? body.messages : [];
