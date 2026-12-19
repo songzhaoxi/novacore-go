@@ -5591,7 +5591,7 @@ class L10nEn extends L10n {
   String get botsPetSettings => 'Pet settings';
 
   @override
-  String get botsPetNovaCore Star => 'NovaCore Star';
+  String get botsPetNovacoreStar => 'NovaCore Star';
 
   @override
   String get botsPetWhaleGirl => 'Whale girl';
