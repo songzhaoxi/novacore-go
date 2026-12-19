@@ -1,5 +1,5 @@
 // =============================================================================
-// novacore-free — Supabase Edge Function（星核免费模型代理，免填密钥版）
+// novacore-free — Supabase Edge Function（星核免费模型代理，免填密钥版） NOVACORE_FREE_FULL_2026_12_20_8
 // =============================================================================
 // 用途：创始人不用再填密钥。全部密钥只放 Supabase Secret，本函数只读
 // Deno.env：AIHUBMIX_API_KEY / ZHIPU_API_KEY（智谱）/ GEMINI_API_KEY /
@@ -79,7 +79,7 @@ headers: {
 "access-control-allow-origin": "*",
 "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
 "access-control-allow-methods": "GET,POST,OPTIONS",
-"x-novacore-free-build": "2026-12-20.7",
+"x-novacore-free-build": "2026-12-20.8",
 },
 });
 }
@@ -110,7 +110,7 @@ headers: {
 "content-type": "text/event-stream; charset=utf-8",
 "cache-control": "no-cache",
 connection: "keep-alive",
-"x-novacore-free-build": "2026-12-20.7",
+"x-novacore-free-build": "2026-12-20.8",
 "access-control-allow-origin": "*",
 "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
 "access-control-allow-methods": "GET,POST,OPTIONS",

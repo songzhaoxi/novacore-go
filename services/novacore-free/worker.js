@@ -1,4 +1,4 @@
-// 星核免费模型代理（NovaCore Free）
+// 星核免费模型代理（NovaCore Free） NOVACORE_FREE_FULL_2026_12_20_8
 // 路由：szxfuyin.com/novacore-free/*  → 本 Worker（或并入 xinyang-browser Worker）
 // OpenAI 兼容：GET /novacore-free/v1/models，POST /novacore-free/v1/chat/completions
 // 全部密钥只放 Supabase Secret（AIHUBMIX/ZHIPU/GEMINI/GROQ_API_KEY），
@@ -28,13 +28,13 @@ async function forwardSupabase(request, path, presetBody) {
   if (request.method === "POST") init.body = presetBody ?? await request.text();
   const r = await fetch(SUPABASE_FN + path, init);
   // 透传上游 body 与 content-type：stream:true 时是 SSE(text/event-stream)，不能改成 JSON
-  return new Response(r.body, { status: r.status, headers: { "content-type": r.headers.get("content-type") || "application/json; charset=utf-8", "cache-control": "no-cache", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.7" } });
+  return new Response(r.body, { status: r.status, headers: { "content-type": r.headers.get("content-type") || "application/json; charset=utf-8", "cache-control": "no-cache", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.8" } });
 }
 
-function json(obj, status = 200) {
+function json(obj, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(obj), {
     status,
-    headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.7" },
+    headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.8", ...extraHeaders },
   });
 }
 
@@ -53,7 +53,7 @@ function sse(content, model, id = "chatcmpl-novacore") {
       controller.close();
     },
   });
-  return new Response(stream, { headers: { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-cache", connection: "keep-alive", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.7" } });
+  return new Response(stream, { headers: { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-cache", connection: "keep-alive", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.8" } });
 }
 // 按请求 stream 标志选输出格式
 function reply(body, content, model, extra = {}) {
@@ -260,7 +260,8 @@ export default {
               const id = "cloudflare/" + m;
               if (!have.has(id)) d.data.push({ id, object: "model", owned_by: "cloudflare" });
             }
-            return json(d);
+            const degraded = !d.data.some((m) => /^(zhipu|groq|siliconflow|nvidia|modelscope|gemini)\//.test(m.id || ""));
+            return json(d, 200, degraded ? { "x-novacore-free-upstream": "supabase-degraded-agents-only" } : { "x-novacore-free-upstream": "supabase-full" });
           }
         }
         return r;
@@ -283,7 +284,15 @@ export default {
         // 指定具体模型（智谱/Groq/硅基流动/Gemini 白名单等）以 Supabase 结果为准：
         // 白名单模型上游失败（如硅基流动 401）须如实透传 429+attempts，
         // 不能落本地目录兜底被误报“付费模型已拒绝”；名单外付费模型 Supabase 已 400 拒绝。
-        if (!AGENTS[wanted0]) return r;
+        if (!AGENTS[wanted0]) {
+          // Supabase 线上若是只含六渠道的简化版，会对白名单指定模型报 unknown_model；
+          // 这是部署版本不对，不是模型不存在，如实报 429 部署异常，绝不落本地目录误报。
+          if (/^(zhipu|groq|siliconflow|nvidia|modelscope|gemini)\//.test(wanted0)) {
+            const peek = await r.clone().text().catch(() => "");
+            if (peek.includes("unknown_model")) return json({ error: { message: "后端 Supabase 函数不是完整版（只含六渠道），指定免费模型暂时不可用，请重新部署完整版 supabase-function.ts；永不自动转付费: " + wanted0, attempts: ["supabase-degraded unknown_model"] } }, 429, { "x-novacore-free-upstream": "supabase-degraded-agents-only" });
+          }
+          return r;
+        }
         // Supabase 转发失败（限流等）：智能体/自动模型先试 Cloudflare 兜底，再走本地链
         const agent0 = AGENTS[wanted0];
         if (agent0?.sys && wanted0 !== "chief-free") {
