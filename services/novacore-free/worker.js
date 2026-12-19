@@ -28,13 +28,13 @@ async function forwardSupabase(request, path, presetBody) {
   if (request.method === "POST") init.body = presetBody ?? await request.text();
   const r = await fetch(SUPABASE_FN + path, init);
   // 透传上游 body 与 content-type：stream:true 时是 SSE(text/event-stream)，不能改成 JSON
-  return new Response(r.body, { status: r.status, headers: { "content-type": r.headers.get("content-type") || "application/json; charset=utf-8", "cache-control": "no-cache", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.3" } });
+  return new Response(r.body, { status: r.status, headers: { "content-type": r.headers.get("content-type") || "application/json; charset=utf-8", "cache-control": "no-cache", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.4" } });
 }
 
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), {
     status,
-    headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.3" },
+    headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.4" },
   });
 }
 
@@ -53,7 +53,7 @@ function sse(content, model, id = "chatcmpl-novacore") {
       controller.close();
     },
   });
-  return new Response(stream, { headers: { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-cache", connection: "keep-alive", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.3" } });
+  return new Response(stream, { headers: { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-cache", connection: "keep-alive", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.4" } });
 }
 // 按请求 stream 标志选输出格式
 function reply(body, content, model, extra = {}) {
@@ -331,7 +331,7 @@ export default {
         if (!cands.length) {
           // 智谱/Groq/硅基流动/Gemini 指定模型走 Supabase 白名单，本地目录没有条目；
           // 转发异常落到这里时如实报暂时不可用，绝不误报“付费模型已拒绝”，也绝不调用付费模型。
-          if (/^(zhipu|groq|siliconflow|nvidia|gemini)\//.test(wanted)) return json({ error: { message: "指定模型暂时不可用或不在免费白名单，请稍后重试；永不自动转付费: " + wanted } }, 429);
+          if (/^(zhipu|groq|siliconflow|nvidia|modelscope|gemini)\//.test(wanted)) return json({ error: { message: "指定模型暂时不可用或不在免费白名单，请稍后重试；永不自动转付费: " + wanted } }, 429);
           return json({ error: { message: "只允许免费模型，付费模型已拒绝: " + wanted } }, 400);
         }
       }
