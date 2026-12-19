@@ -70,9 +70,9 @@ class ChannelBasicsSection extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
               child: Text(
-                '国内外免费模型目录最新优先、列表自动更新，免费优先自动切换。'
-                '先选下面带“免费”的预设，再在软件内安全填写你自己的密钥；'
-                '密钥不会内置在安装包里。目录列出不等于已接通，填好密钥并测试成功才算接通。',
+                '选“星核免费·全部智能体”直接接入：星核、Muse、Hermes 爱马仕、OpenClaw 小龙虾'
+                '全部走星核免费后端，国内外最新免费模型自动更新、免费优先自动切换、永不付费，'
+                '不用填密钥（密钥只在后端）。Chief 尚未配通，选它会如实显示排队，不伪造回复。',
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             ),

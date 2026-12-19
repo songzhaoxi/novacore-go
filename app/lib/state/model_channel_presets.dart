@@ -18,6 +18,13 @@ typedef ChannelPreset = ({
 
 const channelPresets = <ChannelPreset>[
   (
+    id: 'novacore-free',
+    name: '星核免费·全部智能体',
+    endpoints: {'openai': 'https://szxfuyin.com/novacore-free/v1'},
+    models: ['novacore-free', 'muse-free', 'hermes-free', 'openclaw-free', 'chief-queued'],
+    piProvider: null,
+  ),
+  (
     id: 'deepseek',
     name: 'DeepSeek',
     endpoints: {'anthropic': 'https://api.deepseek.com/anthropic', 'openai': 'https://api.deepseek.com'},
