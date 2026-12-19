@@ -5375,7 +5375,7 @@ class L10nKo extends L10n {
   String get botsPetSettings => '펫 설정';
 
   @override
-  String get botsPetNovaCore Star => 'NovaCore Star 작은 고래';
+  String get botsPetNovacoreStar => 'NovaCore Star 작은 고래';
 
   @override
   String get botsPetWhaleGirl => '고래 소녀';
