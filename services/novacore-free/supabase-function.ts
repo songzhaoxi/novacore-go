@@ -79,7 +79,7 @@ headers: {
 "access-control-allow-origin": "*",
 "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
 "access-control-allow-methods": "GET,POST,OPTIONS",
-"x-novacore-free-build": "2026-12-20.6",
+"x-novacore-free-build": "2026-12-20.7",
 },
 });
 }
@@ -110,7 +110,7 @@ headers: {
 "content-type": "text/event-stream; charset=utf-8",
 "cache-control": "no-cache",
 connection: "keep-alive",
-"x-novacore-free-build": "2026-12-20.6",
+"x-novacore-free-build": "2026-12-20.7",
 "access-control-allow-origin": "*",
 "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
 "access-control-allow-methods": "GET,POST,OPTIONS",
@@ -223,13 +223,15 @@ clearTimeout(timer);
 // 名单 2026-12-20 核对官方 Free Endpoint 目录与各模型页 API 示例，
 // 旧 meta/llama-3.3-70b-instruct、qwen/qwen3-next-80b-a3b-instruct 已下线不用；
 // 模型有下线日期，下线后须复核更换，名单外一律不调、永不付费）。
-// 魔搭 ModelScope 只用真有 provider 支持的旗舰对话模型（免费魔粒额度以账号
-// 实时规则为准，须绑定已实名阿里云账号；2026-12-20 实测：官方目录 43 个里
-// Qwen3.5-27B/35B、DeepSeek-V4.1-Flash、Step-3.7-Flash 上游 400
-// "has no provider supported"，GLM-4.7-Flash 空正文，均已剔除；
-// 新名单为公开实测跑通的旗舰型 DeepSeek-V4-Pro/GLM-5.2/Qwen3.5-397B/
-// MiniMax-M1-80k（各扣 1-2 魔粒）+ Qwen3.5-122B-A10B，目录轮换须复核，
-// 名单外一律不调、额度耗尽如实失败自动切换，永不付费）。
+// 魔搭 ModelScope 只用真有 provider 支持的对话模型（免费魔粒额度以账号
+// 实时规则为准，须绑定已实名阿里云账号；2026-12-20 后端实测：官方目录
+// 43 个不等于有 provider，Qwen3.5-27B/35B/122B/397B、DeepSeek-V4.1-Flash、
+// DeepSeek-V4-Pro、GLM-5.2、Step-3.7-Flash 上游 400 "has no provider
+// supported"，GLM-4.7-Flash 空正文，均已剔除；MiniMax-M1-80k 后端真实
+// 回复成功保留首位，其余换 2026-12-19 公开可用名单的 Kimi-K3.1-Pro、
+// DeepSeek-V4.1-Flash-1017、Qwen3.8-27B 与最新日期版 DeepSeek-V4.1-
+// Flash-1214，部署后逐个实测、无 provider 再剔除；名单外一律不调、
+// 额度耗尽如实失败自动切换，永不付费）。
 // 顺序：智谱+Groq 先行轮换（Chief 并行分派时分散到不同渠道防限流），
 // 魔搭+NVIDIA+硅基流动随后轮换、匿名兜底之前；Gemini 每日额度低，放在 AIHubMix 之后兜底。
 // 失败冷却 10 分钟自动切换。
@@ -253,9 +255,9 @@ models: ["z-ai/glm-5.3-flash", "nvidia/nemotron-3.5-lightning-30b-a3b",
 "nvidia/nemotron-3-ultra-550b-a55b"] },
 { name: "modelscope", env: "MODELSCOPE_API_KEY",
 url: "https://api-inference.modelscope.cn/v1/chat/completions",
-models: ["deepseek-ai/DeepSeek-V4-Pro", "ZhipuAI/GLM-5.2",
-"Qwen/Qwen3.5-397B-A17B", "MiniMax/MiniMax-M1-80k",
-"Qwen/Qwen3.5-122B-A10B"] },
+models: ["MiniMax/MiniMax-M1-80k", "moonshotai/Kimi-K3.1-Pro",
+"deepseek-ai/DeepSeek-V4.1-Flash-1017", "Qwen/Qwen3.8-27B",
+"deepseek-ai/DeepSeek-V4.1-Flash-1214"] },
 { name: "gemini", env: "GEMINI_API_KEY",
 url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
 models: ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite"] },

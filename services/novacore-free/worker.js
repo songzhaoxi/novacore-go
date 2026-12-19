@@ -28,13 +28,13 @@ async function forwardSupabase(request, path, presetBody) {
   if (request.method === "POST") init.body = presetBody ?? await request.text();
   const r = await fetch(SUPABASE_FN + path, init);
   // 透传上游 body 与 content-type：stream:true 时是 SSE(text/event-stream)，不能改成 JSON
-  return new Response(r.body, { status: r.status, headers: { "content-type": r.headers.get("content-type") || "application/json; charset=utf-8", "cache-control": "no-cache", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.6" } });
+  return new Response(r.body, { status: r.status, headers: { "content-type": r.headers.get("content-type") || "application/json; charset=utf-8", "cache-control": "no-cache", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.7" } });
 }
 
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), {
     status,
-    headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.6" },
+    headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.7" },
   });
 }
 
@@ -53,7 +53,7 @@ function sse(content, model, id = "chatcmpl-novacore") {
       controller.close();
     },
   });
-  return new Response(stream, { headers: { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-cache", connection: "keep-alive", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.6" } });
+  return new Response(stream, { headers: { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-cache", connection: "keep-alive", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "x-novacore-free-build": "2026-12-20.7" } });
 }
 // 按请求 stream 标志选输出格式
 function reply(body, content, model, extra = {}) {
