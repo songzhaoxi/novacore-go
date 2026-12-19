@@ -26,8 +26,8 @@ async function forwardSupabase(request, path) {
   const init = { method: request.method, headers: { "content-type": "application/json", apikey: SUPABASE_ANON_KEY, authorization: "Bearer " + SUPABASE_ANON_KEY } };
   if (request.method === "POST") init.body = await request.text();
   const r = await fetch(SUPABASE_FN + path, init);
-  const text = await r.text();
-  return new Response(text, { status: r.status, headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS" } });
+  // 透传上游 body 与 content-type：stream:true 时是 SSE(text/event-stream)，不能改成 JSON
+  return new Response(r.body, { status: r.status, headers: { "content-type": r.headers.get("content-type") || "application/json; charset=utf-8", "cache-control": "no-cache", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS" } });
 }
 
 function json(obj, status = 200) {
@@ -35,6 +35,29 @@ function json(obj, status = 200) {
     status,
     headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS" },
   });
+}
+
+// stream:true 时按 OpenAI SSE 格式分块输出（手机软件按流式解析，普通 JSON 会请求失败重试）
+// 上游仍是非流式拿到完整回复，这里拆成小块逐段发：role 首块 → content 分块 → finish_reason → [DONE]
+function sse(content, model, id = "chatcmpl-novacore") {
+  const enc = new TextEncoder();
+  const chunk = (delta, finish = null) => "data: " + JSON.stringify({ id, object: "chat.completion.chunk", created: Math.floor(Date.now() / 1000), model, choices: [{ index: 0, delta, finish_reason: finish }] }) + "\n\n";
+  const stream = new ReadableStream({
+    start(controller) {
+      controller.enqueue(enc.encode(chunk({ role: "assistant", content: "" })));
+      const text = String(content || "");
+      for (let i = 0; i < text.length; i += 24) controller.enqueue(enc.encode(chunk({ content: text.slice(i, i + 24) })));
+      controller.enqueue(enc.encode(chunk({}, "stop")));
+      controller.enqueue(enc.encode("data: [DONE]\n\n"));
+      controller.close();
+    },
+  });
+  return new Response(stream, { headers: { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-cache", connection: "keep-alive", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS" } });
+}
+// 按请求 stream 标志选输出格式
+function reply(body, content, model, extra = {}) {
+  if (body.stream) return sse(content, model, extra.id);
+  return json({ id: extra.id || "chatcmpl-novacore", object: "chat.completion", model, choices: [{ index: 0, message: { role: "assistant", content }, finish_reason: "stop" }], usage: extra.usage ?? null, ...(extra.novacore ? { novacore: extra.novacore } : {}) });
 }
 
 async function fetchJson(url, opts = {}) {
@@ -185,13 +208,13 @@ export default {
       try { body = await request.json(); } catch (e) { return json({ error: { message: "bad json" } }, 400); }
       const wanted = body.model || "novacore-free";
       if (wanted === "chief-queued") {
-        return json({ id: "chatcmpl-chief", object: "chat.completion", model: wanted, choices: [{ index: 0, message: { role: "assistant", content: "原版 DSH Chief 尚未配对，消息已排队。星核自己的 NovaCore Chief 星核总管请选择 chief-free 渠道，这里不冒充原版 Chief 回答。" }, finish_reason: "stop" }], usage: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 } });
+        return reply(body, "原版 DSH Chief 尚未配对，消息已排队。星核自己的 NovaCore Chief 星核总管请选择 chief-free 渠道，这里不冒充原版 Chief 回答。", wanted, { id: "chatcmpl-chief", usage: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 } });
       }
       if (wanted === "chief-free" || wanted === "novacore-chief") {
         const attempts = [];
         const got = await callChief(env, Array.isArray(body.messages) ? body.messages : [], body, attempts);
         if (!got) return json({ error: { message: "NovaCore Chief 免费模型暂时全部限流或未配置后端密钥，请稍后重试；永不自动转付费。", attempts } }, 429);
-        return json({ id: "chatcmpl-novacore-chief", object: "chat.completion", model: got.model, choices: [{ index: 0, message: { role: "assistant", content: got.content }, finish_reason: "stop" }], usage: got.usage, novacore: { agent: "chief-free", dispatch: got.dispatch, attempts } });
+        return reply(body, got.content, got.model, { id: "chatcmpl-novacore-chief", usage: got.usage, novacore: { agent: "chief-free", dispatch: got.dispatch, attempts } });
       }
       const agent = AGENTS[wanted];
       let messages = Array.isArray(body.messages) ? body.messages : [];
@@ -207,13 +230,13 @@ export default {
         try {
           const got = await callUpstream(env, cand, messages, body);
           if (!got) continue;
-          return json({ id: "chatcmpl-novacore", object: "chat.completion", model: got.model, choices: [{ index: 0, message: { role: "assistant", content: got.content }, finish_reason: "stop" }], usage: got.usage, novacore: { agent: wanted, attempts } });
+          return reply(body, got.content, got.model, { usage: got.usage, novacore: { agent: wanted, attempts } });
         } catch (e) { attempts.push(String(e.message || e)); }
       }
       try {
         const got = await callAnonFree(messages, attempts);
         if (!got) throw new Error("anon-free all limited");
-        return json({ id: "chatcmpl-novacore", object: "chat.completion", model: got.model, choices: [{ index: 0, message: { role: "assistant", content: got.content }, finish_reason: "stop" }], usage: got.usage, novacore: { agent: wanted, attempts } });
+        return reply(body, got.content, got.model, { usage: got.usage, novacore: { agent: wanted, attempts } });
       } catch (e) { attempts.push(String(e.message || e)); }
       return json({ error: { message: "免费模型暂时全部限流或未配置后端密钥，请稍后重试；永不自动转付费。", attempts } }, 429);
     }
