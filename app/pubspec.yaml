@@ -1,5 +1,5 @@
 name: dsh_app
-description: "DSH — DeepSeek Harness on your phone"
+description: "NovaCore Go 星核 — based on DSH Go (AGPL-3.0), see NOVACORE_FORK.md"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
