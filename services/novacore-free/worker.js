@@ -280,6 +280,10 @@ export default {
       try {
         const r = await forwardSupabase(request, path, presetBody);
         if (r.ok) return r;
+        // 指定具体模型（智谱/Groq/硅基流动/Gemini 白名单等）以 Supabase 结果为准：
+        // 白名单模型上游失败（如硅基流动 401）须如实透传 429+attempts，
+        // 不能落本地目录兜底被误报“付费模型已拒绝”；名单外付费模型 Supabase 已 400 拒绝。
+        if (!AGENTS[wanted0]) return r;
         // Supabase 转发失败（限流等）：智能体/自动模型先试 Cloudflare 兜底，再走本地链
         const agent0 = AGENTS[wanted0];
         if (agent0?.sys && wanted0 !== "chief-free") {
