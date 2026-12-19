@@ -1,15 +1,18 @@
 // =============================================================================
 // novacore-free — Supabase Edge Function（星核免费模型代理，免填密钥版）
 // =============================================================================
-// 用途：创始人不用再填密钥。AIHubMix 密钥之前已填在 Supabase Secret
-// AIHUBMIX_API_KEY（muse-chat 函数在用），本函数直接读同一个 Secret。
+// 用途：创始人不用再填密钥。全部密钥只放 Supabase Secret，本函数只读
+// Deno.env：AIHUBMIX_API_KEY / ZHIPU_API_KEY（智谱）/ GEMINI_API_KEY /
+// GROQ_API_KEY。未配置的渠道自动跳过，绝不硬编码、绝不显示密钥。
 // 接口：OpenAI 兼容
 // GET /functions/v1/novacore-free/v1/models
 // POST /functions/v1/novacore-free/v1/chat/completions
 // 渠道：novacore-free / muse-free / hermes-free / openclaw-free /
 // chief-free（星核总管真实分派四渠道再汇总）/ chief-queued（原版排队）
-// 规则：只调 AIHubMix -free /:free 免费模型，最新/优先自动切换，
-// 付费模型一律拒绝，永不转付费。密钥只读 Deno.env，绝不硬编码。
+// 规则：只调免费白名单模型（AIHubMix -free/:free + 智谱/Gemini/Groq
+// 免费型白名单），限流自动切换，付费模型一律拒绝，永不转付费。
+// Gemini 免费层内容可能被用于改进产品，勿发敏感内容；其项目结算须保持
+// 免费层（不绑卡/不开通结算），Groq 须保持 Free plan 不升级。
 // 部署：Supabase Dashboard → Edge Functions → 新建 novacore-free 粘贴本文件
 // 并 Deploy；Verify JWT 保持开启（调用方带公开 anon key）。
 // =============================================================================
@@ -203,7 +206,82 @@ clearTimeout(timer);
 }
 }
 
-// 免费池调用：匿名真免费在前（AIHubMix 免费额度限流时仍能用），
+// 官方免费密钥渠道（2026-12-19 接入代码，密钥只读 Supabase Secret）：
+// 白名单只含免费型，名单外一律不调——智谱 glm-4-flashx 是付费型已排除，
+// Groq 的 Llama 系列已转企业版已排除，Gemini 只用 Flash/Flash-Lite 免费层。
+// 顺序：智谱+Groq 先行轮换（Chief 并行分派时分散到不同渠道防限流），
+// Gemini 每日额度低，放在 AIHubMix 之后兜底。失败冷却 10 分钟自动切换。
+const KEY_PROVIDERS = [
+{ name: "zhipu", env: "ZHIPU_API_KEY",
+url: "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+models: ["glm-4-flash", "glm-4.7-flash", "glm-4-flash-250414"] },
+{ name: "groq", env: "GROQ_API_KEY",
+url: "https://api.groq.com/openai/v1/chat/completions",
+models: ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"] },
+{ name: "gemini", env: "GEMINI_API_KEY",
+url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+models: ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite"] },
+];
+let keyRotate = 0;
+async function callKeyProviders(
+messages: Msg[],
+body: Record<string, unknown>,
+attempts: string[],
+names?: string[],
+only?: string,
+) {
+type Cand = { name: string; key: string; url: string; model: string };
+const cands: Cand[] = [];
+const providers = KEY_PROVIDERS.filter((p) =>
+(!names || names.includes(p.name)) && Deno.env.get(p.env));
+const depth = Math.max(0, ...providers.map((p) => p.models.length));
+for (let i = 0; i < depth; i++) {
+for (const p of providers) {
+const model = p.models[i];
+if (!model) continue;
+if (only && only !== `${p.name}/${model}`) continue;
+cands.push({ name: p.name, key: Deno.env.get(p.env) as string, url: p.url, model });
+}
+}
+if (!cands.length) return null;
+const start = only ? 0 : (keyRotate++) % cands.length;
+const ordered = [...cands.slice(start), ...cands.slice(0, start)];
+const now = Date.now();
+for (const c of ordered) {
+const id = `${c.name}/${c.model}`;
+if (!only && now - (failedAt.get(id) ?? 0) < 600_000) continue;
+try {
+const ctl = new AbortController();
+const timer = setTimeout(() => ctl.abort(), 20_000);
+const want = Number(body.max_tokens ?? 2048) || 2048;
+const res = await fetch(c.url, {
+method: "POST",
+headers: { authorization: `Bearer ${c.key}`, "content-type": "application/json" },
+body: JSON.stringify({
+model: c.model, messages, stream: false,
+// Groq 免费层每分钟 token 上限低，输出上限压到 1024 防限流
+max_tokens: Math.min(want, c.name === "groq" ? 1024 : 2048),
+temperature: body.temperature,
+}),
+signal: ctl.signal,
+});
+clearTimeout(timer);
+if (!res.ok) throw new Error(`${id} ${res.status}`);
+const data = await res.json();
+const content = data?.choices?.[0]?.message?.content;
+if (typeof content !== "string" || !content.trim()) throw new Error(`${id} empty`);
+return { content, model: id, usage: data.usage ?? null };
+} catch (e) {
+failedAt.set(id, Date.now());
+attempts.push(String((e as Error).message ?? e));
+}
+}
+return null;
+}
+const keyProviderOf = (wanted: string) =>
+KEY_PROVIDERS.find((p) => wanted.startsWith(p.name + "/"));
+
+// 免费池调用：智谱/Groq 官方免费先行，再匿名真免费（AIHubMix 限流时仍能用），
 // 再试 AIHubMix 免费模型逐个切换（失败冷却 10 分钟），最后其余匿名兜底，永不付费。
 async function callFree(
 apiKey: string,
@@ -212,11 +290,16 @@ body: Record<string, unknown>,
 attempts: string[],
 onlyModel?: string,
 ) {
+if (onlyModel && keyProviderOf(onlyModel)) {
+return await callKeyProviders(messages, body, attempts, undefined, onlyModel);
+}
 if (!onlyModel) {
+const keyed = await callKeyProviders(messages, body, attempts, ["zhipu", "groq"]);
+if (keyed) return keyed;
 const primary = await callAnonFree(messages, attempts, 0, 4);
 if (primary) return primary;
 }
-let models = await getModels(apiKey);
+let models = apiKey ? await getModels(apiKey) : [];
 if (onlyModel) models = models.filter((m) => m === onlyModel);
 const now = Date.now();
 const fresh = models.filter((m) => now - (failedAt.get(m)?? 0) >= 600_000);
@@ -230,7 +313,11 @@ failedAt.set(model, Date.now());
 attempts.push(String((e as Error).message?? e));
 }
 }
-if (!onlyModel) return await callAnonFree(messages, attempts, 4);
+if (!onlyModel) {
+const gemini = await callKeyProviders(messages, body, attempts, ["gemini"]);
+if (gemini) return gemini;
+return await callAnonFree(messages, attempts, 4);
+}
 return null;
 }
 
@@ -336,13 +423,16 @@ const url = new URL(req.url);
 // /functions/v1/novacore-free/v1/... → /v1/...
 const path = url.pathname.replace(/^.*\/novacore-free(\/chief)?/, "") || "/";
 
-const apiKey = Deno.env.get("AIHUBMIX_API_KEY");
-if (!apiKey) {
-return json({ error: { message: "后端密钥未配置（Supabase Secret AIHUBMIX_API_KEY）。"}}, 500);
-}
+// 任一渠道密钥已配置即可运行；全部未配置时匿名免费兜底仍可用
+const apiKey = Deno.env.get("AIHUBMIX_API_KEY") ?? "";
 
 if (path === "/v1/models" && req.method === "GET") {
-const models = await getModels(apiKey);
+const models = apiKey ? await getModels(apiKey) : [];
+const keyModels = KEY_PROVIDERS
+.filter((p) => Deno.env.get(p.env))
+.flatMap((p) => p.models.map((m) => ({
+id: `${p.name}/${m}`, object: "model", owned_by: p.name,
+})));
 const agents = Object.entries(AGENTS).map(([id, a]) => ({
 id,
 object: "model",
@@ -353,6 +443,7 @@ return json({
 object: "list",
 data: [
 ...agents,
+...keyModels,
 ...models.map((m) => ({ id: `aihubmix/${m}`, object: "model", owned_by: "aihubmix"})),
 ],
 });
@@ -405,12 +496,20 @@ body,
 attempts,
 );
 } else {
-// 指定具体模型：只允许免费模型，付费直接拒绝。
+// 指定具体模型：只允许免费白名单，付费直接拒绝。
+const kp = keyProviderOf(wanted);
+if (kp) {
+if (!kp.models.includes(wanted.slice(kp.name.length + 1))) {
+return json({ error: { message: `只允许免费模型，付费模型已拒绝: ${wanted}`}}, 400);
+}
+got = await callFree(apiKey, messages, body, attempts, wanted);
+} else {
 const upstream = wanted.replace(/^aihubmix\//, "");
 if (!isFree(upstream)) {
 return json({ error: { message: `只允许免费模型，付费模型已拒绝: ${wanted}`}}, 400);
 }
 got = await callFree(apiKey, messages, body, attempts, upstream);
+}
 }
 if (!got) {
 return json({

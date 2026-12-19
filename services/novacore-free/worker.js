@@ -1,11 +1,10 @@
 // 星核免费模型代理（NovaCore Free）
 // 路由：szxfuyin.com/novacore-free/*  → 本 Worker（或并入 xinyang-browser Worker）
 // OpenAI 兼容：GET /novacore-free/v1/models，POST /novacore-free/v1/chat/completions
-// 密钥只放 Cloudflare Worker Secret，绝不进 APK/公开仓库：
-//   AIHUBMIX_API_KEY（免费 -free 路由）、OPENROUTER_API_KEY（零价 :free，key 限额 USD 0）
-//   可选 NOVACORE_FREE_TOKEN：设置后请求须带 Authorization: Bearer <token>
-// 无 Cloudflare Secret 时自动转发 Supabase Edge Function novacore-free
-// （密钥之前已填在 Supabase Secret，创始人不用再填）；anon key 是公开的。
+// 全部密钥只放 Supabase Secret（AIHUBMIX/ZHIPU/GEMINI/GROQ_API_KEY），
+// 绝不进 APK/公开仓库/Cloudflare。本 Worker 只转发 Supabase Edge
+// Function novacore-free（anon key 是公开的）；转发失败才走本地匿名兜底。
+// 可选 NOVACORE_FREE_TOKEN：本地兜底时请求须带 Authorization: Bearer <token>
 // 模型列表实时拉取（缓存1小时）= 每日自动更新最新免费模型；免费优先、限流自动切换、永不付费：
 // 只调用 -free / :free / 零价模型，付费模型一律拒绝。
 
@@ -190,8 +189,8 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname.replace(/^\/novacore-free(\/chief)?/, "");
     if (request.method === "OPTIONS") return json({});
-    // 无 Cloudflare Secret：转发 Supabase（密钥已在 Supabase，免填）
-    if (!env.AIHUBMIX_API_KEY && !env.OPENROUTER_API_KEY && path.startsWith("/v1/")) {
+    // 密钥只在 Supabase：/v1/ 一律先转发 Supabase 函数，失败才本地兜底
+    if (path.startsWith("/v1/")) {
       try { return await forwardSupabase(request, path); } catch (e) { /* 转发失败再走本地兜底 */ }
     }
     if (env.NOVACORE_FREE_TOKEN) {
