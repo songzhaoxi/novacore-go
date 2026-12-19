@@ -61,6 +61,20 @@ const channelPresets = <ChannelPreset>[
     piProvider: 'zai-coding-cn',
   ),
   (
+    id: 'novacore-free-openrouter',
+    name: '星核免费·OpenRouter',
+    endpoints: {'openai': 'https://openrouter.ai/api/v1'},
+    models: ['openrouter/free'],
+    piProvider: 'openrouter',
+  ),
+  (
+    id: 'aihubmix-free',
+    name: 'AIHubMix 免费路由',
+    endpoints: {'openai': 'https://aihubmix.com/v1'},
+    models: [],
+    piProvider: null,
+  ),
+  (
     id: 'siliconflow',
     name: '硅基流动',
     endpoints: {'openai': 'https://api.siliconflow.cn/v1'},

@@ -65,6 +65,20 @@ class ChannelBasicsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SettingsSection(
+          title: '星核免费模型中心',
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+              child: Text(
+                '国内外免费模型目录最新优先、列表自动更新，免费优先自动切换。'
+                '先选下面带“免费”的预设，再在软件内安全填写你自己的密钥；'
+                '密钥不会内置在安装包里。目录列出不等于已接通，填好密钥并测试成功才算接通。',
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            ),
+          ],
+        ),
+        SettingsSection(
           title: l10n.engineProviderBasicInfo,
           children: [
             FormFieldGroup(
