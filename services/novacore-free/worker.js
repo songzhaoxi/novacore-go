@@ -3,7 +3,9 @@
 // OpenAI 兼容：GET /novacore-free/v1/models，POST /novacore-free/v1/chat/completions
 // 全部密钥只放 Supabase Secret（AIHUBMIX/ZHIPU/GEMINI/GROQ_API_KEY），
 // 绝不进 APK/公开仓库/Cloudflare。本 Worker 只转发 Supabase Edge
-// Function novacore-free（anon key 是公开的）；转发失败才走本地匿名兜底。
+// Function novacore-free（anon key 是公开的）；转发失败才走本地兜底。
+// Cloudflare Workers AI 绑定 env.AI（免费 10000 Neurons/天，超额在免费计划直接失败不扣费）：
+// 指定 cloudflare/@cf/... 模型走 env.AI.run；自动链里只作 Supabase 转发失败后的兜底，不抢智谱优先。
 // 可选 NOVACORE_FREE_TOKEN：本地兜底时请求须带 Authorization: Bearer <token>
 // 模型列表实时拉取（缓存1小时）= 每日自动更新最新免费模型；免费优先、限流自动切换、永不付费：
 // 只调用 -free / :free / 零价模型，付费模型一律拒绝。
@@ -21,9 +23,9 @@ const AGENTS = {
 const SUPABASE_FN = "https://ayriahgjhqxtmberyxxu.supabase.co/functions/v1/novacore-free";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF5cmlhaGdqaHF4dG1iZXJ5eHh1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjEyMDIsImV4cCI6MjExMjE5NzIwMn0.eK-zRn4_LndG-IGlEpgmdwr8gGat-G71CSDypifTa5w";
 
-async function forwardSupabase(request, path) {
+async function forwardSupabase(request, path, presetBody) {
   const init = { method: request.method, headers: { "content-type": "application/json", apikey: SUPABASE_ANON_KEY, authorization: "Bearer " + SUPABASE_ANON_KEY } };
-  if (request.method === "POST") init.body = await request.text();
+  if (request.method === "POST") init.body = presetBody ?? await request.text();
   const r = await fetch(SUPABASE_FN + path, init);
   // 透传上游 body 与 content-type：stream:true 时是 SSE(text/event-stream)，不能改成 JSON
   return new Response(r.body, { status: r.status, headers: { "content-type": r.headers.get("content-type") || "application/json; charset=utf-8", "cache-control": "no-cache", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS" } });
@@ -116,6 +118,37 @@ async function callPollinations(messages) {
   return { content, model: "pollinations/openai-fast", usage: null };
 }
 
+// Cloudflare Workers AI 免费渠道（绑定 env.AI，2026-12-20 接入）：
+// 每日 10000 Neurons 免费额度，Workers 免费计划超额直接失败、永不自动转付费。
+// 白名单只含目录内文本模型；env.AI 未绑定时自动跳过不报错。
+const CF_MODELS = [
+  "@cf/zai-org/glm-4.7-flash",
+  "@cf/qwen/qwen3-30b-a3b-fp8",
+  "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+];
+async function callCloudflare(env, messages, body, attempts, onlyModel) {
+  if (!env.AI || typeof env.AI.run !== "function") return null; // 未绑定自动跳过
+  const models = onlyModel ? [onlyModel] : CF_MODELS;
+  for (const model of models) {
+    try {
+      const run = env.AI.run(model, {
+        messages,
+        max_tokens: Math.min(Number(body.max_tokens) || 1024, 2048),
+        temperature: body.temperature,
+      });
+      const r = await Promise.race([
+        run,
+        new Promise((_, reject) => setTimeout(() => reject(new Error("cloudflare timeout")), 30000)),
+      ]);
+      const content = r?.response || r?.result?.response ||
+        r?.choices?.[0]?.message?.content || r?.result?.choices?.[0]?.message?.content || "";
+      if (!String(content).trim()) throw new Error("cloudflare/" + model + " empty");
+      return { content: String(content), model: "cloudflare/" + model, usage: r?.usage || r?.result?.usage || null };
+    } catch (e) { attempts.push(String(e.message || e)); }
+  }
+  return null;
+}
+
 // 匿名真免费兜底链（2026-12-19 实测通，永不付费/不绑卡）：
 // Kilo Gateway 免费模型匿名 200次/小时/IP（提示可能被上游记录，勿发敏感内容）；
 // Free.ai 自托管模型匿名每日免费池；BlockRun 免费模型无钱包无密钥；
@@ -157,6 +190,8 @@ async function callFree(env, messages, body, attempts) {
   // 匿名真免费在前（AIHubMix/OpenRouter 免费额度限流时仍能用），再试密钥免费池，最后其余匿名兜底
   const primary = await callAnonFree(messages, attempts, 0, 4);
   if (primary) return primary;
+  const cf = await callCloudflare(env, messages, body, attempts);
+  if (cf) return cf;
   const cands = await freeCatalog();
   for (const cand of cands.slice(0, 12)) {
     try {
@@ -189,8 +224,53 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname.replace(/^\/novacore-free(\/chief)?/, "");
     if (request.method === "OPTIONS") return json({});
-    // 密钥只在 Supabase：/v1/ 一律先转发 Supabase 函数，失败才本地兜底
-    if (path.startsWith("/v1/")) {
+    // 密钥只在 Supabase：/v1/ 先转发 Supabase 函数（智谱优先），失败才本地兜底；
+    // 指定 cloudflare/... 模型直接走 env.AI；模型列表把 Cloudflare 条目并入 Supabase 列表。
+    let presetBody = null;
+    let presetParsed = null;
+    if (path === "/v1/models" && request.method === "GET" && env.AI) {
+      try {
+        const r = await forwardSupabase(request, path);
+        if (r.ok) {
+          const d = await r.clone().json().catch(() => null);
+          if (d && Array.isArray(d.data)) {
+            const have = new Set(d.data.map((m) => m.id));
+            for (const m of CF_MODELS) {
+              const id = "cloudflare/" + m;
+              if (!have.has(id)) d.data.push({ id, object: "model", owned_by: "cloudflare" });
+            }
+            return json(d);
+          }
+        }
+        return r;
+      } catch (e) { /* 转发失败再走本地兜底 */ }
+    } else if (path === "/v1/chat/completions" && request.method === "POST") {
+      presetBody = await request.text();
+      try { presetParsed = JSON.parse(presetBody); } catch (e) { presetParsed = null; }
+      const wanted0 = presetParsed?.model || "novacore-free";
+      if (typeof wanted0 === "string" && wanted0.startsWith("cloudflare/")) {
+        const upstream = wanted0.slice("cloudflare/".length);
+        if (!CF_MODELS.includes(upstream)) return json({ error: { message: "只允许免费模型，付费模型已拒绝: " + wanted0 } }, 400);
+        const attempts = [];
+        const got = await callCloudflare(env, Array.isArray(presetParsed.messages) ? presetParsed.messages : [], presetParsed, attempts, upstream);
+        if (!got) return json({ error: { message: "Cloudflare Workers AI 暂时不可用或未绑定，请稍后重试；永不自动转付费。", attempts } }, 429);
+        return reply(presetParsed, got.content, got.model, { usage: got.usage, novacore: { agent: wanted0, attempts } });
+      }
+      try {
+        const r = await forwardSupabase(request, path, presetBody);
+        if (r.ok) return r;
+        // Supabase 转发失败（限流等）：智能体/自动模型先试 Cloudflare 兜底，再走本地链
+        const agent0 = AGENTS[wanted0];
+        if (agent0?.sys && wanted0 !== "chief-free") {
+          const attempts = [];
+          const msgs = [{ role: "system", content: agent0.sys }, ...(Array.isArray(presetParsed?.messages) ? presetParsed.messages : [])];
+          const got = await callCloudflare(env, msgs, presetParsed || {}, attempts);
+          if (got) return reply(presetParsed || {}, got.content, got.model, { usage: got.usage, novacore: { agent: wanted0, attempts } });
+        }
+        if (wanted0 === "chief-queued") return r;
+        // 其余情况落到本地兜底链（chief 本地分派/匿名免费等）
+      } catch (e) { /* 转发失败再走本地兜底 */ }
+    } else if (path.startsWith("/v1/")) {
       try { return await forwardSupabase(request, path); } catch (e) { /* 转发失败再走本地兜底 */ }
     }
     if (env.NOVACORE_FREE_TOKEN) {
@@ -200,11 +280,12 @@ export default {
     if (path === "/v1/models" && request.method === "GET") {
       const cat = await freeCatalog();
       const agents = Object.entries(AGENTS).map(([id, a]) => ({ id, object: "model", owned_by: "novacore", name: a.name }));
-      return json({ object: "list", data: [...agents, ...cat.map((c) => ({ id: c.id, object: "model", owned_by: c.provider, created: c.created }))] });
+      const cfModels = env.AI ? CF_MODELS.map((m) => ({ id: "cloudflare/" + m, object: "model", owned_by: "cloudflare" })) : [];
+      return json({ object: "list", data: [...agents, ...cfModels, ...cat.map((c) => ({ id: c.id, object: "model", owned_by: c.provider, created: c.created }))] });
     }
     if (path === "/v1/chat/completions" && request.method === "POST") {
-      let body;
-      try { body = await request.json(); } catch (e) { return json({ error: { message: "bad json" } }, 400); }
+      let body = presetParsed;
+      if (!body) { try { body = await request.json(); } catch (e) { return json({ error: { message: "bad json" } }, 400); } }
       const wanted = body.model || "novacore-free";
       if (wanted === "chief-queued") {
         return reply(body, "原版 DSH Chief 尚未配对，消息已排队。星核自己的 NovaCore Chief 星核总管请选择 chief-free 渠道，这里不冒充原版 Chief 回答。", wanted, { id: "chatcmpl-chief", usage: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 } });
@@ -231,6 +312,10 @@ export default {
           if (!got) continue;
           return reply(body, got.content, got.model, { usage: got.usage, novacore: { agent: wanted, attempts } });
         } catch (e) { attempts.push(String(e.message || e)); }
+      }
+      if (agent) {
+        const got = await callCloudflare(env, messages, body, attempts);
+        if (got) return reply(body, got.content, got.model, { usage: got.usage, novacore: { agent: wanted, attempts } });
       }
       try {
         const got = await callAnonFree(messages, attempts);
