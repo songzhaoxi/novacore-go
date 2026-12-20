@@ -50,6 +50,7 @@ import 'permission_page.dart';
 import 'schedules_page.dart';
 import 'session_export_page.dart';
 import 'skills_page.dart';
+import 'star_tools_page.dart';
 
 /// Builds a native page; [sessionId] is the conversation open in the chat.
 typedef FeaturePageBuilder = Widget Function(String? sessionId);
@@ -409,6 +410,13 @@ final featureSections = <FeatureSection>[
       tile: FeatureKind.workspace,
       requiresDsh: true,
       native: (_) => const WorkspacesPage(),
+    ),
+    FeatureItem.localized(
+      id: 'star-tools',
+      title: (_) => '星核工具箱',
+      summary: (_) => '图表 · 推理草稿 · 网页阅读 · 转 Markdown · 计划 · 仓库地图',
+      icon: AppIcons.plugin,
+      native: (_) => const StarToolsPage(),
     ),
     FeatureItem.localized(
       id: 'web',
