@@ -34,18 +34,20 @@ abstract final class AppInfo {
   static const officialRepo = updateRepo;
   static const officialRepoHost = 'github.com/$officialRepo';
   static const officialRepoUrl = 'https://github.com/$officialRepo';
-  static const officialWebsiteHost = 'go.chimneys.ai';
-  static const officialWebsiteUrl = updateMirrorOrigin;
+  static const officialWebsiteHost = 'szxfuyin.com';
+  static const officialWebsiteUrl = 'https://szxfuyin.com';
+  static const officialEmail = 'iloveyoudxj1314@muse.ai';
+  static const officialEmailUrl = 'mailto:iloveyoudxj1314@muse.ai';
 
   /// The original DSH Go author and their personal profiles, not project pages.
-  static const author = 'ccch1mneyyy';
-  static const authorWebsiteHost = 'chimneys.ai';
-  static const authorWebsiteUrl = 'https://chimneys.ai';
-  static const authorBilibiliName = 'ccchimneyyy';
-  static const authorBilibiliUrl = 'https://b23.tv/9WBns6Y';
-  static const authorXHandle = '@cccch1mneyyyy';
-  static const authorXUrl = 'https://x.com/cccch1mneyyyy';
-  static const authorGithubUrl = 'https://github.com/ccch1mneyyy';
+  static const author = 'Song Fuyin';
+  static const authorWebsiteHost = 'szxfuyin.com';
+  static const authorWebsiteUrl = 'https://szxfuyin.com';
+  static const authorBilibiliName = 'Song Fuyin';
+  static const authorBilibiliUrl = 'https://szxfuyin.com';
+  static const authorXHandle = '@songzhaoxi230';
+  static const authorXUrl = 'https://x.com/songzhaoxi230';
+  static const authorGithubUrl = 'https://github.com/songzhaoxi';
 
   static const deepseekPlatform = 'https://platform.deepseek.com/api_keys';
   static const remoteConsole = 'https://dsh.r2049.cn/app';
