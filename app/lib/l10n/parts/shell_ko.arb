@@ -37,7 +37,7 @@
   "shellRuntimeSecondsRemaining": "약 {count}초",
   "shellRuntimeMinutesRemaining": "약 {count}분",
   "shellEngineLogs": "엔진 로그",
-  "shellWelcomeMessage": "DeepSeek 에이전트를\n내 주머니 속에",
+  "shellWelcomeMessage": "NovaCore 에이전트를\n내 주머니 속에",
   "shellGetStarted": "시작하기",
   "shellOfficialChannelsTitle": "공식 다운로드 경로를 확인하세요",
   "shellOfficialChannelsMessage": "최근 NovaCore Go를 사칭한 비공식 사이트와 변조된 설치 파일이 발견되었으며 악성코드 위험이 있어요. 반드시 아래 유일한 공식 경로에서만 다운로드하고 서드파티 출처는 이용하지 마세요.",

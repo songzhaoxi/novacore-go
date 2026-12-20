@@ -37,7 +37,7 @@
   "shellRuntimeSecondsRemaining": "残り約 {count}秒",
   "shellRuntimeMinutesRemaining": "残り約 {count}分",
   "shellEngineLogs": "エンジンログ",
-  "shellWelcomeMessage": "DeepSeekエージェントを\nポケットに",
+  "shellWelcomeMessage": "NovaCoreエージェントを\nポケットに",
   "shellGetStarted": "はじめる",
   "shellOfficialChannelsTitle": "公式ダウンロード経路をご確認ください",
   "shellOfficialChannelsMessage": "最近NovaCore Goになりすました偽サイトや改ざんパッケージが出回っており、マルウェア混入の恐れがあります。必ず下記の公式経路のみからダウンロードし、第三者サイトからは入手しないでください。",
