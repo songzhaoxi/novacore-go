@@ -1,3 +1,4 @@
+import 'package:dsh_app/star_tools/creation_studio.dart';
 import 'package:dsh_app/star_tools/star_tools.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -39,5 +40,19 @@ void main() {
     final out = repoMap('app/lib/main.dart\nREADME.md');
     expect(out, contains('app/lib/'));
     expect(out, contains('2 个文件'));
+  });
+
+  test('software studio full pack', () {
+    final out = softwareStudio('星核记账\n语音记账');
+    expect(out, contains('软件制作一条龙全套包'));
+    expect(out, contains('语音记账'));
+    expect(out, contains('一键执行提示词'));
+  });
+
+  test('game studio full pack', () {
+    final out = gameStudio('星辉大陆\n开放世界探索');
+    expect(out, contains('游戏制作一条龙全套包'));
+    expect(out, contains('开放世界探索'));
+    expect(out, contains('智能 NPC'));
   });
 }

@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../star_tools/creation_studio.dart';
 import '../../star_tools/star_tools.dart';
 import '../shell/page_frame.dart';
 
@@ -21,6 +22,8 @@ class _Tool {
 }
 
 const _tools = [
+  _Tool('software', 'AI软件一条龙', '第一行软件名，后面每行一个功能', '星核记账\n语音记账\n月度报表\n家庭共享'),
+  _Tool('game', 'AI游戏一条龙', '第一行游戏名，后面每行一个玩法', '星辉大陆\n开放世界探索\n5v5竞技\n智能NPC'),
   _Tool('mermaid', '图表生成', '每行一步，或 A->B: 说明', '开始\n处理\n完成'),
   _Tool('think', '推理草稿', '每行一条，?待确认，>分支', '先查问题\n?需要确认吗\n>备用方案\n执行'),
   _Tool('fetch', '网页干净阅读', '粘贴公开网页地址', 'https://example.com'),
@@ -72,6 +75,10 @@ class _StarToolsPageState extends State<StarToolsPage> {
       final input = _input.text;
       final String result;
       switch (_tool.id) {
+        case 'software':
+          result = softwareStudio(input);
+        case 'game':
+          result = gameStudio(input);
         case 'mermaid':
           result = mermaidFlowchart(input);
         case 'think':
@@ -108,7 +115,7 @@ class _StarToolsPageState extends State<StarToolsPage> {
   Widget build(BuildContext context) {
     return AppPage.list(
       title: '星核工具箱',
-      subtitle: const Text('零密钥 · 本地运行 · 共 6 个真实工具'),
+      subtitle: const Text('零密钥 · 本地运行 · 共 8 个真实工具'),
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
