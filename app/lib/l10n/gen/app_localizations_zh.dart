@@ -26514,7 +26514,7 @@ class L10nZh extends L10n {
   String get shellEngineLogs => '引擎日志';
 
   @override
-  String get shellWelcomeMessage => '把 DeepSeek 智能体\n装进口袋';
+  String get shellWelcomeMessage => '把星核智能体\n装进口袋';
 
   @override
   String get shellGetStarted => '开始';
