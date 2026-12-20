@@ -8065,7 +8065,7 @@
   "shellRuntimeSecondsRemaining": "{count, plural, one{Aproximadamente 1 segundo} other{Aproximadamente {count} segundos}}",
   "shellRuntimeMinutesRemaining": "{count, plural, one{Aproximadamente 1 minuto} other{Aproximadamente {count} minutos}}",
   "shellEngineLogs": "Registros del motor",
-  "shellWelcomeMessage": "El agente DeepSeek,\nen tu bolsillo",
+  "shellWelcomeMessage": "El agente NovaCore,\nen tu bolsillo",
   "shellGetStarted": "Empezar",
   "shellOfficialChannelsTitle": "Descarga solo desde canales oficiales",
   "shellOfficialChannelsMessage": "Han aparecido sitios no oficiales y compilaciones modificadas que imitan a NovaCore Go y pueden contener software malicioso. Descarga únicamente desde los canales oficiales de abajo, nunca de terceros.",
