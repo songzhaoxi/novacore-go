@@ -1,5 +1,6 @@
 import 'package:dsh_app/star_tools/creation_studio.dart';
 import 'package:dsh_app/star_tools/star_tools.dart';
+import 'package:dsh_app/star_tools/video_studio.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -54,5 +55,20 @@ void main() {
     expect(out, contains('游戏制作一条龙全套包'));
     expect(out, contains('开放世界探索'));
     expect(out, contains('智能 NPC'));
+  });
+
+  test('video studio pack with real srt timeline', () {
+    final out = videoStudio('星核之光\n清晨的城市苏醒\n主角：新的一天开始了');
+    expect(out, contains('AI 视频 一条龙全套制作包'));
+    expect(out, contains('竖屏 9:16'));
+    expect(out, contains('00:00:00,000 -->'));
+    expect(out, contains('[主角] 新的一天开始了'));
+  });
+
+  test('short drama and movie studio packs', () {
+    expect(shortDramaStudio('逆袭人生\n主角：三十年河东'), contains('集尾悬念'));
+    final m = movieStudio('光辉大陆\n序幕：晨光草原');
+    expect(m, contains('横屏 16:9'));
+    expect(m, contains('三幕式'));
   });
 }
