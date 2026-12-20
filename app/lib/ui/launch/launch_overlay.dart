@@ -22,6 +22,7 @@ import '../../launch/whale_motion.dart';
 import '../../runtime/runtime_bridge.dart';
 import '../../runtime/runtime_state.dart';
 import '../../state/app_info.dart';
+import '../fx/starcore_scene.dart';
 import '../shell/brand_mark.dart';
 import '../theme/theme.dart';
 import 'whale_painter.dart';
@@ -334,7 +335,7 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
                                     child: Column(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        const BrandMark(size: 128, tile: true),
+                                        const StarcoreScene(size: 230),
                                         const SizedBox(height: 20),
                                         Text(AppInfo.name, style: Theme.of(context).textTheme.headlineMedium),
                                         const SizedBox(height: 6),
