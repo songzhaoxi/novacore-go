@@ -18,5 +18,8 @@ test('精确相等的插件版本直接通过，区间仍交给 semver', {
   assert.equal(check(version), undefined);
   assert.equal(matches.mock.callCount(), 0);
   assert.deepEqual(check('>=1.0.0').requirements, { 'engines.dsh': '>=1.0.0' });
-  assert.equal(matches.mock.callCount(), 1);
+  // NovaCore compat window: 0.2.2-era market ranges pass on 0.3.0-rc.*, newer-only ranges still fail.
+  assert.equal(check('^0.1.0-rc.7 || ^0.2.0-rc.2 || 0.2.2-rc.1'), undefined);
+  assert.equal(check('>=0.2.1-rc.2 <0.3.0-0'), undefined);
+  assert.deepEqual(check('^0.3.0-rc.4').requirements, { 'engines.dsh': '^0.3.0-rc.4' });
 });
