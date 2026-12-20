@@ -8065,7 +8065,7 @@
   "shellRuntimeSecondsRemaining": "{count, plural, one{Около {count} секунды} few{Около {count} секунд} many{Около {count} секунд} other{Около {count} секунды}}",
   "shellRuntimeMinutesRemaining": "{count, plural, one{Около {count} минуты} few{Около {count} минут} many{Около {count} минут} other{Около {count} минуты}}",
   "shellEngineLogs": "Журнал движка",
-  "shellWelcomeMessage": "Агент DeepSeek —\nу вас в кармане",
+  "shellWelcomeMessage": "Агент NovaCore —\nу вас в кармане",
   "shellGetStarted": "Начать",
   "shellOfficialChannelsTitle": "Скачивайте только из официальных источников",
   "shellOfficialChannelsMessage": "Появились поддельные сайты и модифицированные сборки, выдающие себя за NovaCore Go — они могут содержать вредоносный код. Скачивайте приложение только по официальным ссылкам ниже и никогда из сторонних источников.",
