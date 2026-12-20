@@ -1,4 +1,4 @@
-# NovaCore compat window: on 0.3.0-rc.* also accept plugin ranges that 0.2.2-rc.1 satisfies (market plugins pinned to <0.3.0-0, e.g. waves); plugin-compatibility-exact-version covers it.
+# NovaCore compat window: on 0.3.0-rc.* also accept plugin ranges satisfied by a released engine in 0.2.2-rc.1..0.3.0-rc.4 (market plugins pinned to older or slightly newer engines, e.g. waves/science/xiaomi-tts/ponytail); ranges needing anything newer still fail. plugin-compatibility-exact-version covers it.
 # Retain installation precedence for undeclared unbound profile-root packages in the main and Worker resolvers: 0.3 can select stale physical copies; profile-root-installation-precedence tests real Workers, declarations, links and bundle ownership.
 # Publish complete direct declarations when they change: installed-only names lose absent and late-installed packages; profile-root-installation-precedence covers the two sets and generations.
 # Reuse each BFS parent resolver across sibling dependencies: 0.3 recreates it per edge; profile-sibling-package-lookup measures actual path calculations.
@@ -15,7 +15,7 @@
  }
  function satisfies(runtimeVersion, range) {
 -	return range.trim() !== "" && semver.satisfies(runtimeVersion, range, { includePrerelease: true });
-+	return range === runtimeVersion || range.trim() !== "" && (semver.satisfies(runtimeVersion, range, { includePrerelease: true }) || /^0\.3\.0-rc\./.test(runtimeVersion) && semver.satisfies("0.2.2-rc.1", range, { includePrerelease: true }));
++	return range === runtimeVersion || range.trim() !== "" && (semver.satisfies(runtimeVersion, range, { includePrerelease: true }) || /^0\.3\.0-rc\./.test(runtimeVersion) && ["0.2.2-rc.1", "0.2.2-rc.5", "0.2.3-alpha.4", "0.3.0-rc.4"].some(version => semver.satisfies(version, range, { includePrerelease: true })));
  }
  function unmetRequirements(fields, runtimeVersion) {
  	const engines = Object.hasOwn(fields, "engines") ? objectOf$1(fields.engines, "Plugin manifest engines") : {};

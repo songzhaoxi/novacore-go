@@ -455,7 +455,7 @@
     "dsh-app-boot.diff": {
       "0.3.0-rc.2": {
         "node_modules/@deepseek-ai/dsh-app-boot/lib/index.js": {
-          "after": "55021df4aa99422efbbd5cd240c56a2b23917f87a2a94f48d471864fac67d469",
+          "after": "51eea9d4f150e43305a3f21f4ed486cb6823d17813d2fb0193215aa6a0af8193",
           "before": "97f6fdd5beb6eaa9765ed113c090ce3385f23e0891748ea167237cd9799efbfe"
         },
         "node_modules/@deepseek-ai/dsh-app-boot/lib/types/index.d.ts": {
