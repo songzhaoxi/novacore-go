@@ -7,7 +7,7 @@ on:
       version:
         description: Version name, without a leading v
         required: false
-        default: 2.1.2-novacore.1
+        default: 2.1.2-novacore.6
         type: string
   push:
     branches: [main]
@@ -99,8 +99,8 @@ jobs:
       - name: Install the fixed signing key
         run: |
           set -euo pipefail
-          mkdir -p "$HOME/.android"
-          base64 -d > "$HOME/.android/debug.keystore" <<'EOF'
+          mkdir -p "$RUNNER_TEMP"
+          base64 -d > "$RUNNER_TEMP/novacore-fixed.keystore" <<'EOF'
           MIIKZgIBAzCCChAGCSqGSIb3DQEHAaCCCgEEggn9MIIJ+TCCBcAGCSqGSIb3DQEHAaCCBbEEggWt
           MIIFqTCCBaUGCyqGSIb3DQEMCgECoIIFQDCCBTwwZgYJKoZIhvcNAQUNMFkwOAYJKoZIhvcNAQUM
           MCsEFE7j3mwEtG5n555cJ0clbUkH7XSjAgInEAIBIDAMBggqhkiG9w0CCQUAMB0GCWCGSAFlAwQB
@@ -149,19 +149,37 @@ jobs:
           FDahQQhmhFWRgGfYbZVg7KSFtxSi8TBNMDEwDQYJYIZIAWUDBAIBBQAEIJNIXS0jgIC1U3lVzqVr
           SBSb3nat3qf0TKrxKCmZpSE5BBSzMeKKG6adgaq/+omqAQZlArhhRwICJxA=
           EOF
-          chmod 600 "$HOME/.android/debug.keystore"
-          keytool -list -keystore "$HOME/.android/debug.keystore" \
-            -alias androiddebugkey -storepass android | grep -i sha256 || true
+          chmod 600 "$RUNNER_TEMP/novacore-fixed.keystore"
+          printf 'storeFile=%s\nstorePassword=android\nkeyAlias=androiddebugkey\nkeyPassword=android\n' "$RUNNER_TEMP/novacore-fixed.keystore" > app/android/key.properties
+          cat app/android/key.properties
+          EXPECTED_SHA256='9C:4E:59:3A:1D:FF:E7:A2:8F:EE:26:93:BB:B9:55:88:65:F7:09:D4:5B:C2:71:C2:F9:DD:11:E1:30:9C:8D:0D'
+          ACTUAL_SHA256="$(keytool -list -v -keystore "$RUNNER_TEMP/novacore-fixed.keystore" -alias androiddebugkey -storepass android | sed -n 's/.*SHA256: //p' | head -n1 | tr -d ' ')"
+          echo "Fixed keystore SHA256: $ACTUAL_SHA256"
+          if [ "$ACTUAL_SHA256" != "$EXPECTED_SHA256" ]; then echo "::error::Fixed keystore fingerprint mismatch: expected $EXPECTED_SHA256, got $ACTUAL_SHA256"; exit 1; fi
+          echo "Fixed keystore fingerprint gate passed"
 
       - name: Build APK (no companion pack, no star prompt)
         env:
-          VERSION_NAME: ${{ inputs.version || '2.1.2-novacore.1' }}
+          VERSION_NAME: ${{ inputs.version || '2.1.2-novacore.6' }}
         run: tooling/build-apk.sh --no-companion --no-star --build-name "$VERSION_NAME"
 
+      - name: Verify APK signer
+        run: |
+          set -euo pipefail
+          EXPECTED_SHA256='9C:4E:59:3A:1D:FF:E7:A2:8F:EE:26:93:BB:B9:55:88:65:F7:09:D4:5B:C2:71:C2:F9:DD:11:E1:30:9C:8D:0D'
+          APK=app/build/app/outputs/flutter-apk/app-arm64-release.apk
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n1)"
+          test -n "$APKSIGNER"
+          echo "Using apksigner: $APKSIGNER"
+          "$APKSIGNER" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/apksigner.txt"
+          ACTUAL_SHA256="$(sed -n 's/.*certificate SHA-256 digest: //p' "$RUNNER_TEMP/apksigner.txt" | head -n1 | tr -d ' ' | tr '[:lower:]' '[:upper:]' | sed 's/../&:/g; s/:$//')"
+          echo "APK signer SHA256: $ACTUAL_SHA256"
+          if [ "$ACTUAL_SHA256" != "$EXPECTED_SHA256" ]; then echo "::error::APK signer fingerprint mismatch: expected $EXPECTED_SHA256, got $ACTUAL_SHA256"; exit 1; fi
+          echo "APK signer gate passed"
       - name: Rename and checksum
         id: assets
         env:
-          VERSION_NAME: ${{ inputs.version || '2.1.2-novacore.1' }}
+          VERSION_NAME: ${{ inputs.version || '2.1.2-novacore.6' }}
         run: |
           set -euo pipefail
           out=app/build/app/outputs/flutter-apk
