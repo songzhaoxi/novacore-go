@@ -13,6 +13,7 @@ import '../../ui_config/ui_config.dart' show UiHideItem, uiHiddenProvider;
 import '../common/expand_reveal.dart';
 import '../common/fade_in.dart';
 import '../common/pressable.dart';
+import '../fx/starcore_scene.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'empty_actions.dart';
@@ -508,14 +509,7 @@ class ChatEmptyState extends StatelessWidget {
     TextStyle glyphStyle(double size, Color color) =>
         theme.textTheme.displaySmall!.copyWith(fontSize: size * scale, height: 1.1, color: color);
     return switch (emptySpec.heroStyle) {
-      ThemeHeroStyle.whale => WhaleTail(
-        still: true,
-        height: (compact ? 30 : 40) * scale,
-        // Under a pack the tail takes the pack's colour; lifted on dark, where 0.4 sinks into the page.
-        color: themeStyle.pack == null
-            ? whaleColorFor(theme.brightness).withValues(alpha: 0.4)
-            : scheme.primary.withValues(alpha: theme.brightness == Brightness.dark ? 0.6 : 0.45),
-      ),
+      ThemeHeroStyle.whale => StarcoreScene(size: (compact ? 110 : 150) * scale),
       ThemeHeroStyle.glyph when glyph != null => Text(glyph, style: glyphStyle(compact ? 32 : 40, scheme.primary)),
       ThemeHeroStyle.seal when glyph != null => Transform.rotate(
         angle: -4 * math.pi / 180,
