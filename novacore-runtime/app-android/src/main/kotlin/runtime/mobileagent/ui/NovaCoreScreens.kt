@@ -314,15 +314,15 @@ fun NovaCoreBrowserScreen(chinese: Boolean) {
         webView.loadUrl(url)
     }
     Column(Modifier.fillMaxSize()) {
-        NovaHeader(
-            if (chinese) "星核浏览器" else "NovaCore Browser",
-            if (chinese) "应用内真实浏览器：打开网页、搜索、点链接、下载；云截图通道可看远程页面截图。"
-            else "Real in-app browser with search, links, downloads and a cloud screenshot channel.",
-        )
+        Box(Modifier.fillMaxWidth().background(Brush.horizontalGradient(listOf(NovaNavy, Color(0xFF1B2447))))
+            .padding(horizontal = 16.dp, vertical = 8.dp)) {
+            Text(if (chinese) "星核浏览器" else "NovaCore Browser", color = NovaGold,
+                style = MaterialTheme.typography.titleMedium)
+        }
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+            Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             TextButton(onClick = { if (webView.canGoBack()) webView.goBack() }) { Text("←") }
             TextButton(onClick = { if (webView.canGoForward()) webView.goForward() }) { Text("→") }
@@ -368,49 +368,44 @@ fun NovaCoreBrowserScreen(chinese: Boolean) {
     }
 }
 
-/* ---------------- Tools: zero-key global tools, each live-tested before listing ---------------- */
+/* ---------------- Tools: real advanced plugins only, entertainment/prediction removed ---------------- */
 
-private data class NovaTool(val name: String, val url: String)
+private data class NovaTool(val category: String, val name: String, val desc: String, val url: String, val modelCallable: Boolean)
 
 private val NOVA_TOOLS = listOf(
-    NovaTool("数学计算 math.js", "https://api.mathjs.org/v4/?expr=2*(7-3)"),
-    NovaTool("年龄预测 Agify", "https://api.agify.io?name=michael"),
-    NovaTool("性别预测 Genderize", "https://api.genderize.io?name=michael"),
-    NovaTool("国籍预测 Nationalize", "https://api.nationalize.io?name=michael"),
-    NovaTool("公网IP ipify", "https://api.ipify.org?format=json"),
-    NovaTool("IP国家 country.is", "https://api.country.is/8.8.8.8"),
-    NovaTool("邮编地理 Zippopotam", "https://api.zippopotam.us/us/90210"),
-    NovaTool("英国邮编 postcodes.io", "https://api.postcodes.io/postcodes/SW1A1AA"),
-    NovaTool("逆地理 BigDataCloud", "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=34.7466&longitude=113.6254&localityLanguage=zh"),
-    NovaTool("海拔 Open-Elevation", "https://api.open-elevation.com/api/v1/lookup?locations=34.7466,113.6254"),
-    NovaTool("海拔 OpenTopoData", "https://api.opentopodata.org/v1/srtm90m?locations=34.7466,113.6254"),
-    NovaTool("海洋预报 Open-Meteo Marine", "https://marine-api.open-meteo.com/v1/marine?latitude=54.544587&longitude=10.227487&hourly=wave_height&forecast_days=1"),
-    NovaTool("洪水预报 Open-Meteo Flood", "https://flood-api.open-meteo.com/v1/flood?latitude=52.52&longitude=13.41&daily=river_discharge&forecast_days=1"),
-    NovaTool("历史天气 Open-Meteo Archive", "https://archive-api.open-meteo.com/v1/archive?latitude=34.7466&longitude=113.6254&start_date=2026-12-20&end_date=2026-12-20&daily=temperature_2m_max"),
-    NovaTool("雷达图 RainViewer", "https://api.rainviewer.com/public/weather-maps.json"),
-    NovaTool("比特币 Coinbase", "https://api.coinbase.com/v2/prices/BTC-USD/spot"),
-    NovaTool("行情 Kraken", "https://api.kraken.com/0/public/Ticker?pair=XBTUSD"),
-    NovaTool("HN搜索 Algolia", "https://hn.algolia.com/api/v1/search?query=kotlin&hitsPerPage=1"),
-    NovaTool("npm下载量", "https://api.npmjs.org/downloads/point/last-week/react"),
-    NovaTool("PyPI包信息", "https://pypi.org/pypi/requests/json"),
-    NovaTool("crates.io", "https://crates.io/api/v1/crates/serde"),
-    NovaTool("deps.dev", "https://api.deps.dev/v3/systems/npm/packages/react"),
-    NovaTool("太空新闻", "https://api.spaceflightnewsapi.net/v4/articles/?limit=1"),
-    NovaTool("ISS位置 wheretheiss", "https://api.wheretheiss.at/v1/satellites/25544"),
-    NovaTool("随机用户 randomuser", "https://randomuser.me/api/"),
-    NovaTool("随机狗狗 dog.ceo", "https://dog.ceo/api/breeds/image/random"),
-    NovaTool("随机猫咪 thecatapi", "https://api.thecatapi.com/v1/images/search"),
-    NovaTool("随机食谱 themealdb", "https://www.themealdb.com/api/json/v1/1/random.php"),
-    NovaTool("随机鸡尾酒", "https://www.thecocktaildb.com/api/json/v1/1/random.php"),
-    NovaTool("诗歌 PoetryDB", "https://poetrydb.org/random/1"),
-    NovaTool("名言 ZenQuotes", "https://zenquotes.io/api/random"),
-    NovaTool("笑话 JokeAPI", "https://v2.jokeapi.dev/joke/Any?safe-mode"),
-    NovaTool("建议 AdviceSlip", "https://api.adviceslip.com/advice"),
-    NovaTool("电视剧 TVmaze", "https://api.tvmaze.com/search/shows?q=girls"),
-    NovaTool("古腾堡 Gutendex", "https://gutendex.com/books/?search=pride"),
-    NovaTool("DataCite论文", "https://api.datacite.org/dois?query=climate&page[size]=1"),
-    NovaTool("美国天气 weather.gov", "https://api.weather.gov/points/39.7456,-97.0892"),
-    NovaTool("飞机 ADS-B", "https://api.adsb.lol/v2/lat/34.7466/lon/113.6254/dist/50"),
+    NovaTool("智能对话", "星核总管对话", "四渠道分派汇总，免费模型自动切换", "https://szxfuyin.com/novacore-free/chief/v1/models", true),
+    NovaTool("智能对话", "星核大模型", "星核免费模型目录与状态", "https://szxfuyin.com/novacore-free/v1/models", true),
+    NovaTool("代码脚本", "数学计算", "表达式真计算", "https://api.mathjs.org/v4/?expr=2*(7-3)", true),
+    NovaTool("代码脚本", "npm包下载量", "查npm包周下载量", "https://api.npmjs.org/downloads/point/last-week/react", false),
+    NovaTool("代码脚本", "PyPI包信息", "查Python包版本信息", "https://pypi.org/pypi/requests/json", false),
+    NovaTool("代码脚本", "Rust包信息", "查crates.io包信息", "https://crates.io/api/v1/crates/serde", false),
+    NovaTool("代码脚本", "依赖信息", "查开源包依赖关系", "https://api.deps.dev/v3/systems/npm/packages/react", false),
+    NovaTool("开发调试", "GitHub仓库", "查仓库星标语言更新", "https://api.github.com/repos/songzhaoxi/novacore-go", true),
+    NovaTool("开发调试", "技术新闻搜索", "Hacker News技术资讯检索", "https://hn.algolia.com/api/v1/search?query=kotlin&hitsPerPage=3", true),
+    NovaTool("网页抓取", "公网IP", "查本机公网IP地址", "https://api.ipify.org?format=json", true),
+    NovaTool("网页抓取", "IP归属国家", "查IP所在国家", "https://api.country.is/8.8.8.8", false),
+    NovaTool("知识检索", "维基百科搜索", "百科知识检索", "https://zh.wikipedia.org/w/api.php?action=query&list=search&srsearch=artificial%20intelligence&format=json&srlimit=3", true),
+    NovaTool("知识检索", "太空新闻", "航天发射最新新闻", "https://api.spaceflightnewsapi.net/v4/articles/?limit=3", true),
+    NovaTool("语音翻译", "中英翻译", "英文译中文（免费额度）", "https://api.mymemory.translated.net/get?q=hello%20world&langpair=en|zh-CN", true),
+    NovaTool("地图天气", "天气预报", "郑州实时温度湿度风速", "https://api.open-meteo.com/v1/forecast?latitude=34.7466&longitude=113.6254&current=temperature_2m,relative_humidity_2m,wind_speed_10m", true),
+    NovaTool("地图天气", "地名搜索", "地名查经纬度", "https://geocoding-api.open-meteo.com/v1/search?name=Zhengzhou&count=3&language=zh", true),
+    NovaTool("地图天气", "路线规划", "郑州到北京驾车距离时长", "https://router.project-osrm.org/route/v1/driving/113.6254,34.7466;116.4074,39.9042?overview=false", true),
+    NovaTool("地图天气", "逆地理编码", "经纬度查地名", "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=34.7466&longitude=113.6254&localityLanguage=zh", true),
+    NovaTool("地图天气", "海拔查询", "查地点海拔高度", "https://api.open-elevation.com/api/v1/lookup?locations=34.7466,113.6254", false),
+    NovaTool("地图天气", "空气质量", "PM2.5空气指标", "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=34.7466&longitude=113.6254&current=pm2_5,pm10", true),
+    NovaTool("地图天气", "日出日落", "当天日出日落时间", "https://api.sunrise-sunset.org/json?lat=34.7466&lng=113.6254&formatted=0", false),
+    NovaTool("地图天气", "海洋预报", "海浪高度预报", "https://marine-api.open-meteo.com/v1/marine?latitude=54.544587&longitude=10.227487&hourly=wave_height&forecast_days=1", false),
+    NovaTool("地图天气", "洪水预报", "河流流量洪水预警", "https://flood-api.open-meteo.com/v1/flood?latitude=52.52&longitude=13.41&daily=river_discharge&forecast_days=1", false),
+    NovaTool("地图天气", "历史天气", "查过去日期天气", "https://archive-api.open-meteo.com/v1/archive?latitude=34.7466&longitude=113.6254&start_date=2026-12-20&end_date=2026-12-20&daily=temperature_2m_max", false),
+    NovaTool("地图天气", "降雨雷达", "全球降雨雷达图数据", "https://api.rainviewer.com/public/weather-maps.json", false),
+    NovaTool("地图天气", "地震监测", "全球近期强震", "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson", true),
+    NovaTool("地图天气", "邮编地理", "邮编查地理位置", "https://api.zippopotam.us/us/90210", false),
+    NovaTool("金融行情", "汇率换算", "美元对人民币等汇率", "https://api.frankfurter.app/latest?from=USD&to=CNY,EUR,JPY", true),
+    NovaTool("金融行情", "比特币价格", "BTC美元实时价", "https://api.coinbase.com/v2/prices/BTC-USD/spot", true),
+    NovaTool("金融行情", "加密行情", "Kraken交易对行情", "https://api.kraken.com/0/public/Ticker?pair=XBTUSD", false),
+    NovaTool("太空交通", "空间站位置", "国际空间站实时位置", "https://api.wheretheiss.at/v1/satellites/25544", true),
+    NovaTool("太空交通", "附近飞机", "郑州上空飞机ADS-B", "https://api.adsb.lol/v2/lat/34.7466/lon/113.6254/dist/50", true),
+    NovaTool("安全审计", "美国天气预警", "weather.gov官方预警数据", "https://api.weather.gov/points/39.7456,-97.0892", false),
 )
 
 @Composable
@@ -420,12 +415,13 @@ fun NovaCoreToolsScreen(chinese: Boolean) {
     var resultTitle by remember { mutableStateOf<String?>(null) }
     var resultBody by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
-    val shown = NOVA_TOOLS.filter { query.isBlank() || it.name.contains(query, ignoreCase = true) }
+    val shown = NOVA_TOOLS.filter { query.isBlank() || it.name.contains(query) || it.category.contains(query) || it.desc.contains(query) }
+    val grouped = shown.groupBy { it.category }
     Column(Modifier.fillMaxSize()) {
         NovaHeader(
             if (chinese) "星核工具箱" else "NovaCore Tools",
-            if (chinese) "全球零密钥工具 ${NOVA_TOOLS.size} 项，逐项实测真实返回后才列入；点一项真运行看结果，免费不绑卡。"
-            else "${NOVA_TOOLS.size} zero-key global tools, each live-tested; tap to run for real.",
+            if (chinese) "真实高级插件脚本 ${NOVA_TOOLS.size} 项 · ${NOVA_TOOLS.map{it.category}.distinct().size} 类，逐项真运行验证；标「模型可调用」的星核大模型可单独调用。没必要的娱乐预测已全部删除。"
+            else "${NOVA_TOOLS.size} real advanced tools, each live-verified.",
         )
         OutlinedTextField(
             value = query, onValueChange = { query = it }, singleLine = true,
@@ -433,46 +429,57 @@ fun NovaCoreToolsScreen(chinese: Boolean) {
             modifier = Modifier.fillMaxWidth().padding(12.dp),
         )
         LazyColumn(Modifier.weight(1f).padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(shown) { tool ->
-                Card(shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
-                    Row(
-                        Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(tool.name, style = MaterialTheme.typography.titleSmall)
-                            Text(tool.url, style = MaterialTheme.typography.bodySmall, maxLines = 1,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        Button(enabled = !busy, onClick = {
-                            busy = true
-                            resultTitle = tool.name
-                            resultBody = if (chinese) "运行中…" else "Running…"
-                            scope.launch {
-                                resultBody = withContext(Dispatchers.IO) {
-                                    runCatching {
-                                        val conn = URL(tool.url).openConnection() as HttpURLConnection
-                                        conn.connectTimeout = 15_000
-                                        conn.readTimeout = 20_000
-                                        conn.setRequestProperty("User-Agent", "NovaCoreRuntime/1.6.1")
-                                        val code = conn.responseCode
-                                        val stream = if (code in 200..299) conn.inputStream else conn.errorStream
-                                        val body = stream?.bufferedReader()?.readText().orEmpty().take(4_000)
-                                        "HTTP $code\n$body"
-                                    }.getOrElse { "运行失败：${it.message}" }
+            grouped.forEach { (category, tools) ->
+                item {
+                    Text(category + "（" + tools.size + "项）", color = NovaGold,
+                        style = MaterialTheme.typography.titleSmall,
+                        modifier = Modifier.padding(top = 10.dp, bottom = 2.dp))
+                }
+                items(tools) { tool ->
+                    Card(shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
+                        Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(tool.name, style = MaterialTheme.typography.titleSmall)
+                                    if (tool.modelCallable) {
+                                        Spacer(Modifier.width(8.dp))
+                                        Surface(shape = RoundedCornerShape(8.dp), color = Color(0xFF14304F)) {
+                                            Text("模型可调用", color = NovaCyan, style = MaterialTheme.typography.labelSmall,
+                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
+                                        }
+                                    }
                                 }
-                                busy = false
+                                Text(tool.desc, style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                        }) { Text(if (chinese) "运行" else "Run") }
+                            Button(enabled = !busy, onClick = {
+                                busy = true; resultTitle = tool.name
+                                resultBody = if (chinese) "运行中…" else "Running…"
+                                scope.launch {
+                                    resultBody = withContext(Dispatchers.IO) {
+                                        runCatching {
+                                            val conn = URL(tool.url).openConnection() as HttpURLConnection
+                                            conn.connectTimeout = 15_000; conn.readTimeout = 20_000
+                                            conn.instanceFollowRedirects = true
+                                            conn.setRequestProperty("User-Agent", "NovaCoreRuntime/1.6.3")
+                                            val code = conn.responseCode
+                                            val stream = if (code in 200..299) conn.inputStream else conn.errorStream
+                                            val body = stream?.bufferedReader()?.readText().orEmpty().take(4_000)
+                                            "HTTP $code\n$body"
+                                        }.getOrElse { "运行失败：${it.message}" }
+                                    }
+                                    busy = false
+                                }
+                            }) { Text(if (chinese) "运行" else "Run") }
+                        }
                     }
                 }
             }
         }
         resultTitle?.let { title ->
-            Card(
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth().padding(12.dp).heightIn(max = 260.dp),
-            ) {
+            Card(shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth().padding(12.dp).heightIn(max = 260.dp)) {
                 Column(Modifier.padding(12.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(title, color = NovaGold, modifier = Modifier.weight(1f),
@@ -482,11 +489,9 @@ fun NovaCoreToolsScreen(chinese: Boolean) {
                         }
                     }
                     SelectionContainer {
-                        Text(
-                            resultBody, fontFamily = FontFamily.Monospace,
+                        Text(resultBody, fontFamily = FontFamily.Monospace,
                             style = MaterialTheme.typography.bodySmall,
-                            modifier = Modifier.verticalScroll(rememberScrollState()),
-                        )
+                            modifier = Modifier.verticalScroll(rememberScrollState()))
                     }
                 }
             }
