@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 NovaCore contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+name: novacore-runtime-build
+on:
+  push:
+    branches: [novacore-runtime-build]
+    paths: ["novacore-runtime/**", ".github/workflows/novacore-runtime-build.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Checkout upstream mobileAgentRuntime v1.6.0 (AGPL-3.0)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: hedanbaomi/mobile-agent-runtime
+          ref: v1.6.0
+          path: src
+      - name: Apply NovaCore overlay
+        run: |
+          cp -r novacore-runtime/. src/
+          chmod +x src/gradlew
+          ls src/NOVACORE.md src/app-android/src/main/kotlin/runtime/mobileagent/ui/NovaCoreScreens.kt
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38
+        with:
+          python-version: "3.11"
+      - name: Build release APK (arm64-v8a)
+        working-directory: src
+        run: ./gradlew :app-android:assembleRelease --no-daemon --max-workers=2
+      - name: Rename APK
+        run: |
+          APK=$(ls src/app-android/build/outputs/apk/release/*.apk | head -1)
+          echo "built: $APK"
+          mkdir -p dist
+          cp "$APK" dist/NovaCoreRuntime-v1.6.1-arm64-v8a.apk
+          sha256sum dist/NovaCoreRuntime-v1.6.1-arm64-v8a.apk | tee dist/NovaCoreRuntime-v1.6.1-arm64-v8a.apk.sha256
+          ls -lh dist/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: novacore-runtime-apk
+          if-no-files-found: error
+          path: dist/*
+      - name: Publish GitHub release v1.6.1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.6.1" dist/NovaCoreRuntime-v1.6.1-arm64-v8a.apk dist/NovaCoreRuntime-v1.6.1-arm64-v8a.apk.sha256 --target "$GITHUB_SHA" --title "NovaCore Runtime v1.6.1" --notes "NovaCore Runtime AGPL-3.0-only" || gh release upload "v1.6.1" dist/NovaCoreRuntime-v1.6.1-arm64-v8a.apk dist/NovaCoreRuntime-v1.6.1-arm64-v8a.apk.sha256 --clobber
