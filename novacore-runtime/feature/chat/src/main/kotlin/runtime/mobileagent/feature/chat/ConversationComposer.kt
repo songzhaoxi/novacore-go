@@ -3,7 +3,9 @@
 
 package runtime.mobileagent.feature.chat
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -15,7 +17,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.platform.LocalConfiguration
@@ -167,47 +174,49 @@ private fun ComposerContents(
                 }
                 if (attachSheet) {
                     val chinese = state.language.startsWith("zh")
-                    AlertDialog(
+                    // Muse-style attachment sheet: bottom rounded panel, icon grid.
+                    androidx.compose.ui.window.Dialog(
                         onDismissRequest = { attachSheet = false },
-                        title = { Text(if (chinese) "添加附件" else "Add attachment") },
-                        text = {
-                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                actions.onPickCamera?.let { pick ->
-                                    TextButton(onClick = { attachSheet = false; pick() },
-                                        modifier = Modifier.fillMaxWidth()) {
-                                        Text(if (chinese) "相机拍照" else "Camera", modifier = Modifier.fillMaxWidth())
+                        properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
+                    ) {
+                        Box(Modifier.fillMaxSize().clickable { attachSheet = false }, contentAlignment = Alignment.BottomCenter) {
+                            Surface(
+                                modifier = Modifier.fillMaxWidth().clickable(enabled = false) {},
+                                shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+                                color = Color(0xFF0B1D33),
+                                contentColor = Color.White,
+                                shadowElevation = 12.dp,
+                            ) {
+                                Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp)) {
+                                    Box(Modifier.align(Alignment.CenterHorizontally).width(44.dp).height(5.dp)
+                                        .background(Color(0xFFD4AF37), RoundedCornerShape(3.dp)))
+                                    Spacer(Modifier.height(16.dp))
+                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                                        actions.onPickCamera?.let { pick ->
+                                            AttachGridItem(0, if (chinese) "相机" else "Camera", true) { attachSheet = false; pick() }
+                                        }
+                                        actions.onPickImages?.let { pick ->
+                                            AttachGridItem(1, if (chinese) "图片" else "Photos",
+                                                state.pendingImages.size < CHAT_MAX_PENDING_IMAGES) { attachSheet = false; pick() }
+                                        }
+                                        actions.onPickVideos?.let { pick ->
+                                            AttachGridItem(2, if (chinese) "视频" else "Video", true) { attachSheet = false; pick() }
+                                        }
+                                        actions.onPickFiles?.let { pick ->
+                                            AttachGridItem(3, if (chinese) "文件" else "Files", true) { attachSheet = false; pick() }
+                                        }
                                     }
-                                }
-                                actions.onPickImages?.let { pick ->
-                                    TextButton(
-                                        onClick = { attachSheet = false; pick() },
-                                        enabled = state.pendingImages.size < CHAT_MAX_PENDING_IMAGES,
-                                        modifier = Modifier.fillMaxWidth(),
-                                    ) {
-                                        Text(if (chinese) "图片（相册直接选）" else "Photos", modifier = Modifier.fillMaxWidth())
-                                    }
-                                }
-                                actions.onPickVideos?.let { pick ->
-                                    TextButton(onClick = { attachSheet = false; pick() },
-                                        modifier = Modifier.fillMaxWidth()) {
-                                        Text(if (chinese) "视频（相册直接选，抽关键帧看）" else "Video (key frames)", modifier = Modifier.fillMaxWidth())
-                                    }
-                                }
-                                actions.onPickFiles?.let { pick ->
-                                    TextButton(onClick = { attachSheet = false; pick() },
-                                        modifier = Modifier.fillMaxWidth()) {
-                                        Text(if (chinese) "文件（文本/代码读入）" else "File (text/code)", modifier = Modifier.fillMaxWidth())
-                                    }
+                                    Spacer(Modifier.height(10.dp))
+                                    Text(
+                                        if (chinese) "图片和视频从相册直接选，文件读入文本/代码" else "Photos and videos open the gallery; files read text/code",
+                                        color = Color(0xFF9FB6CC), style = MaterialTheme.typography.bodySmall,
+                                        modifier = Modifier.align(Alignment.CenterHorizontally),
+                                    )
+                                    Spacer(Modifier.height(18.dp))
                                 }
                             }
-                        },
-                        confirmButton = {},
-                        dismissButton = {
-                            TextButton(onClick = { attachSheet = false }) {
-                                Text(if (chinese) "取消" else "Cancel")
-                            }
-                        },
-                    )
+                        }
+                    }
                 }
                 val stopping = state.streaming
                 val aqua = colors.background == Color(0xFFF2F9FD)
@@ -240,5 +249,51 @@ private fun ComposerContents(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun AttachGridItem(kind: Int, label: String, enabled: Boolean, onClick: () -> Unit) {
+    val gold = Color(0xFFD4AF37); val cyan = Color(0xFF35D0E6)
+    Column(
+        Modifier.width(76.dp).clickable(enabled = enabled, onClick = onClick).padding(vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            Modifier.size(60.dp).background(Color(0xFF14304F), CircleShape)
+                .border(1.dp, gold.copy(alpha = 0.55f), CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Canvas(Modifier.size(30.dp)) {
+                val w = size.width; val h = size.height; val st = Stroke(width = w * 0.07f)
+                when (kind) {
+                    0 -> { // camera
+                        drawRoundRect(cyan, Offset(w*0.08f,h*0.28f), Size(w*0.84f,h*0.56f), CornerRadius(w*0.12f), style = st)
+                        drawRoundRect(gold, Offset(w*0.34f,h*0.14f), Size(w*0.32f,h*0.16f), CornerRadius(w*0.05f), style = st)
+                        drawCircle(gold, w*0.17f, Offset(w*0.5f,h*0.56f), style = st)
+                    }
+                    1 -> { // photo
+                        drawRoundRect(cyan, Offset(w*0.1f,h*0.12f), Size(w*0.8f,h*0.76f), CornerRadius(w*0.1f), style = st)
+                        drawCircle(gold, w*0.09f, Offset(w*0.3f,h*0.32f))
+                        val path = Path().apply { moveTo(w*0.14f,h*0.82f); lineTo(w*0.42f,h*0.5f); lineTo(w*0.58f,h*0.66f); lineTo(w*0.7f,h*0.54f); lineTo(w*0.86f,h*0.82f); close() }
+                        drawPath(path, cyan)
+                    }
+                    2 -> { // video
+                        drawRoundRect(cyan, Offset(w*0.06f,h*0.2f), Size(w*0.88f,h*0.6f), CornerRadius(w*0.12f), style = st)
+                        val path = Path().apply { moveTo(w*0.42f,h*0.36f); lineTo(w*0.42f,h*0.64f); lineTo(w*0.66f,h*0.5f); close() }
+                        drawPath(path, gold)
+                    }
+                    else -> { // file
+                        val path = Path().apply { moveTo(w*0.26f,h*0.08f); lineTo(w*0.58f,h*0.08f); lineTo(w*0.76f,h*0.28f); lineTo(w*0.76f,h*0.92f); lineTo(w*0.26f,h*0.92f); close() }
+                        drawPath(path, cyan, style = st)
+                        drawLine(gold, Offset(w*0.36f,h*0.48f), Offset(w*0.66f,h*0.48f), w*0.06f)
+                        drawLine(gold, Offset(w*0.36f,h*0.64f), Offset(w*0.66f,h*0.64f), w*0.06f)
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(label, color = if (enabled) Color.White else Color(0xFF7A8CA3),
+            style = MaterialTheme.typography.bodyMedium, maxLines = 1)
     }
 }
