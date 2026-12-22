@@ -9,6 +9,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -1833,8 +1834,29 @@ private fun McpRoute(entry: NavBackStackEntry, chinese: Boolean, onRoute: (Strin
         onRequestGrant = vm::requestGrant, onConfirmGrant = vm::confirmGrant, onCancelGrant = vm::cancelGrant,
         onRevokeGrant = { vm.revokeGrant() }, onClearConfig = vm::clearConfig,
     )
-    // The app shell owns the route title and back affordance for this child.
-    McpSettingsScreen(vm.state.value, actions, showPageTitle = false, chinese = chinese)
+    // NovaCore: preset free MCP servers, one tap to fill endpoint and discover tools.
+    Column(Modifier.fillMaxSize()) {
+        Text(if (chinese) "免费 MCP 预置（点一下填入端点，再确认发现工具）" else "Free MCP presets",
+            style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(
+                Triple("DeepWiki 文档", "https://mcp.deepwiki.com/mcp", "deepwiki"),
+                Triple("Context7 文档", "https://mcp.context7.com/mcp", "context7"),
+                Triple("HuggingFace 模型", "https://huggingface.co/mcp", "huggingface"),
+                Triple("GitMCP 仓库", "https://gitmcp.io/docs", "gitmcp"),
+            ).forEach { (label, url, ns) ->
+                AssistChip(onClick = { if (vm.saveEndpoint(url, ns)) vm.requestDiscovery() },
+                    label = { Text(label, maxLines = 1) })
+            }
+        }
+        Text(if (chinese) "DeepWiki/Context7 已实测发现工具；HuggingFace/GitMCP 需会话握手。令牌不进聊天，需要授权的在页面内填。"
+            else "Presets live-tested; tokens stay on device.",
+            style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+        Box(Modifier.weight(1f)) {
+            McpSettingsScreen(vm.state.value, actions, showPageTitle = false, chinese = chinese)
+        }
+    }
 }
 
 @Composable
