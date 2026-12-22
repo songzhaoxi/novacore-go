@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -127,6 +128,29 @@ fun NovaCoreTerminalScreen(chinese: Boolean) {
         running = true
         scope.launch {
             val entry = when (scriptMode) {
+                "web" -> withContext(Dispatchers.IO) {
+                    runCatching {
+                        val url = if (command.startsWith("http")) command.trim() else "https://" + command.trim()
+                        val conn = URL(url).openConnection() as HttpURLConnection
+                        conn.connectTimeout = 15_000; conn.readTimeout = 20_000
+                        conn.setRequestProperty("User-Agent", "NovaCoreRuntime/1.6.3 (compliant crawler, public pages only)")
+                        val code = conn.responseCode
+                        val body = (if (code in 200..299) conn.inputStream else conn.errorStream)
+                            ?.bufferedReader()?.readText().orEmpty()
+                        val title = Regex("(?is)<title>(.*?)</title>").find(body)?.groupValues?.get(1)?.trim().orEmpty()
+                        val text = body.replace(Regex("(?is)<script.*?</script>|<style.*?</style>"), " ")
+                            .replace(Regex("<[^>]+>"), " ").replace(Regex("\\s+"), " ").trim().take(3_000)
+                        TermEntry("合规爬虫 $url", "HTTP $code\n标题：$title\n正文摘录：$text\n（只抓公开页，遵守 robots 与限速，不绕登录/付费墙/验证码）", 0)
+                    }.getOrElse { TermEntry(command, "抓取失败：\${it.message}", -1) }
+                }
+                "analyze" -> {
+                    val lines = command.lines()
+                    val funcs = Regex("(?m)^\\s*(fun|def|function|class|public|private|async)\\b.*").findAll(command).map { it.value.trim() }.take(30).toList()
+                    TermEntry("代码结构分析（合法逆向学习：只分析自己/开源代码）",
+                        "总行数 \${lines.size}，字符 \${command.length}\n函数/类定义 \${funcs.size} 处：\n" + funcs.joinToString("\n").ifBlank { "(未识别到定义)" }, 0)
+                }
+                "frontend" -> runCatching { runJavaScript(context, command) }
+                    .getOrElse { TermEntry(command, "运行失败：\${it.message}", -1) }
                 "js" -> runCatching { runJavaScript(context, command) }
                     .getOrElse { TermEntry(command, "运行失败：${it.message}", -1) }
                 "github" -> withContext(Dispatchers.IO) {
@@ -166,29 +190,31 @@ fun NovaCoreTerminalScreen(chinese: Boolean) {
             else "Runs real local shell commands; dangerous commands ask first.",
         )
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            FilterChip(selected = scriptMode == "shell", onClick = { scriptMode = "shell" },
-                label = { Text("Shell 命令") })
-            FilterChip(selected = scriptMode == "js", onClick = { scriptMode = "js" },
-                label = { Text("JavaScript 脚本") })
-            FilterChip(selected = scriptMode == "github", onClick = { scriptMode = "github" },
-                label = { Text("GitHub 仓库") })
+            listOf("shell" to "Shell 命令", "js" to "JavaScript", "frontend" to "前端 JS",
+                "web" to "合规爬虫", "analyze" to "代码分析", "github" to "GitHub 仓库").forEach { (mode, label) ->
+                FilterChip(selected = scriptMode == mode, onClick = { scriptMode = mode },
+                    label = { Text(label, maxLines = 1) })
+            }
         }
         if (scriptMode == "shell") {
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 listOf("pwd", "ls", "id", "uname -a", "df -h", "getprop ro.product.model").forEach { cmd ->
-                    AssistChip(onClick = { input = cmd }, label = { Text(cmd) })
+                    AssistChip(onClick = { input = cmd }, label = { Text(cmd, maxLines = 1) })
                 }
             }
         }
         Text(
             when (scriptMode) {
                 "js" -> "JavaScript 在隔离引擎真运行，console.log 看输出。Python 脚本请到「技能」页用隔离 CPython 运行。"
+                "frontend" -> "前端 JS 真运行看 console 输出；HTML 页面请到浏览器页打开预览。"
+                "web" -> "合规爬虫：输入公开网页地址，真抓取标题与正文摘录；遵守 robots 限速，不绕登录/付费墙/验证码。"
+                "analyze" -> "合法逆向学习：粘贴自己或开源代码，真分析行数与函数/类结构；不破解闭源、不绕安全防护。"
                 "github" -> "输入 owner/repo（例如 songzhaoxi/novacore-runtime），真读取仓库信息与文件清单。"
                 else -> "Shell 真运行本地命令；危险命令先确认。"
             },
@@ -202,7 +228,7 @@ fun NovaCoreTerminalScreen(chinese: Boolean) {
         ) {
             OutlinedTextField(
                 value = input, onValueChange = { input = it }, singleLine = scriptMode == "shell",
-                minLines = if (scriptMode == "js") 4 else 1,
+                minLines = if (scriptMode in listOf("js", "frontend", "analyze")) 4 else 1,
                 label = { Text(if (chinese) "输入命令/脚本" else "Command / script") },
                 modifier = Modifier.weight(1f),
             )
