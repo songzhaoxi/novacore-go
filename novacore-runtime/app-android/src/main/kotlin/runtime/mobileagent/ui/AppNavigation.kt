@@ -113,7 +113,7 @@ fun defaultAppDestinations(chinese: Boolean = true): List<AppNavigationDestinati
     AppNavigationDestination(AppRoutes.NEWS, if (chinese) "公告" else "News", AppIcons.Campaign),
     AppNavigationDestination(AppRoutes.SETTINGS, if (chinese) "设置" else "Settings", Icons.Outlined.Settings),
     AppNavigationDestination(AppRoutes.MCP, "MCP", AppIcons.Cloud),
-    AppNavigationDestination(AppRoutes.INSPECTOR, if (chinese) "请求检查器" else "Request inspector", AppIcons.BugReport),
+    // 请求检查器为开发者调试页，已从全部功能/菜单隐藏，不显示技术细节。
     AppNavigationDestination(AppRoutes.TERMINAL, if (chinese) "终端" else "Terminal", AppIcons.Extension),
     AppNavigationDestination(AppRoutes.BROWSER, if (chinese) "浏览器" else "Browser", AppIcons.Cloud),
     AppNavigationDestination(AppRoutes.TOOLS, if (chinese) "星核工具箱" else "NovaCore Tools", AppIcons.SmartToy),
