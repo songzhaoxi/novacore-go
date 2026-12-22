@@ -222,7 +222,7 @@ val debugNativeAbis: List<String> by rootProject.extra
 android {
     namespace = "runtime.mobileagent"
     compileSdk = libs.versions.compileSdk.get().toInt()
-    ndkVersion = "27.3.13750724"
+    ndkVersion = "27.2.12479018"
     externalNativeBuild {
         cmake {
             path = file("src/main/cpp/CMakeLists.txt")
