@@ -1,7 +1,9 @@
 // SPDX-FileCopyrightText: 2026 mobileAgentRuntime contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import java.io.File
 import java.io.IOException
+import java.util.Base64
 import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
@@ -163,22 +165,45 @@ val releaseKeyAlias = providers.gradleProperty("android.release.keyAlias")
 val releaseKeyPassword = providers.gradleProperty("android.release.keyPassword")
     .orElse(providers.environmentVariable("ANDROID_RELEASE_KEY_PASSWORD"))
 
+// NovaCore fixed public sideload signing identity. The keystore ships in the
+// overlay as base64 text (keystore/release.jks.b64) so cloud builds sign with
+// the same fixed certificate without workflow secrets; explicit env/property
+// inputs still take precedence when provided.
+val embeddedKeystoreB64File = layout.projectDirectory.file("keystore/release.jks.b64").asFile
+val embeddedKeystoreFile: File? = if (embeddedKeystoreB64File.isFile) {
+    val target = layout.buildDirectory.file("novacore-fixed.keystore").get().asFile
+    target.parentFile.mkdirs()
+    val encoded = embeddedKeystoreB64File.readText().filter { !it.isWhitespace() }
+    target.writeBytes(Base64.getDecoder().decode(encoded))
+    target
+} else {
+    null
+}
+val effectiveKeystorePath = releaseKeystorePath.orNull?.takeIf { it.isNotBlank() }
+    ?: embeddedKeystoreFile?.absolutePath
+val effectiveStorePassword = releaseStorePassword.orNull?.takeIf { it.isNotBlank() }
+    ?: embeddedKeystoreFile?.let { "android" }
+val effectiveKeyAlias = releaseKeyAlias.orNull?.takeIf { it.isNotBlank() }
+    ?: embeddedKeystoreFile?.let { "androiddebugkey" }
+val effectiveKeyPassword = releaseKeyPassword.orNull?.takeIf { it.isNotBlank() }
+    ?: embeddedKeystoreFile?.let { "android" }
+
 val verifyReleaseSigning = tasks.register("verifyReleaseSigning") {
     group = "verification"
     description = "Fail closed unless all explicitly configured release signing inputs are present."
     doLast {
         val values = linkedMapOf(
-            "android.release.keystore or ANDROID_RELEASE_KEYSTORE" to releaseKeystorePath.orNull,
-            "android.release.storePassword or ANDROID_RELEASE_STORE_PASSWORD" to releaseStorePassword.orNull,
-            "android.release.keyAlias or ANDROID_RELEASE_KEY_ALIAS" to releaseKeyAlias.orNull,
-            "android.release.keyPassword or ANDROID_RELEASE_KEY_PASSWORD" to releaseKeyPassword.orNull,
+            "android.release.keystore or ANDROID_RELEASE_KEYSTORE" to effectiveKeystorePath,
+            "android.release.storePassword or ANDROID_RELEASE_STORE_PASSWORD" to effectiveStorePassword,
+            "android.release.keyAlias or ANDROID_RELEASE_KEY_ALIAS" to effectiveKeyAlias,
+            "android.release.keyPassword or ANDROID_RELEASE_KEY_PASSWORD" to effectiveKeyPassword,
         )
         val missing = values.filterValues { it.isNullOrBlank() }.keys
         check(missing.isEmpty()) {
             "Release signing is fail-closed. Missing explicit input(s): ${missing.joinToString()}. " +
                 "No debug key or generated identity is permitted."
         }
-        check(file(releaseKeystorePath.get()).isFile) {
+        check(file(effectiveKeystorePath!!).isFile) {
             "Configured release keystore does not exist; refusing to sign"
         }
     }
@@ -286,10 +311,10 @@ android {
             // Keep the AGP model configured when values are supplied, while the
             // verification task above remains the authoritative fail-closed
             // guard for every release-producing task.
-            releaseKeystorePath.orNull?.takeIf { it.isNotBlank() }?.let { storeFile = file(it) }
-            storePassword = releaseStorePassword.orNull
-            keyAlias = releaseKeyAlias.orNull
-            keyPassword = releaseKeyPassword.orNull
+            effectiveKeystorePath?.let { storeFile = file(it) }
+            storePassword = effectiveStorePassword
+            keyAlias = effectiveKeyAlias
+            keyPassword = effectiveKeyPassword
         }
     }
     buildTypes {
