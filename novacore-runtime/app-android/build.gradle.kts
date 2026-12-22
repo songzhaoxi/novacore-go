@@ -165,28 +165,13 @@ val releaseKeyAlias = providers.gradleProperty("android.release.keyAlias")
 val releaseKeyPassword = providers.gradleProperty("android.release.keyPassword")
     .orElse(providers.environmentVariable("ANDROID_RELEASE_KEY_PASSWORD"))
 
-// NovaCore fixed public sideload signing identity. The keystore ships in the
-// overlay as base64 text (keystore/release.jks.b64) so cloud builds sign with
-// the same fixed certificate without workflow secrets; explicit env/property
-// inputs still take precedence when provided.
-val embeddedKeystoreB64File = layout.projectDirectory.file("keystore/release.jks.b64").asFile
-val embeddedKeystoreFile: File? = if (embeddedKeystoreB64File.isFile) {
-    val target = layout.buildDirectory.file("novacore-fixed.keystore").get().asFile
-    target.parentFile.mkdirs()
-    val encoded = embeddedKeystoreB64File.readText().filter { !it.isWhitespace() }
-    target.writeBytes(Base64.getDecoder().decode(encoded))
-    target
-} else {
-    null
-}
+// NovaCore release signing comes only from explicit env/property inputs
+// (GitHub Actions Secrets in cloud builds). No keystore is embedded in the
+// repository; missing inputs fail closed in verifyReleaseSigning below.
 val effectiveKeystorePath = releaseKeystorePath.orNull?.takeIf { it.isNotBlank() }
-    ?: embeddedKeystoreFile?.absolutePath
 val effectiveStorePassword = releaseStorePassword.orNull?.takeIf { it.isNotBlank() }
-    ?: embeddedKeystoreFile?.let { "android" }
 val effectiveKeyAlias = releaseKeyAlias.orNull?.takeIf { it.isNotBlank() }
-    ?: embeddedKeystoreFile?.let { "androiddebugkey" }
 val effectiveKeyPassword = releaseKeyPassword.orNull?.takeIf { it.isNotBlank() }
-    ?: embeddedKeystoreFile?.let { "android" }
 
 val verifyReleaseSigning = tasks.register("verifyReleaseSigning") {
     group = "verification"
@@ -258,8 +243,8 @@ android {
         applicationId = "com.songfuyin.novacoreruntime"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 44
-        versionName = "1.6.1"
+        versionCode = 45
+        versionName = "1.6.2"
         testInstrumentationRunner = "runtime.mobileagent.PythonRuntimeDeviceTestRunner"
         // Build-type ABI filters are merged with defaultConfig, not replaced.
         // Keep the default empty so release cannot inherit debug's x86_64.
