@@ -43,3 +43,6 @@ v1.6.0 的 AGPL-3.0-only 克隆换品牌版本。保留原版权与许可证，�
 GitHub Actions `novacore-build` 云构建 release APK（arm64-v8a），固定签名证书 SHA-256：
 `76:7B:8A:90:E0:44:0A:CA:A2:47:31:EC:6E:E2:E6:D7:AB:3E:2C:A0:C0:D3:F0:B1:33:31:A0:37:E0:03:59:F3`，
 构建时用 apksigner 验证成品签名指纹一致才发布。
+
+
+v1.6.3: attachment icon grid, real advanced toolbox, compact browser, inspector hidden, terminal frontend/crawler/code-analysis.
