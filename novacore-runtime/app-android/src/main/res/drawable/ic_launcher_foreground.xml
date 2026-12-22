@@ -1,0 +1,15 @@
+<!-- SPDX-FileCopyrightText: 2026 NovaCore contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- NovaCore original mark: gold orbit ring around a cyan star core. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#00000000" android:strokeColor="#E8B84B" android:strokeWidth="3.4"
+        android:pathData="M22,54 a32,13 -24 1,0 64,0 a32,13 -24 1,0 -64,0" />
+    <path android:fillColor="#00000000" android:strokeColor="#E8B84B" android:strokeWidth="2.2"
+        android:pathData="M28,40 a30,30 0 1,0 52,28" />
+    <path android:fillColor="#35D3F4"
+        android:pathData="M54,34 L58.8,49.2 L74,54 L58.8,58.8 L54,74 L49.2,58.8 L34,54 L49.2,49.2 Z" />
+    <path android:fillColor="#FFF3D6" android:pathData="M54,47 a7,7 0 1,0 0.01,0 Z" />
+    <path android:fillColor="#E8B84B" android:pathData="M84,30 a3.4,3.4 0 1,0 0.01,0 Z" />
+</vector>
